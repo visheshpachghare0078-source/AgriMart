@@ -2,6 +2,7 @@ services:
   - type: web
     name: agrimart
     runtime: node
+    plan: free
     buildCommand: node --check server.js && node --check js/supabase.js
     startCommand: node server.js
     healthCheckPath: /
