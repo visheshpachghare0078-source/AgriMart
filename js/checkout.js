@@ -30,7 +30,7 @@ function renderCheckout() {
         <p class="inline-message" id="checkout-message" role="status"></p>
       </form>
       <aside class="cart-summary checkout-summary"><h2>Order summary</h2>
-        ${items.map(({ product, quantity }) => `<div class="summary-row"><span>${product.name} × ${quantity}</span><strong>${window.AgriMart.formatPrice(product.price * quantity)}</strong></div>`).join("")}
+        ${items.map(({ product, quantity }) => `<div class="summary-row"><span><span data-checkout-product-name="${window.AgriMart.escapeHtml(product.id)}">${window.AgriMart.escapeHtml(window.AgriMart.getProductName(product))}</span> × ${quantity}</span><strong>${window.AgriMart.formatPrice(product.price * quantity)}</strong></div>`).join("")}
         <div class="summary-row summary-row-total"><span>Subtotal</span><strong>${window.AgriMart.formatPrice(subtotal)}</strong></div>
         <p class="summary-note">Shipping and payment are not processed in this demo.</p>
       </aside>
@@ -69,4 +69,10 @@ function renderCheckout() {
 
 document.addEventListener("DOMContentLoaded", () => {
   window.AgriMartBackend.ready.then(renderCheckout);
+});
+document.addEventListener("agrimart:language-changed", () => {
+  document.querySelectorAll("[data-checkout-product-name]").forEach((element) => {
+    const product = window.AgriMart.getProduct(element.dataset.checkoutProductName);
+    if (product) element.textContent = window.AgriMart.getProductName(product);
+  });
 });

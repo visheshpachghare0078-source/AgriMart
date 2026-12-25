@@ -591,3 +591,57 @@
     height: min(460px, calc(100vh - 110px));
   }
 }
+
+@media (max-width: 640px) {
+  body::after {
+    opacity: 0.38;
+  }
+
+  .app-loader {
+    backdrop-filter: blur(4px);
+  }
+
+  .product-card::after,
+  .category-tile::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  main,
+  .hero-content,
+  .hero-visual,
+  .section-heading,
+  .product-card,
+  .category-tile,
+  .brand-tile,
+  .crop-tile,
+  .scheme-card {
+    animation: none !important;
+  }
+
+  .hero-photo-frame img,
+  .product-card,
+  .category-tile,
+  .brand-tile,
+  .crop-tile,
+  .scheme-card,
+  .button {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .app-loader-mark,
+  .skeleton-block,
+  .category-skeleton-card {
+    animation: none !important;
+    background-position: 0 0;
+  }
+}

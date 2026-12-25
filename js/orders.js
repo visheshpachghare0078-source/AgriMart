@@ -4,10 +4,16 @@ function loadOrders() {
 
 function orderCard(order) {
   const orderDate = new Date(order.createdAt).toLocaleDateString();
+  const items = order.items.map((item) => {
+    const product = item.productId ? window.AgriMart.getProduct(item.productId) : null;
+    const name = product ? window.AgriMart.getProductName(product) : item.name;
+    const productAttribute = product ? `data-order-product-name="${window.AgriMart.escapeHtml(product.id)}"` : "";
+    return `<li><span ${productAttribute}>${window.AgriMart.escapeHtml(name)}</span> × ${item.quantity}</li>`;
+  }).join("");
   return `<article class="order-card" id="order-${encodeURIComponent(order.id)}">
     <div class="order-card-heading"><div><span class="product-category">Order ${order.id}</span><p>Placed ${orderDate}</p></div><strong>${window.AgriMart.formatPrice(order.total)}</strong></div>
     <p class="order-status"><span aria-hidden="true">●</span> ${order.status}</p>
-    <ul>${order.items.map((item) => `<li>${item.name} × ${item.quantity}</li>`).join("")}</ul>
+    <ul>${items}</ul>
   </article>`;
 }
 
@@ -33,4 +39,10 @@ function renderOrders() {
 
 document.addEventListener("DOMContentLoaded", () => {
   window.AgriMartBackend.ready.then(renderOrders);
+});
+document.addEventListener("agrimart:language-changed", () => {
+  document.querySelectorAll("[data-order-product-name]").forEach((element) => {
+    const product = window.AgriMart.getProduct(element.dataset.orderProductName);
+    if (product) element.textContent = window.AgriMart.getProductName(product);
+  });
 });

@@ -50,9 +50,9 @@ function renderComparePage() {
                 <th scope="col">
                   <div class="compare-product-head">
                     <a href="product-details.html?id=${encodeURIComponent(product.id)}">
-                      <img src="${window.AgriMart.escapeHtml(window.AgriMart.getProductImage(product))}" data-product-image="${window.AgriMart.escapeHtml(product.id)}" alt="${window.AgriMart.escapeHtml(product.name)}" loading="lazy">
+                      <img src="${window.AgriMart.escapeHtml(window.AgriMart.getProductImage(product))}" data-product-image="${window.AgriMart.escapeHtml(product.id)}" alt="${window.AgriMart.escapeHtml(window.AgriMart.getProductName(product))}" loading="lazy">
                     </a>
-                    <a href="product-details.html?id=${encodeURIComponent(product.id)}">${window.AgriMart.escapeHtml(product.name)}</a>
+                    <a href="product-details.html?id=${encodeURIComponent(product.id)}">${window.AgriMart.escapeHtml(window.AgriMart.getProductName(product))}</a>
                   </div>
                 </th>
               `).join("")}
@@ -169,7 +169,7 @@ function renderComparePage() {
         window.AgriMart.addToCart(btn.dataset.compareAddCart);
         const product = window.AgriMart.getProduct(btn.dataset.compareAddCart);
         status.classList.remove("is-error");
-        status.textContent = `${product.name} added to cart.`;
+        status.textContent = `${window.AgriMart.getProductName(product)} added to cart.`;
       } catch (error) {
         status.classList.add("is-error");
         status.textContent = error.message;

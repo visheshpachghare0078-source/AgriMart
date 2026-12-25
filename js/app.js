@@ -260,6 +260,10 @@ window.AgriMart = (() => {
     return window.AGRIMART_PRODUCTS.find((product) => product.id === productId);
   }
 
+  function getProductName(product) {
+    return window.AgriMartI18n?.translateProduct(product?.id, product?.name) || product?.name || "";
+  }
+
   function getCategory(categoryId) {
     return window.AGRIMART_CATEGORIES.find((category) => category.id === categoryId);
   }
@@ -271,7 +275,7 @@ window.AgriMart = (() => {
 
   function getProductFallbackImage(product) {
     const category = getCategory(product?.category);
-    const name = escapeHtml(product?.name || "Farm product");
+    const name = escapeHtml(getProductName(product) || "Farm product");
     const categoryName = escapeHtml(category?.name || "Farm supplies");
     const icon = escapeHtml(category?.icon || "🌱");
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#edf5ee"/><text x="400" y="255" text-anchor="middle" font-size="112">${icon}</text><text x="400" y="365" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#204b37">${name}</text><text x="400" y="420" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#52665a">${categoryName}</text></svg>`;
@@ -337,15 +341,15 @@ window.AgriMart = (() => {
     const product = getProduct(productId);
     if (!product) throw new Error(`Could not find product "${productId}".`);
     const available = getEffectiveStock(product);
-    if (available < 1) throw new Error(`${product.name} is currently out of stock.`);
+    if (available < 1) throw new Error(`${getProductName(product)} is currently out of stock.`);
     if (!Number.isInteger(quantity) || quantity < 1) throw new Error("Quantity must be a positive whole number.");
-    if (quantity > available) throw new Error(`${product.name} only has ${available} in stock.`);
+    if (quantity > available) throw new Error(`${getProductName(product)} only has ${available} in stock.`);
 
     const cart = getCart();
     const existingItem = cart.find((item) => item.productId === productId);
     if (existingItem) {
       if (existingItem.quantity + quantity > available) {
-        throw new Error(`${product.name} only has ${available} in stock.`);
+        throw new Error(`${getProductName(product)} only has ${available} in stock.`);
       }
       existingItem.quantity += quantity;
     } else {
@@ -373,6 +377,7 @@ window.AgriMart = (() => {
     const isPage = window.location.pathname.includes("/pages/");
     const detailPage = isPage ? "product-details.html" : "pages/product-details.html";
     const supplierPage = isPage ? "supplier.html" : "pages/supplier.html";
+    const productName = getProductName(product);
     const isWishlisted = getWishlist().includes(product.id);
     const isCompared = getCompare().includes(product.id);
     const isAlertSaved = getStockAlerts().includes(product.id);
@@ -388,8 +393,8 @@ window.AgriMart = (() => {
     return `
       <article class="product-card" data-product-id="${product.id}">
         <div class="product-card-media">
-          <a class="product-image-link" href="${detailPage}?id=${encodeURIComponent(product.id)}" aria-label="View ${escapeHtml(product.name)}">
-            <img class="product-image" src="${escapeHtml(getProductImage(product))}" data-product-image="${escapeHtml(product.id)}" alt="${escapeHtml(product.name)}" loading="lazy">
+          <a class="product-image-link" href="${detailPage}?id=${encodeURIComponent(product.id)}" aria-label="View ${escapeHtml(productName)}">
+            <img class="product-image" src="${escapeHtml(getProductImage(product))}" data-product-image="${escapeHtml(product.id)}" alt="${escapeHtml(productName)}" loading="lazy">
           </a>
           ${(product.isNew || discount) ? `
             <div class="product-badges">
@@ -397,16 +402,16 @@ window.AgriMart = (() => {
               ${discount ? `<span class="product-badge badge-discount">${discount}${t("card.off", "% off")}</span>` : ""}
             </div>
           ` : ""}
-          <button class="wishlist-button${isWishlisted ? " is-saved" : ""}" type="button" data-toggle-wishlist="${product.id}" aria-label="${isWishlisted ? "Remove" : "Add"} ${escapeHtml(product.name)} ${isWishlisted ? "from" : "to"} wishlist" aria-pressed="${isWishlisted}">${isWishlisted ? "♥" : "♡"}</button>
+          <button class="wishlist-button${isWishlisted ? " is-saved" : ""}" type="button" data-toggle-wishlist="${product.id}" aria-label="${isWishlisted ? "Remove" : "Add"} ${escapeHtml(productName)} ${isWishlisted ? "from" : "to"} wishlist" aria-pressed="${isWishlisted}">${isWishlisted ? "♥" : "♡"}</button>
         </div>
         <div class="product-card-body">
           <div class="product-card-meta-row">
             <span class="product-category">${tCat(category)}</span>
-            <button class="compare-toggle-btn${isCompared ? " is-selected" : ""}" type="button" data-toggle-compare="${product.id}" aria-pressed="${isCompared}" aria-label="${isCompared ? "Remove" : "Add"} ${escapeHtml(product.name)} ${isCompared ? "from" : "to"} comparison">
+            <button class="compare-toggle-btn${isCompared ? " is-selected" : ""}" type="button" data-toggle-compare="${product.id}" aria-pressed="${isCompared}" aria-label="${isCompared ? "Remove" : "Add"} ${escapeHtml(productName)} ${isCompared ? "from" : "to"} comparison">
               ${isCompared ? t("card.comparing", "✓ Comparing") : t("card.compare", "+ Compare")}
             </button>
           </div>
-          <h3><a href="${detailPage}?id=${encodeURIComponent(product.id)}">${escapeHtml(product.name)}</a></h3>
+          <h3><a href="${detailPage}?id=${encodeURIComponent(product.id)}">${escapeHtml(productName)}</a></h3>
           <p class="product-seller">${t("card.by", "By")} <a class="seller-link" href="${supplierPage}?id=${encodeURIComponent(product.companyId)}"><strong>${company ? escapeHtml(company.name) : "Independent supplier"}</strong></a></p>
           <div class="product-rating" aria-label="${product.rating} out of 5 stars from ${product.reviewCount} reviews">
             ${renderStars(product.rating)}
@@ -453,7 +458,7 @@ window.AgriMart = (() => {
         <div class="container stock-alert-banner-inner">
           <div>
             <strong>${t("alert.restockPrefix", "In-app restock alert (demo):")}</strong>
-            ${restockedProducts.map((product) => `<a href="${detailPage}?id=${encodeURIComponent(product.id)}">${escapeHtml(product.name)}</a>`).join(", ")}
+            ${restockedProducts.map((product) => `<a href="${detailPage}?id=${encodeURIComponent(product.id)}">${escapeHtml(getProductName(product))}</a>`).join(", ")}
             ${restockedProducts.length === 1 ? t("alert.restockSingle", "is now available in demo stock.") : t("alert.restockMulti", "are now available in demo stock.")}
             <span class="alert-demo-tag">${t("alert.browserOnly", "Browser-only — no email/SMS sent")}</span>
           </div>
@@ -870,6 +875,77 @@ window.AgriMart = (() => {
     if (searchInput && searchTerm) searchInput.value = searchTerm;
   }
 
+  function mountAppLoader() {
+    const loader = document.createElement("div");
+    loader.className = "app-loader";
+    loader.setAttribute("role", "status");
+    loader.setAttribute("aria-live", "polite");
+    loader.innerHTML = '<span class="app-loader-mark" aria-hidden="true">🌱</span><span class="app-loader-label">Preparing AgriMart…</span>';
+    document.body.append(loader);
+
+    let isVisible = false;
+    const showTimer = window.setTimeout(() => {
+      isVisible = true;
+      loader.classList.add("is-visible");
+    }, 180);
+
+    const finish = () => {
+      window.clearTimeout(showTimer);
+      window.requestAnimationFrame(() => {
+        if (!isVisible) {
+          loader.remove();
+          return;
+        }
+        loader.classList.remove("is-visible");
+        window.setTimeout(() => loader.remove(), 300);
+      });
+    };
+
+    window.AgriMartBackend.ready.then(finish, finish);
+  }
+
+  function addPointerMotion() {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+    let pending = null;
+    let frameRequested = false;
+
+    document.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+      const target = event.target.closest?.(".product-card, .category-tile, .hero-photo-frame");
+      if (!target) return;
+      pending = { target, x: event.clientX, y: event.clientY };
+      if (frameRequested) return;
+
+      frameRequested = true;
+      window.requestAnimationFrame(() => {
+        frameRequested = false;
+        const motion = pending;
+        pending = null;
+        if (!motion?.target.isConnected) return;
+        const { target: element, x, y } = motion;
+        const bounds = element.getBoundingClientRect();
+        const relativeX = Math.max(0, Math.min(1, (x - bounds.left) / bounds.width));
+        const relativeY = Math.max(0, Math.min(1, (y - bounds.top) / bounds.height));
+        element.style.setProperty("--pointer-x", `${relativeX * 100}%`);
+        element.style.setProperty("--pointer-y", `${relativeY * 100}%`);
+        element.style.setProperty("--parallax-x", `${(relativeX - 0.5) * -8}px`);
+        element.style.setProperty("--parallax-y", `${(relativeY - 0.5) * -8}px`);
+        element.classList.add("has-pointer-glow");
+      });
+    }, { passive: true });
+
+    document.addEventListener("pointerout", (event) => {
+      const target = event.target.closest?.(".product-card, .category-tile, .hero-photo-frame");
+      if (target && !target.contains(event.relatedTarget)) {
+        target.classList.remove("has-pointer-glow");
+        if (pending?.target === target) pending = null;
+      }
+    }, true);
+  }
+
+  mountAppLoader();
+  addPointerMotion();
+
   document.addEventListener("click", (event) => {
     const addButton = event.target.closest("[data-add-to-cart]");
     if (addButton) {
@@ -880,7 +956,7 @@ window.AgriMart = (() => {
         addButton.textContent = "Added ✓";
         if (status) {
           status.classList.remove("is-error");
-          status.textContent = `${getProduct(addButton.dataset.addToCart).name} added to cart.`;
+          status.textContent = `${getProductName(getProduct(addButton.dataset.addToCart))} added to cart.`;
         }
         window.setTimeout(() => {
           if (addButton.isConnected) addButton.textContent = "Add to cart";
@@ -899,7 +975,7 @@ window.AgriMart = (() => {
       const product = getProduct(wishlistButton.dataset.toggleWishlist);
       wishlistButton.classList.toggle("is-saved", isSaved);
       wishlistButton.setAttribute("aria-pressed", String(isSaved));
-      wishlistButton.setAttribute("aria-label", `${isSaved ? "Remove" : "Add"} ${product.name} ${isSaved ? "from" : "to"} wishlist`);
+      wishlistButton.setAttribute("aria-label", `${isSaved ? "Remove" : "Add"} ${getProductName(product)} ${isSaved ? "from" : "to"} wishlist`);
       wishlistButton.textContent = isSaved ? "♥" : "♡";
       document.dispatchEvent(new CustomEvent("agrimart:wishlist-updated"));
     }
@@ -1029,6 +1105,7 @@ window.AgriMart = (() => {
     getProduct,
     getProductFallbackImage,
     getProductImage,
+    getProductName,
     getStockAlerts,
     getTailoredProducts,
     getUserQuestions,

@@ -32,11 +32,11 @@ function renderCart() {
             <a class="cart-item-image" href="product-details.html?id=${encodeURIComponent(product.id)}"><img src="${window.AgriMart.escapeHtml(window.AgriMart.getProductImage(product))}" data-product-image="${window.AgriMart.escapeHtml(product.id)}" alt=""></a>
             <div class="cart-item-info">
               <span class="product-category">By ${company ? company.name : "Independent supplier"}</span>
-              <h2><a href="product-details.html?id=${encodeURIComponent(product.id)}">${product.name}</a></h2>
+              <h2><a href="product-details.html?id=${encodeURIComponent(product.id)}">${window.AgriMart.escapeHtml(window.AgriMart.getProductName(product))}</a></h2>
               <span class="cart-item-price">${window.AgriMart.formatPrice(product.price)}</span>
             </div>
             <div class="cart-item-actions">
-              <label class="sr-only" for="quantity-${product.id}">Quantity of ${product.name}</label>
+              <label class="sr-only" for="quantity-${product.id}">Quantity of ${window.AgriMart.escapeHtml(window.AgriMart.getProductName(product))}</label>
               <input id="quantity-${product.id}" class="quantity-input" type="number" min="1" max="99" value="${quantity}" data-quantity="${product.id}">
               <button class="remove-button" type="button" data-remove="${product.id}">Remove</button>
             </div>
@@ -84,3 +84,4 @@ function renderCart() {
 document.addEventListener("DOMContentLoaded", () => {
   window.AgriMartBackend.ready.then(renderCart);
 });
+document.addEventListener("agrimart:language-changed", renderCart);

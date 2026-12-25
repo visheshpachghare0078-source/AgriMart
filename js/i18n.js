@@ -578,6 +578,59 @@ window.AgriMartI18n = (() => {
     }
   };
 
+  const productNames = {
+    hi: {
+      "heritage-tomato-seeds": "विरासत टमाटर के बीज",
+      "golden-harvest-wheat": "गोल्डन हार्वेस्ट गेहूँ के बीज",
+      "hybrid-maize-seeds": "संकर मक्का बीज",
+      "organic-compost-blend": "जैविक कम्पोस्ट मिश्रण",
+      "balanced-crop-nutrients": "संतुलित NPK फसल पोषक तत्व",
+      "bio-growth-tonic": "जैव-विकास मृदा टॉनिक",
+      "neem-crop-care": "नीम फसल देखभाल सांद्र",
+      "field-spray-pump": "FieldPro हाथ से चलने वाला स्प्रेयर",
+      "drip-irrigation-kit": "ड्रिप सिंचाई स्टार्टर किट",
+      "farm-hose-nozzle": "समायोज्य खेत होज़ नोज़ल",
+      "field-hand-tool-set": "खेत के हाथ औज़ारों का सेट",
+      "stainless-pruning-shears": "स्टेनलेस प्रूनिंग कैंची",
+      "mulch-sheet-roll": "UV-प्रतिरोधी मल्च शीट",
+      "nursery-tray-set": "पुन: उपयोग योग्य पौधशाला ट्रे सेट",
+      "livestock-mineral-mix": "पशुधन खनिज मिश्रण",
+      "barn-care-brush": "रोज़ाना पशुशाला देखभाल ब्रश",
+      "soil-ph-meter": "पॉकेट मृदा pH मीटर",
+      "smart-field-sensor": "स्मार्ट खेत नमी सेंसर",
+      "compact-seed-drill": "कॉम्पैक्ट बीज ड्रिल",
+      "sprinkler-head-set": "घूमने वाले स्प्रिंकलर हेड का सेट",
+      "cotton-hybrid-seeds": "संकर कपास के बीज",
+      "vegetable-seed-collection": "मौसमी सब्ज़ी बीज संग्रह",
+      "liquid-micronutrient-mix": "तरल सूक्ष्म पोषक मिश्रण"
+    },
+    mr: {
+      "heritage-tomato-seeds": "वारसा टोमॅटो बियाणे",
+      "golden-harvest-wheat": "गोल्डन हार्वेस्ट गव्हाचे बियाणे",
+      "hybrid-maize-seeds": "संकरित मका बियाणे",
+      "organic-compost-blend": "सेंद्रिय कंपोस्ट मिश्रण",
+      "balanced-crop-nutrients": "संतुलित NPK पीक पोषकद्रव्ये",
+      "bio-growth-tonic": "जैव-वाढ मृदा टॉनिक",
+      "neem-crop-care": "कडुनिंब पीक संरक्षण अर्क",
+      "field-spray-pump": "FieldPro हातचलित फवारणी पंप",
+      "drip-irrigation-kit": "ठिबक सिंचन स्टार्टर किट",
+      "farm-hose-nozzle": "समायोज्य शेती होज नोजल",
+      "field-hand-tool-set": "शेतकामाच्या हातसाधनांचा संच",
+      "stainless-pruning-shears": "स्टेनलेस छाटणीची कात्री",
+      "mulch-sheet-roll": "UV-प्रतिरोधक मल्च शीट",
+      "nursery-tray-set": "पुन्हा वापरता येणारा रोपवाटिका ट्रे संच",
+      "livestock-mineral-mix": "पशुधन खनिज मिश्रण",
+      "barn-care-brush": "दैनंदिन गोठा देखभाल ब्रश",
+      "soil-ph-meter": "पॉकेट मृदा pH मीटर",
+      "smart-field-sensor": "स्मार्ट शेतातील ओलावा सेन्सर",
+      "compact-seed-drill": "कॉम्पॅक्ट बी पेरणी यंत्र",
+      "sprinkler-head-set": "फिरत्या स्प्रिंकलर हेडचा संच",
+      "cotton-hybrid-seeds": "संकरित कापूस बियाणे",
+      "vegetable-seed-collection": "हंगामी भाजीपाला बियाण्यांचा संच",
+      "liquid-micronutrient-mix": "द्रव सूक्ष्मपोषक मिश्रण"
+    }
+  };
+
   function getLang() {
     try {
       const saved = localStorage.getItem(storageKey);
@@ -606,6 +659,11 @@ window.AgriMartI18n = (() => {
   function translateCrop(cropId, fallbackName) {
     const lang = getLang();
     return cropNames[lang]?.[cropId] || fallbackName;
+  }
+
+  function translateProduct(productId, fallbackName) {
+    const lang = getLang();
+    return productNames[lang]?.[productId] || fallbackName;
   }
 
   function applyDomTranslations(root = document) {
@@ -655,6 +713,7 @@ window.AgriMartI18n = (() => {
     setLang,
     t,
     translateCategory,
-    translateCrop
+    translateCrop,
+    translateProduct
   };
 })();

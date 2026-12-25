@@ -205,7 +205,7 @@ function initAccountPage() {
       return `
         <div class="alert-list-item">
           <div>
-            <strong><a href="product-details.html?id=${encodeURIComponent(product.id)}" class="seller-link">${window.AgriMart.escapeHtml(product.name)}</a></strong>
+            <strong><a href="product-details.html?id=${encodeURIComponent(product.id)}" class="seller-link">${window.AgriMart.escapeHtml(window.AgriMart.getProductName(product))}</a></strong>
             <div><span class="stock-status${isAvailable ? "" : " stock-out"}">${isAvailable ? `Available (${stock} demo stock)` : "Out of stock"}</span></div>
           </div>
           <div class="alert-item-actions">

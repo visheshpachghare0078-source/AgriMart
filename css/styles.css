@@ -51,11 +51,12 @@ html {
 
 body {
   margin: 0;
+  isolation: isolate;
   overflow-x: clip;
   font-size: 15px;
   line-height: 1.55;
   color: var(--ink);
-  background: var(--cream-soft);
+  background: transparent;
 }
 
 img {
@@ -4381,4 +4382,270 @@ body.has-compare-bar .chatbot-root {
 .chatbot-form input:focus {
   border-color: var(--green-700);
   background: var(--white);
+}
+
+/* Ambient background, motion, and loading states */
+body::before,
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+}
+
+body::before {
+  background:
+    radial-gradient(38rem 34rem at 10% 12%, rgb(184 219 169 / 36%), transparent 72%),
+    radial-gradient(34rem 38rem at 88% 24%, rgb(239 218 168 / 27%), transparent 72%),
+    radial-gradient(42rem 36rem at 52% 96%, rgb(178 211 187 / 30%), transparent 72%);
+  animation: agri-gradient-drift 34s ease-in-out infinite alternate;
+}
+
+body::after {
+  background:
+    radial-gradient(circle at 7% 21%, rgb(255 255 255 / 85%) 0 1.5px, transparent 3px) 0 0 / 100% 100% no-repeat,
+    radial-gradient(circle at 23% 72%, rgb(199 139 40 / 35%) 0 1.5px, transparent 3px) 0 0 / 100% 100% no-repeat,
+    radial-gradient(circle at 41% 38%, rgb(56 131 87 / 28%) 0 2px, transparent 3.5px) 0 0 / 100% 100% no-repeat,
+    radial-gradient(circle at 68% 16%, rgb(255 255 255 / 80%) 0 1.5px, transparent 3px) 0 0 / 100% 100% no-repeat,
+    radial-gradient(circle at 83% 67%, rgb(199 139 40 / 28%) 0 1.5px, transparent 3px) 0 0 / 100% 100% no-repeat,
+    radial-gradient(circle at 94% 40%, rgb(56 131 87 / 24%) 0 2px, transparent 3.5px) 0 0 / 100% 100% no-repeat;
+  opacity: 0.7;
+  animation: agri-particle-drift 38s ease-in-out infinite alternate;
+}
+
+@keyframes agri-gradient-drift {
+  from { transform: translate3d(-0.7%, -0.5%, 0) scale(1); }
+  to { transform: translate3d(0.7%, 0.6%, 0) scale(1.035); }
+}
+
+@keyframes agri-particle-drift {
+  from { transform: translate3d(0, -0.5%, 0); opacity: 0.45; }
+  to { transform: translate3d(0.3%, 0.8%, 0); opacity: 0.78; }
+}
+
+@keyframes agri-enter {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes agri-sheen {
+  to { background-position: -200% 0; }
+}
+
+@keyframes agri-loader-pulse {
+  50% { transform: scale(1.08); box-shadow: 0 0 0 9px rgb(56 131 87 / 8%); }
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: agri-page-out 160ms ease both;
+}
+
+::view-transition-new(root) {
+  animation: agri-page-in 280ms var(--ease) both;
+}
+
+@keyframes agri-page-out {
+  to { opacity: 0; }
+}
+
+@keyframes agri-page-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+main {
+  animation: agri-enter 460ms var(--ease) backwards;
+}
+
+.hero-content,
+.hero-visual {
+  animation: agri-enter 620ms var(--ease) backwards;
+}
+
+.hero-visual {
+  animation-delay: 80ms;
+}
+
+.section-heading,
+.product-card,
+.category-tile,
+.brand-tile,
+.crop-tile,
+.scheme-card {
+  animation: agri-enter 460ms var(--ease) backwards;
+}
+
+.product-card:nth-child(2),
+.category-tile:nth-child(2),
+.brand-tile:nth-child(2),
+.crop-tile:nth-child(2) {
+  animation-delay: 45ms;
+}
+
+.product-card:nth-child(3),
+.category-tile:nth-child(3),
+.brand-tile:nth-child(3),
+.crop-tile:nth-child(3) {
+  animation-delay: 90ms;
+}
+
+.product-card:nth-child(4),
+.category-tile:nth-child(4),
+.brand-tile:nth-child(4),
+.crop-tile:nth-child(4) {
+  animation-delay: 135ms;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.015);
+}
+
+.product-card:hover,
+.category-tile:hover,
+.brand-tile:hover,
+.crop-tile:hover,
+.scheme-card:hover {
+  transform: translateY(-3px) scale(1.008);
+}
+
+.button:focus-visible,
+.product-card:focus-within,
+.category-tile:focus-visible {
+  box-shadow: var(--focus-ring), var(--shadow-md);
+}
+
+.product-card,
+.category-tile {
+  position: relative;
+}
+
+.product-card::after,
+.category-tile::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: radial-gradient(220px circle at var(--pointer-x, 50%) var(--pointer-y, 50%), rgb(255 255 255 / 30%), transparent 72%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.product-card.has-pointer-glow::after,
+.category-tile.has-pointer-glow::after {
+  opacity: 0.55;
+}
+
+.hero-photo-frame img {
+  transition: transform 700ms var(--ease);
+}
+
+.hero-photo-frame.has-pointer-glow img {
+  transform: scale(1.035) translate3d(var(--parallax-x, 0), var(--parallax-y, 0), 0);
+}
+
+.app-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  color: var(--green-900);
+  background: rgb(252 250 243 / 72%);
+  opacity: 0;
+  visibility: hidden;
+  backdrop-filter: blur(4px);
+  transition: opacity 260ms ease, visibility 260ms ease;
+}
+
+.app-loader.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.app-loader-mark {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border: 1px solid rgb(56 131 87 / 18%);
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 0 0 0 rgb(56 131 87 / 12%);
+  font-size: 28px;
+  animation: agri-loader-pulse 1.2s ease-in-out infinite;
+}
+
+.app-loader-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.product-skeleton-card,
+.category-skeleton-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: var(--shadow-xs);
+}
+
+.product-skeleton-card {
+  padding-bottom: 16px;
+}
+
+.skeleton-block {
+  background: linear-gradient(105deg, #edf1eb 25%, #f8faf6 42%, #edf1eb 62%);
+  background-size: 200% 100%;
+  animation: agri-sheen 1.45s ease-in-out infinite;
+}
+
+.skeleton-media {
+  aspect-ratio: 4 / 3;
+  margin-bottom: 16px;
+}
+
+.skeleton-line {
+  height: 11px;
+  margin: 0 16px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.skeleton-line-short {
+  width: 38%;
+}
+
+.skeleton-line-medium {
+  width: 66%;
+  height: 15px;
+}
+
+.skeleton-button {
+  width: 42%;
+  height: 34px;
+  margin: 18px 16px 0 auto;
+  border-radius: var(--radius-sm);
+}
+
+.category-skeleton-card {
+  min-height: 176px;
+  background: linear-gradient(105deg, #e5ede3 25%, #f5f8f2 42%, #e5ede3 62%);
+  background-size: 200% 100%;
+  animation: agri-sheen 1.45s ease-in-out infinite;
+}
+
+@media (hover: none) {
+  .product-card::after,
+  .category-tile::after {
+    display: none;
+  }
 }

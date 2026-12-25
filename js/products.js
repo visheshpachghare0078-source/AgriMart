@@ -24,6 +24,7 @@ function renderCategoryTiles() {
       </a>
     `;
   }).join("");
+  categoryGrid.setAttribute("aria-busy", "false");
 }
 
 function renderProductCollection(selector, products) {
@@ -32,6 +33,7 @@ function renderProductCollection(selector, products) {
   container.innerHTML = products.length
     ? products.map((product) => window.AgriMart.productCard(product)).join("")
     : `<div class="empty-state"><p>Products will be added soon.</p></div>`;
+  container.setAttribute("aria-busy", "false");
 }
 
 function renderHomeCollections() {
@@ -93,6 +95,8 @@ function renderHomeFarmRecommendations() {
   const tailored = window.AgriMart.getTailoredProducts(profile, 4);
   if (!profile || !tailored.length) {
     section.hidden = true;
+    grid.innerHTML = "";
+    grid.setAttribute("aria-busy", "false");
     return;
   }
 
@@ -112,6 +116,7 @@ function renderHomeFarmRecommendations() {
       ${window.AgriMart.productCard(product)}
     </div>
   `).join("");
+  grid.setAttribute("aria-busy", "false");
 }
 
 function renderProductCatalog() {
@@ -272,7 +277,7 @@ function renderProductCatalog() {
       const cropNames = (product.cropIds || [])
         .map((cropId) => window.AGRIMART_CROPS.find((crop) => crop.id === cropId)?.name || "")
         .join(" ");
-      const searchableText = `${product.name} ${company?.name || ""} ${category?.name || ""} ${subcategoryGroup?.name || ""} ${productType?.name || ""} ${cropNames}`.toLocaleLowerCase();
+      const searchableText = `${product.name} ${window.AgriMart.getProductName(product)} ${company?.name || ""} ${category?.name || ""} ${subcategoryGroup?.name || ""} ${productType?.name || ""} ${cropNames}`.toLocaleLowerCase();
       const matchesCategory = selectedCategories.size === 0 || selectedCategories.has(product.category);
       const matchesSubcategory = !selectedSubcategory
         || product.subcategory === selectedSubcategory
@@ -325,6 +330,7 @@ function renderProductCatalog() {
         </div>
       `;
     }
+    productList.setAttribute("aria-busy", "false");
   }
 
   function resetAllFilters() {
@@ -455,6 +461,7 @@ function renderProductDetails() {
   ));
   const productType = subcategoryGroup?.items?.find((item) => item.id === product.subcategory);
   const company = window.AgriMart.getCompany(product.companyId);
+  const productName = window.AgriMart.getProductName(product);
   const relatedProducts = window.AGRIMART_PRODUCTS
     .filter((item) => item.id !== product.id && item.category === product.category)
     .slice(0, 4);
@@ -471,22 +478,22 @@ function renderProductDetails() {
       : `Only ${effectiveStock} left in stock`;
 
   const sampleReviews = window.AGRIMART_SAMPLE_PRODUCT_REVIEWS?.[product.id] || [
-    { name: "Sample Grower", location: "Marketplace Demo", rating: Math.round(product.rating), date: "2026-10-15", title: "Sample review placeholder", body: `Placeholder review illustrating grower feedback for ${product.name}.` }
+    { name: "Sample Grower", location: "Marketplace Demo", rating: Math.round(product.rating), date: "2026-10-15", title: "Sample review placeholder", body: `Placeholder review illustrating grower feedback for ${productName}.` }
   ];
   const userReviews = window.AgriMart.getUserReviews(product.id);
   const allReviews = [...userReviews, ...sampleReviews];
 
   const sampleQa = window.AGRIMART_SAMPLE_QA?.[product.id] || [
-    { question: `Is ${product.name} suitable for my region?`, author: "Sample Grower", date: "2026-10-18", answer: "Demo sample note: Check the product label and consult local agricultural guidance for regional suitability." }
+    { question: `Is ${productName} suitable for my region?`, author: "Sample Grower", date: "2026-10-18", answer: "Demo sample note: Check the product label and consult local agricultural guidance for regional suitability." }
   ];
   const userQa = window.AgriMart.getUserQuestions(product.id);
   const allQa = [...userQa, ...sampleQa];
 
-  document.title = `${product.name} | AgriMart`;
+  document.title = `${productName} | AgriMart`;
   detailContainer.innerHTML = `
     <article class="product-detail">
       <div class="detail-image-wrap">
-        <img class="detail-image" src="${window.AgriMart.escapeHtml(window.AgriMart.getProductImage(product))}" data-product-image="${window.AgriMart.escapeHtml(product.id)}" alt="${window.AgriMart.escapeHtml(product.name)}">
+        <img class="detail-image" src="${window.AgriMart.escapeHtml(window.AgriMart.getProductImage(product))}" data-product-image="${window.AgriMart.escapeHtml(product.id)}" alt="${window.AgriMart.escapeHtml(productName)}">
         ${(product.isNew || discount) ? `
           <div class="product-badges">
             ${product.isNew ? '<span class="product-badge badge-new">New arrival</span>' : ""}
@@ -496,7 +503,7 @@ function renderProductDetails() {
       </div>
       <div class="detail-info">
         <span class="product-category">${category ? category.name : "Farm supplies"}</span>
-        <h1>${window.AgriMart.escapeHtml(product.name)}</h1>
+        <h1>${window.AgriMart.escapeHtml(productName)}</h1>
         ${subcategoryGroup ? `<p class="product-subcategory">${productType ? `${subcategoryGroup.name} · ${productType.name}` : subcategoryGroup.name}</p>` : ""}
         <div class="detail-seller-box">
           <span>Listed by</span>
@@ -619,7 +626,7 @@ function renderProductDetails() {
     try {
       window.AgriMart.addToCart(product.id, quantity);
       message.classList.remove("is-error");
-      message.textContent = `${product.name} added to your cart.`;
+      message.textContent = `${window.AgriMart.getProductName(product)} added to your cart.`;
     } catch (error) {
       message.classList.add("is-error");
       message.textContent = error.message;
@@ -682,6 +689,33 @@ function renderProductDetails() {
     if (status) status.textContent = "Demo question saved locally in this browser.";
   });
 }
+
+function showInitialSkeletons() {
+  document.querySelectorAll(".product-grid").forEach((grid) => {
+    if (grid.children.length || grid.closest("[hidden]")) return;
+    grid.setAttribute("aria-busy", "true");
+    const count = grid.id === "product-list" ? 6 : 4;
+    grid.innerHTML = Array.from({ length: count }, () => `
+      <div class="product-skeleton-card" aria-hidden="true">
+        <div class="skeleton-block skeleton-media"></div>
+        <div class="skeleton-block skeleton-line skeleton-line-short"></div>
+        <div class="skeleton-block skeleton-line skeleton-line-medium"></div>
+        <div class="skeleton-block skeleton-line"></div>
+        <div class="skeleton-block skeleton-button"></div>
+      </div>
+    `).join("");
+  });
+
+  const categories = document.querySelector("#home-categories");
+  if (categories && !categories.children.length) {
+    categories.setAttribute("aria-busy", "true");
+    categories.innerHTML = Array.from({ length: 4 }, () => (
+      '<div class="category-skeleton-card" aria-hidden="true"></div>'
+    )).join("");
+  }
+}
+
+showInitialSkeletons();
 
 document.addEventListener("DOMContentLoaded", () => {
   window.AgriMartBackend.ready.then(() => {
