@@ -5,11 +5,21 @@ const path = require("node:path");
 const root = __dirname;
 const host = process.env.HOST || "127.0.0.1";
 const port = Number(process.env.PORT || 8000);
-const geminiModel = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+const defaultGeminiModel = "gemini-3.8-flash";
+const defaultGeminiTimeoutMs = 20_000;
 const maxBodyBytes = 16 * 1024;
 const maxMessageLength = 2000;
 const requestsPerMinute = 20;
 const requestCounts = new Map();
+
+function sanitizeErrorMessage(message) {
+  if (typeof message !== "string") return "";
+  return message
+    .replace(/AIza[0-9A-Za-z_-]{10,}/g, "[redacted]")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 200);
+}
 
 const contentTypes = {
   ".css": "text/css; charset=utf-8",
@@ -102,7 +112,13 @@ function validateChat(payload) {
   return { language: languages[payload.language], messages };
 }
 
-async function handleChat(request, response) {
+async function handleChat(request, response, options = {}) {
+  const fetchImpl = options.fetchImpl || globalThis.fetch;
+  const env = options.env || process.env;
+  const logger = options.logger || console;
+  const geminiModel = env.GEMINI_MODEL || defaultGeminiModel;
+  const geminiTimeoutMs = Number(env.GEMINI_TIMEOUT_MS || defaultGeminiTimeoutMs);
+
   if (request.method !== "POST") {
     sendJson(response, 405, { error: "method_not_allowed" });
     return;
@@ -111,7 +127,8 @@ async function handleChat(request, response) {
     sendJson(response, 429, { error: "rate_limited" });
     return;
   }
-  if (!process.env.GEMINI_API_KEY) {
+  if (!env.GEMINI_API_KEY) {
+    logger.warn("Chat request rejected: GEMINI_API_KEY is not configured.");
     sendJson(response, 503, { error: "chat_not_configured" });
     return;
   }
@@ -129,6 +146,9 @@ async function handleChat(request, response) {
     sendJson(response, 400, { error: "invalid_request" });
     return;
   }
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), geminiTimeoutMs);
 
   try {
     const instructions = [
@@ -149,43 +169,84 @@ async function handleChat(request, response) {
       return result;
     }, []);
 
-    const apiResponse = await fetch(
+    const apiResponse = await fetchImpl(
       `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(geminiModel)}:generateContent`,
       {
         method: "POST",
         headers: {
-          "x-goog-api-key": process.env.GEMINI_API_KEY,
+          "x-goog-api-key": env.GEMINI_API_KEY,
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: instructions }] },
           contents,
-          generationConfig: { maxOutputTokens: 500 }
-        })
+          generationConfig: {
+            maxOutputTokens: 1024,
+            thinkingConfig: { thinkingLevel: "LOW" }
+          }
+        }),
+        signal: controller.signal
       }
     );
 
     if (!apiResponse.ok) {
-      console.error(`Gemini API request failed with status ${apiResponse.status}`);
+      let providerStatus = "";
+      let providerCode = apiResponse.status;
+      let providerMessage = "";
+      try {
+        const errorBody = await apiResponse.json();
+        providerStatus = typeof errorBody?.error?.status === "string" ? errorBody.error.status : "";
+        if (errorBody?.error?.code !== undefined) providerCode = errorBody.error.code;
+        providerMessage = sanitizeErrorMessage(errorBody?.error?.message);
+      } catch {
+        // Response body was not JSON; log HTTP status only.
+      }
+      logger.error("Gemini API request failed:", {
+        model: geminiModel,
+        httpStatus: apiResponse.status,
+        providerCode,
+        providerStatus: providerStatus || undefined,
+        providerMessage: providerMessage || undefined
+      });
       sendJson(response, 502, { error: "chat_provider_error" });
       return;
     }
 
     const result = await apiResponse.json();
-    const answer = (result.candidates?.[0]?.content?.parts || [])
+    const candidate = result.candidates?.[0];
+    const answer = (candidate?.content?.parts || [])
       .filter((part) => typeof part.text === "string" && !part.thought)
       .map((part) => part.text)
       .join("")
       .trim();
 
     if (!answer) {
+      logger.error("Gemini API returned empty answer:", {
+        model: geminiModel,
+        finishReason: candidate?.finishReason,
+        blockReason: result.promptFeedback?.blockReason,
+        candidateCount: Array.isArray(result.candidates) ? result.candidates.length : 0,
+        thoughtsTokenCount: result.usageMetadata?.thoughtsTokenCount,
+        candidatesTokenCount: result.usageMetadata?.candidatesTokenCount
+      });
       sendJson(response, 502, { error: "empty_chat_response" });
       return;
     }
     sendJson(response, 200, { answer });
   } catch (error) {
-    console.error("Gemini API request could not be completed:", error.message);
+    if (error?.name === "AbortError" || error?.name === "TimeoutError") {
+      logger.error(`Gemini API request timed out after ${geminiTimeoutMs}ms (model: ${geminiModel})`);
+      sendJson(response, 504, { error: "chat_provider_timeout" });
+      return;
+    }
+    logger.error("Gemini API request could not be completed:", {
+      model: geminiModel,
+      name: error?.name,
+      message: sanitizeErrorMessage(error?.message)
+    });
     sendJson(response, 502, { error: "chat_provider_unavailable" });
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 
@@ -221,20 +282,30 @@ function serveStatic(urlPath, response) {
   });
 }
 
-const server = http.createServer((request, response) => {
-  const url = new URL(request.url, `http://${request.headers.host || "localhost"}`);
-  if (url.pathname === "/api/chat") {
-    handleChat(request, response);
-    return;
-  }
-  if (request.method !== "GET" && request.method !== "HEAD") {
-    response.writeHead(405, { Allow: "GET, HEAD" });
-    response.end("Method not allowed");
-    return;
-  }
-  serveStatic(url.pathname, response);
-});
+function createServer(options = {}) {
+  return http.createServer((request, response) => {
+    const url = new URL(request.url, `http://${request.headers.host || "localhost"}`);
+    if (url.pathname === "/api/chat") {
+      handleChat(request, response, options);
+      return;
+    }
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      response.writeHead(405, { Allow: "GET, HEAD" });
+      response.end("Method not allowed");
+      return;
+    }
+    serveStatic(url.pathname, response);
+  });
+}
 
-server.listen(port, host, () => {
-  console.log(`AgriMart is running at http://${host}:${port}`);
-});
+if (require.main === module) {
+  const server = createServer();
+  server.listen(port, host, () => {
+    const configuredModel = process.env.GEMINI_MODEL || defaultGeminiModel;
+    console.log(
+      `AgriMart is running at http://${host}:${port} (Gemini model: ${configuredModel}, key configured: ${Boolean(process.env.GEMINI_API_KEY)})`
+    );
+  });
+}
+
+module.exports = { createServer, handleChat };
