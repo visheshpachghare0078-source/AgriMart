@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse seeds, fertilizers, machinery, irrigation, animal care and more on the AgriMart marketplace.">
+  <title>Shop agricultural products | AgriMart</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/data.js" defer></script>
+  <script src="../js/supabase.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/chatbot.js" defer></script>
+  <script src="../js/products.js" defer></script>
+</head>
+<body>
+  <div data-site-header></div>
+  <main id="main-content" class="container page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><span>Products</span></nav>
+    <div class="page-title-row">
+      <p class="eyebrow" data-i18n="catalog.eyebrow">From independent agricultural companies</p>
+      <h1 id="catalog-title" data-i18n="catalog.title">Shop farm essentials</h1>
+      <p class="page-intro" data-i18n="catalog.intro">Compare supplier companies, prices, discounts, ratings, and stock availability in one place.</p>
+    </div>
+
+    <div class="mobile-filter-bar">
+      <button id="mobile-filter-toggle" class="mobile-filter-toggle" type="button" aria-expanded="false" aria-controls="filter-panel">
+        <span aria-hidden="true">☰</span>
+        <span>Filters</span>
+        <span id="filter-count-badge" class="filter-count-badge" hidden>0</span>
+      </button>
+    </div>
+
+    <section class="catalog" aria-label="Product catalog">
+      <aside id="filter-panel" class="filter-panel" aria-label="Filter products">
+        <div class="filter-heading-row">
+          <h2 data-i18n="catalog.filters">Filters</h2>
+          <button id="clear-filters" class="text-button" type="button" data-i18n="catalog.clearAll">Clear all</button>
+        </div>
+
+        <label class="filter-option filter-option-offers">
+          <input id="offers-only-filter" type="checkbox">
+          <span data-i18n="catalog.offersOnly">Special offers only</span>
+        </label>
+
+        <h3 data-i18n="catalog.categories">Categories</h3>
+        <div id="category-filters" class="filter-options"></div>
+
+        <div id="subcategory-control" class="filter-control">
+          <label class="sort-label" for="subcategory-filter" data-i18n="catalog.subcategory">Subcategory</label>
+          <select id="subcategory-filter"><option value="">All subcategories</option></select>
+        </div>
+
+        <h3 data-i18n="catalog.priceRange">Price range</h3>
+        <div class="price-range">
+          <label><span class="sr-only">Minimum price</span><span>₹</span><input id="minimum-price" type="number" min="0" placeholder="Min"></label>
+          <span aria-hidden="true">–</span>
+          <label><span class="sr-only">Maximum price</span><span>₹</span><input id="maximum-price" type="number" min="0" placeholder="Max"></label>
+        </div>
+
+        <h3 data-i18n="catalog.companies">Supplier companies</h3>
+        <div id="company-filters" class="filter-options company-filter-options"></div>
+      </aside>
+
+      <div class="catalog-content">
+        <div class="catalog-summary">
+          <p id="results-summary" aria-live="polite"></p>
+          <label class="catalog-sort" for="sort-products">
+            <span data-i18n="catalog.sortBy">Sort by</span>
+            <select id="sort-products">
+              <option value="featured">Featured</option>
+              <option value="popular">Best selling</option>
+              <option value="newest">New arrivals</option>
+              <option value="rating">Top rated</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              <option value="name">Name (A–Z)</option>
+            </select>
+          </label>
+        </div>
+        <div id="active-filters" class="active-filters" aria-label="Active filters" hidden></div>
+        <div class="product-grid catalog-product-grid" id="product-list" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <div data-site-footer></div>
+</body>
+</html>

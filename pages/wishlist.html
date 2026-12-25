@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View products saved to your AgriMart wishlist in this browser.">
+  <title>Wishlist | AgriMart</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/data.js" defer></script>
+  <script src="../js/supabase.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/chatbot.js" defer></script>
+  <script src="../js/wishlist.js" defer></script>
+</head>
+<body>
+  <div data-site-header></div>
+  <main id="main-content" class="container page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><span>Wishlist</span></nav>
+    <section class="page-heading"><p class="eyebrow" data-i18n="wishlist.eyebrow">Keep your favorites close</p><h1 data-i18n="wishlist.title">Your wishlist</h1></section>
+    <div id="wishlist-content" aria-live="polite"></div>
+    <p class="demo-note">Your wishlist is saved in this browser only.</p>
+  </main>
+  <div data-site-footer></div>
+</body>
+</html>

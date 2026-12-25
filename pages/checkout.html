@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Complete a sample AgriMart checkout in this browser demo.">
+  <title>Checkout | AgriMart</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/data.js" defer></script>
+  <script src="../js/supabase.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/chatbot.js" defer></script>
+  <script src="../js/checkout.js" defer></script>
+</head>
+<body>
+  <div data-site-header></div>
+  <main id="main-content" class="container page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="cart.html">Cart</a><span aria-hidden="true">/</span><span>Checkout</span></nav>
+    <section class="page-heading"><p class="eyebrow" data-i18n="checkout.eyebrow">One last step</p><h1 data-i18n="checkout.title">Checkout</h1></section>
+    <div class="demo-banner" role="note">
+      <span aria-hidden="true">ℹ️</span>
+      <div><strong>Demo checkout only:</strong> No payment is collected, no shipping is arranged, and delivery details entered below are not saved or sent to any server.</div>
+    </div>
+    <div id="checkout-content" aria-live="polite"></div>
+  </main>
+  <div data-site-footer></div>
+</body>
+</html>

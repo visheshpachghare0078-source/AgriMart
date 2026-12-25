@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sample seasonal crop calendar with regional growing tasks and relevant supply categories on AgriMart.">
+  <title>Crop calendar (demo) | AgriMart</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/data.js" defer></script>
+  <script src="../js/supabase.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/chatbot.js" defer></script>
+  <script src="../js/crop-calendar.js" defer></script>
+</head>
+<body>
+  <div data-site-header></div>
+  <main id="main-content" class="container page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><span>Crop calendar</span></nav>
+    <section class="page-heading">
+      <p class="eyebrow" data-i18n="calendar.eyebrow">Seasonal planning tool</p>
+      <h1 data-i18n="calendar.title">Crop calendar</h1>
+      <p class="page-intro" data-i18n="calendar.intro">Pick a crop and region to view seasonal growing tasks and browse matching supply categories.</p>
+    </section>
+    <div class="demo-banner" role="note">
+      <span aria-hidden="true">ℹ️</span>
+      <div data-i18n="calendar.demoBanner">Demo sample calendar data: These growing windows and tasks are general examples for prototype purposes only. Always confirm sowing dates and crop care with local agricultural extension guidance.</div>
+    </div>
+    <div class="calendar-controls">
+      <label for="calendar-crop"><span data-i18n="calendar.cropLabel">Select crop</span>
+        <select id="calendar-crop"></select>
+      </label>
+      <label for="calendar-region"><span data-i18n="calendar.regionLabel">Select location / region</span>
+        <select id="calendar-region"></select>
+      </label>
+    </div>
+    <div id="calendar-output" aria-live="polite"></div>
+  </main>
+  <div data-site-footer></div>
+</body>
+</html>

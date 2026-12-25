@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review and track sample orders stored in your browser.">
+  <title>Orders &amp; tracking | AgriMart</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/data.js" defer></script>
+  <script src="../js/supabase.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/chatbot.js" defer></script>
+  <script src="../js/orders.js" defer></script>
+</head>
+<body>
+  <div data-site-header></div>
+  <main id="main-content" class="container page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><span>Order history</span></nav>
+    <section class="page-heading"><p class="eyebrow" data-i18n="orders.eyebrow">Your purchases</p><h1 data-i18n="orders.title">Order history &amp; tracking</h1></section>
+    <div class="demo-banner" role="note">
+      <span aria-hidden="true">ℹ️</span>
+      <div><strong>Local demo orders only:</strong> Orders shown here are stored in this browser. No real shipment, carrier tracking, or payment is connected.</div>
+    </div>
+    <section class="tracking-search" aria-labelledby="tracking-title">
+      <h2 id="tracking-title">Look up a demo order</h2>
+      <form id="tracking-form">
+        <label for="tracking-id">Order ID</label>
+        <div>
+          <input id="tracking-id" name="orderId" type="text" placeholder="e.g. AGR-..." required>
+          <button class="button button-primary" type="submit">Find order</button>
+        </div>
+        <p id="tracking-result" role="status"></p>
+      </form>
+    </section>
+    <section class="orders-section" aria-labelledby="orders-title">
+      <h2 id="orders-title">Recent orders</h2>
+      <div id="orders-list"></div>
+    </section>
+  </main>
+  <div data-site-footer></div>
+</body>
+</html>

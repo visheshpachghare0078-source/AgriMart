@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: agrimart
+    runtime: node
+    buildCommand: node --check server.js && node --check js/supabase.js
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: NODE_ENV
+        value: production
+      - key: OPENAI_API_KEY
+        sync: false

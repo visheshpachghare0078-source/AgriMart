@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shop seeds, fertilizers, irrigation equipment, farm tools and more from agricultural companies on AgriMart.">
+  <title>AgriMart | Agricultural products for every farm</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/supabase.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/chatbot.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/schemes.js" defer></script>
+</head>
+<body>
+  <div data-site-header></div>
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">Trusted marketplace mediator for growers</span>
+          </div>
+          <h1 id="hero-title"><span data-i18n="hero.titleLine1" style="color:inherit">Everything your farm needs.</span><br><span data-i18n="hero.titleLine2">All in one place.</span></h1>
+          <p class="hero-copy" data-i18n="hero.copy">Compare quality seeds, fertilizers, crop care, irrigation, and machinery from independent agricultural companies—clearly organized for your next growing season.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="pages/products.html"><span data-i18n="hero.ctaPrimary">Shop farm products</span> <span aria-hidden="true">→</span></a>
+            <a class="button button-outline" href="#categories-title" data-i18n="hero.ctaSecondary">Browse categories</a>
+          </div>
+          <div class="hero-trust-row">
+            <span><strong>✓</strong> <span data-i18n="hero.trust1">Independent supplier companies</span></span>
+            <span><strong>✓</strong> <span data-i18n="hero.trust2">Clear prices &amp; stock</span></span>
+            <span><strong>✓</strong> <span data-i18n="hero.trust3">Easy crop filtering</span></span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo-frame">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=85" alt="Sunlit green agricultural farmland stretching toward the horizon">
+          </div>
+          <div class="hero-floating-card">
+            <span class="hero-floating-icon" aria-hidden="true">🌱</span>
+            <div>
+              <strong data-i18n="hero.cardTitle">Compare across suppliers</strong>
+              <small data-i18n="hero.cardSub">Every listing names its company directly</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="categories-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="home.catEyebrow">Find your essentials</p>
+          <h2 id="categories-title" data-i18n="home.catTitle">Shop by category</h2>
+          <p class="section-subtitle" data-i18n="home.catSub">Explore all marketplace categories, including Fertilizers &amp; Nutrition and Exotic &amp; Specialty Farming.</p>
+        </div>
+        <a class="text-link" href="pages/products.html"><span data-i18n="home.browseAll">Browse all products</span> <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="category-grid" id="home-categories"></div>
+    </section>
+
+    <section class="section section-cream" id="farm-recommendations-section" aria-labelledby="farm-rec-title" hidden>
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" data-i18n="home.recEyebrow">Tailored to your saved farm profile</p>
+            <h2 id="farm-rec-title" data-i18n="home.recTitle">Recommended for your farm</h2>
+            <p class="section-subtitle" id="farm-rec-subtitle"></p>
+          </div>
+          <a class="text-link" href="pages/account.html#farm-profile"><span data-i18n="home.editProfile">Edit farm profile</span> <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="product-grid" id="farm-recommendations"></div>
+      </div>
+    </section>
+
+    <section class="section section-surface" aria-labelledby="best-selling-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" data-i18n="home.bestEyebrow">Grower favorites</p>
+            <h2 id="best-selling-title" data-i18n="home.bestTitle">Best selling products</h2>
+          </div>
+          <a class="text-link" href="pages/products.html?sort=popular"><span data-i18n="home.bestLink">Shop best sellers</span> <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="product-grid" id="best-selling-products"></div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="new-arrivals-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="home.newEyebrow">Just added to the marketplace</p>
+          <h2 id="new-arrivals-title" data-i18n="home.newTitle">New arrivals</h2>
+        </div>
+        <a class="text-link" href="pages/products.html?sort=newest"><span data-i18n="home.newLink">See new products</span> <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="product-grid" id="new-arrival-products"></div>
+    </section>
+
+    <section class="section section-cream" aria-labelledby="brands-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" data-i18n="home.brandsEyebrow">A marketplace built around choice</p>
+            <h2 id="brands-title" data-i18n="home.brandsTitle">Featured supplier companies</h2>
+            <p class="section-subtitle" data-i18n="home.brandsSub">AgriMart connects you directly to product listings from these companies.</p>
+          </div>
+          <a class="text-link" href="pages/supplier.html"><span data-i18n="home.brandsLink">View all suppliers</span> <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="brand-grid" id="featured-brands"></div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="crops-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="home.cropsEyebrow">Choose what you grow</p>
+          <h2 id="crops-title" data-i18n="home.cropsTitle">Shop by crop</h2>
+        </div>
+      </div>
+      <div class="crop-grid" id="crop-grid"></div>
+    </section>
+
+    <section class="section schemes-section" id="subsidies-schemes" aria-labelledby="schemes-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Government support</p>
+            <h2 id="schemes-title">Subsidies &amp; Schemes</h2>
+            <p class="section-subtitle">Browse verified official government information for farmer support programmes.</p>
+          </div>
+          <a class="text-link" href="pages/schemes.html">View all schemes <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="scheme-filter-toolbar" aria-label="Scheme location">
+          <label>
+            <span>Country</span>
+            <select id="home-scheme-country" data-scheme-country>
+              <option value="India">India</option>
+            </select>
+          </label>
+          <label>
+            <span>State / Union Territory</span>
+            <select id="home-scheme-state" data-scheme-state>
+              <option value="">All India</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Madhya Pradesh">Madhya Pradesh</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Punjab">Punjab</option>
+              <option value="Haryana">Haryana</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="Gujarat">Gujarat</option>
+              <option value="Tamil Nadu">Tamil Nadu</option>
+            </select>
+          </label>
+        </div>
+        <div class="scheme-grid" id="home-schemes" aria-live="polite"></div>
+        <p class="scheme-disclaimer"><strong>Information only:</strong> AgriMart lists public government information and links to official application or information pages. We do not approve applications, decide eligibility, or provide subsidies.</p>
+      </div>
+    </section>
+
+    <section class="offer-section" aria-labelledby="offers-title">
+      <div class="container offer-inner">
+        <div class="offer-copy">
+          <p class="eyebrow" data-i18n="home.offerEyebrow">Seasonal savings</p>
+          <h2 id="offers-title" data-i18n="home.offerTitle">Good value for your next growing season</h2>
+          <p data-i18n="home.offerCopy">Explore current price reductions on selected farm essentials listed by marketplace companies.</p>
+          <a class="button button-light" href="pages/products.html?offers=1"><span data-i18n="home.offerCta">Shop special offers</span> <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="offer-visual" aria-hidden="true">
+          <span>🌾</span>
+          <strong data-i18n="home.offerVisualTitle">Save on farm essentials</strong>
+          <small data-i18n="home.offerVisualSub">Compare discounted listings</small>
+        </div>
+      </div>
+    </section>
+    <section class="section container offer-products" aria-labelledby="offer-products-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="home.offerProductsEyebrow">Current reductions</p>
+          <h2 id="offer-products-title" data-i18n="home.offerProductsTitle">Featured offers</h2>
+        </div>
+        <a class="text-link" href="pages/products.html?offers=1"><span data-i18n="home.offerViewAll">View all offers</span> <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="product-grid" id="offer-products"></div>
+    </section>
+
+    <section class="section section-surface" id="why-agrimart" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" data-i18n="home.whyEyebrow">A simpler way to shop</p>
+            <h2 id="why-title" data-i18n="home.whyTitle">Why choose AgriMart?</h2>
+          </div>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit-card"><span aria-hidden="true">⌕</span><h3 data-i18n="home.why1Title">Easy to compare</h3><p data-i18n="home.why1Body">Browse products from different agricultural companies and compare the details that matter most.</p></article>
+          <article class="benefit-card"><span aria-hidden="true">🌾</span><h3 data-i18n="home.why2Title">Made for farm needs</h3><p data-i18n="home.why2Body">Explore supplies for crops, soil nutrition, irrigation, equipment, and animal husbandry in one catalog.</p></article>
+          <article class="benefit-card"><span aria-hidden="true">🏷️</span><h3 data-i18n="home.why3Title">Clear product details</h3><p data-i18n="home.why3Body">See supplier company, ratings, price, discount, and stock status before you add items to your cart.</p></article>
+          <article class="benefit-card"><span aria-hidden="true">🤝</span><h3 data-i18n="home.why4Title">Marketplace mediator</h3><p data-i18n="home.why4Body">AgriMart helps growers discover suppliers. Every product listing names the agricultural company behind it.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="reviews-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="home.reviewsEyebrow">From the growing community</p>
+          <h2 id="reviews-title" data-i18n="home.reviewsTitle">What farmers say</h2>
+        </div>
+      </div>
+      <div class="review-grid" id="review-grid"></div>
+      <p class="demo-note" data-i18n="home.reviewsDemo">Sample customer reviews shown for this front-end website demo.</p>
+    </section>
+
+    <section class="newsletter-section" aria-labelledby="newsletter-title">
+      <div class="container newsletter-inner">
+        <div>
+          <p class="eyebrow" data-i18n="home.newsEyebrow">Seasonal updates</p>
+          <h2 id="newsletter-title" data-i18n="home.newsTitle">Get seasonal farm updates</h2>
+          <p data-i18n="home.newsCopy">Sign up for product news, growing tips, and marketplace announcements.</p>
+        </div>
+        <form id="newsletter-form" class="newsletter-form">
+          <label class="sr-only" for="newsletter-email">Email address</label>
+          <input id="newsletter-email" name="email" type="email" placeholder="Your email address" data-i18n-placeholder="home.newsPlaceholder" autocomplete="email" required>
+          <button class="button button-primary" type="submit" data-i18n="home.newsButton">Subscribe</button>
+          <p class="newsletter-demo-note" data-i18n="home.newsDemo">Demo only: newsletter sign-ups are not sent or stored.</p>
+          <p role="status" class="newsletter-message"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div data-site-footer></div>
+</body>
+</html>
