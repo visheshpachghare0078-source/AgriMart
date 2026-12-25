@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Review and track sample orders stored in your browser.">
+  <meta name="description" content="Review signed-in marketplace orders, fulfillment status, and sandbox resolution requests.">
   <title>Orders &amp; tracking | AgriMart</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../css/styles.css">
@@ -24,14 +24,14 @@
     <section class="page-heading"><p class="eyebrow" data-i18n="orders.eyebrow">Your purchases</p><h1 data-i18n="orders.title">Order history &amp; tracking</h1></section>
     <div class="demo-banner" role="note">
       <span aria-hidden="true">ℹ️</span>
-      <div><strong>Demo orders only:</strong> Signed-in order history syncs to your account; guest orders stay in this browser. No real shipment, carrier tracking, or payment is connected.</div>
+      <div><strong>Prototype orders:</strong> Signed-in marketplace orders are stored in Supabase; guest sample orders stay in this browser. Payment is sandbox simulation only and shipment references are entered manually.</div>
     </div>
     <section class="tracking-search" aria-labelledby="tracking-title">
-      <h2 id="tracking-title">Look up a demo order</h2>
+      <h2 id="tracking-title">Look up an order</h2>
       <form id="tracking-form">
         <label for="tracking-id">Order ID</label>
         <div>
-          <input id="tracking-id" name="orderId" type="text" placeholder="e.g. AGR-..." required>
+          <input id="tracking-id" name="orderId" type="text" placeholder="Order number (e.g. AGR-...)" required>
           <button class="button button-primary" type="submit">Find order</button>
         </div>
         <p id="tracking-result" role="status"></p>

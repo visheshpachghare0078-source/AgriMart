@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage an AgriMart supplier application, product listings, and fulfillment.">
+  <title>Company workspace | AgriMart</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/data.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="../js/supabase.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/chatbot.js" defer></script>
+  <script src="../js/seller.js" defer></script>
+</head>
+<body>
+  <div data-site-header></div>
+  <main id="main-content" class="container page-main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><span>Company workspace</span></nav>
+    <section class="page-heading">
+      <p class="eyebrow">For supplier companies</p>
+      <h1>Company workspace</h1>
+      <p class="page-intro">Apply to join AgriMart, manage approved product listings, and update fulfillment for your orders.</p>
+    </section>
+    <div class="demo-banner" role="note">
+      <span aria-hidden="true">ℹ️</span>
+      <div><strong>Prototype workflow:</strong> New companies and product listings need admin approval. Checkout uses sandbox simulation only; shipping updates are entered manually.</div>
+    </div>
+    <div id="seller-content" aria-live="polite"></div>
+  </main>
+  <div data-site-footer></div>
+</body>
+</html>

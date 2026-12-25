@@ -464,6 +464,26 @@
   .community-section {
     padding: 18px;
   }
+
+  .admin-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-dashboard-grid > .dashboard-card:last-child {
+    grid-column: auto;
+  }
+
+  .admin-queue-card,
+  .supplier-workspace-heading {
+    flex-direction: column;
+  }
+
+  .admin-review-actions,
+  .seller-fulfillment-form {
+    flex-basis: auto;
+    width: 100%;
+    justify-content: flex-start;
+  }
 }
 
 @media (max-width: 560px) {
@@ -597,6 +617,10 @@
     opacity: 0.38;
   }
 
+  .hero-vanta-background {
+    opacity: 0.48;
+  }
+
   .app-loader {
     backdrop-filter: blur(4px);
   }
@@ -608,6 +632,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-vanta-background {
+    display: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+
   body::before,
   body::after {
     animation: none !important;

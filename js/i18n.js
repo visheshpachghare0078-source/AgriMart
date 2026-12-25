@@ -7,7 +7,7 @@ window.AgriMartI18n = (() => {
       // Utility & Header
       "utility.demo": "Demo",
       "utility.marketplaceNote": "Products are listed by independent agricultural companies.",
-      "utility.noBackend": "No real payments, accounts, alerts, or shipping connected",
+      "utility.noBackend": "Account & order records connected · sandbox payment only",
       "utility.languageLabel": "Language",
       "skipToContent": "Skip to main content",
       "search.placeholder": "Search seeds, fertilizers, companies, crops...",
@@ -155,7 +155,7 @@ window.AgriMartI18n = (() => {
       "calendar.regionLabel": "Select location / region",
       "account.eyebrow": "Your AgriMart workspace",
       "account.title": "Account & farm profile",
-      "account.intro": "Sign in to sync your farm profile, wishlist, cart, and sample order history across devices.",
+      "account.intro": "Sign in to manage your account and view marketplace orders across devices.",
       "cart.eyebrow": "Review your selections",
       "cart.title": "Your shopping cart",
       "wishlist.eyebrow": "Keep your favorites close",
@@ -167,24 +167,26 @@ window.AgriMartI18n = (() => {
 
       // Footer
       "footer.about": "A front-end agriculture marketplace connecting growers with independent agricultural companies.",
-      "footer.demoPill": "Demo only · No backend, payment, or shipping",
+      "footer.demoPill": "Prototype · sandbox payment · manual fulfillment",
       "footer.shop": "Shop",
       "footer.growerTools": "Grower tools",
       "footer.info": "Marketplace info",
       "footer.suppliers": "Suppliers directory",
+      "footer.sellerWorkspace": "Company workspace",
+      "footer.adminWorkspace": "Marketplace administration",
       "footer.compare": "Compare products",
       "footer.howDemoWorks": "How this demo works",
       "footer.whyAgriMart": "Why AgriMart",
       "footer.support": "Support (placeholder): help@agrimart.example",
       "footer.hours": "Mon–Sat · 9:00–17:00",
       "footer.copyright": "AgriMart Marketplace Demo",
-      "footer.disclaimer": "Products are listed by independent agricultural companies. Accounts, payments, alerts, shipping, and calendar data are demo-only."
+      "footer.disclaimer": "Products are supplied by independent companies. Payments are sandbox-only; shipping, alerts, and calendar data are not externally connected."
     },
 
     hi: {
       "utility.demo": "डेमो",
       "utility.marketplaceNote": "उत्पाद स्वतंत्र कृषि कंपनियों द्वारा सूचीबद्ध किए गए हैं।",
-      "utility.noBackend": "वास्तविक भुगतान, खाते, अलर्ट या डिलीवरी जुड़ी नहीं है",
+      "utility.noBackend": "खाता और ऑर्डर रिकॉर्ड जुड़े हैं · केवल सैंडबॉक्स भुगतान",
       "utility.languageLabel": "भाषा",
       "skipToContent": "मुख्य सामग्री पर जाएँ",
       "search.placeholder": "बीज, उर्वरक, कंपनियाँ, फसलें खोजें...",
@@ -328,7 +330,7 @@ window.AgriMartI18n = (() => {
       "calendar.regionLabel": "स्थान / क्षेत्र चुनें",
       "account.eyebrow": "आपका AgriMart कार्यक्षेत्र",
       "account.title": "खाता और फ़ार्म प्रोफ़ाइल",
-      "account.intro": "अपने खेत की प्रोफ़ाइल, विशलिस्ट, कार्ट और नमूना ऑर्डर इतिहास को डिवाइसों पर सिंक करने के लिए साइन इन करें।",
+      "account.intro": "अपना खाता प्रबंधित करने और अलग-अलग डिवाइस पर मार्केटप्लेस ऑर्डर देखने के लिए साइन इन करें।",
       "cart.eyebrow": "अपने चयन की समीक्षा करें",
       "cart.title": "आपकी शॉपिंग कार्ट",
       "wishlist.eyebrow": "पसंदीदा उत्पाद सहेजें",
@@ -339,24 +341,26 @@ window.AgriMartI18n = (() => {
       "orders.title": "ऑर्डर इतिहास और ट्रैकिंग",
 
       "footer.about": "किसानों को स्वतंत्र कृषि कंपनियों से जोड़ने वाला फ्रंट-एंड कृषि मार्केटप्लेस।",
-      "footer.demoPill": "केवल डेमो · कोई बैकएंड, भुगतान या शिपिंग नहीं",
+      "footer.demoPill": "प्रोटोटाइप · सैंडबॉक्स भुगतान · मैन्युअल पूर्ति",
       "footer.shop": "खरीदारी",
       "footer.growerTools": "किसान उपकरण",
       "footer.info": "मार्केटप्लेस जानकारी",
       "footer.suppliers": "आपूर्तिकर्ता निर्देशिका",
+      "footer.sellerWorkspace": "कंपनी कार्यक्षेत्र",
+      "footer.adminWorkspace": "मार्केटप्लेस प्रशासन",
       "footer.compare": "उत्पाद तुलना",
       "footer.howDemoWorks": "यह डेमो कैसे काम करता है",
       "footer.whyAgriMart": "AgriMart क्यों",
       "footer.support": "सहायता (उदाहरण): help@agrimart.example",
       "footer.hours": "सोम–शनि · 9:00–17:00",
       "footer.copyright": "AgriMart मार्केटप्लेस डेमो",
-      "footer.disclaimer": "उत्पाद स्वतंत्र कृषि कंपनियों द्वारा सूचीबद्ध हैं। खाते, भुगतान, अलर्ट, शिपिंग और कैलेंडर केवल डेमो हैं।"
+      "footer.disclaimer": "उत्पाद स्वतंत्र कंपनियों द्वारा दिए जाते हैं। भुगतान केवल सैंडबॉक्स है; शिपिंग, अलर्ट और कैलेंडर बाहरी सेवाओं से जुड़े नहीं हैं।"
     },
 
     mr: {
       "utility.demo": "डेमो",
       "utility.marketplaceNote": "उत्पादने स्वतंत्र कृषी कंपन्यांद्वारे सूचीबद्ध केलेली आहेत.",
-      "utility.noBackend": "प्रत्यक्ष पेमेंट, खाते, अलर्ट किंवा शिपिंग जोडलेले नाही",
+      "utility.noBackend": "खाते आणि ऑर्डर नोंदी जोडलेल्या · फक्त सॅण्डबॉक्स पेमेंट",
       "utility.languageLabel": "भाषा",
       "skipToContent": "मुख्य मजकुराकडे जा",
       "search.placeholder": "बियाणे, खते, कंपन्या, पिके शोधा...",
@@ -500,7 +504,7 @@ window.AgriMartI18n = (() => {
       "calendar.regionLabel": "ठिकाण / विभाग निवडा",
       "account.eyebrow": "तुमचे AgriMart कार्यक्षेत्र",
       "account.title": "खाते आणि फार्म प्रोफाईल",
-      "account.intro": "तुमची फार्म प्रोफाईल, विशलिस्ट, कार्ट आणि नमुना ऑर्डर इतिहास वेगवेगळ्या डिव्हाइसवर सिंक करण्यासाठी साइन इन करा.",
+      "account.intro": "तुमचे खाते व्यवस्थापित करण्यासाठी आणि वेगवेगळ्या डिव्हाइसवर मार्केटप्लेस ऑर्डर पाहण्यासाठी साइन इन करा.",
       "cart.eyebrow": "तुमच्या निवडीची पाहणी करा",
       "cart.title": "तुमची शॉपिंग कार्ट",
       "wishlist.eyebrow": "आवडती उत्पादने जवळ ठेवा",
@@ -511,18 +515,20 @@ window.AgriMartI18n = (() => {
       "orders.title": "ऑर्डर इतिहास आणि ट्रॅकिंग",
 
       "footer.about": "शेतकऱ्यांना स्वतंत्र कृषी कंपन्यांशी जोडणारे फ्रंट-एंड कृषी मार्केटप्लेस.",
-      "footer.demoPill": "फक्त डेमो · बॅकएंड, पेमेंट किंवा शिपिंग नाही",
+      "footer.demoPill": "प्रोटोटाइप · सॅण्डबॉक्स पेमेंट · मॅन्युअल पूर्तता",
       "footer.shop": "खरेदी",
       "footer.growerTools": "शेतकरी साधने",
       "footer.info": "मार्केटप्लेस माहिती",
       "footer.suppliers": "पुरवठादार निर्देशिका",
+      "footer.sellerWorkspace": "कंपनी कार्यक्षेत्र",
+      "footer.adminWorkspace": "मार्केटप्लेस प्रशासन",
       "footer.compare": "उत्पादने तुलना",
       "footer.howDemoWorks": "हा डेमो कसा चालतो",
       "footer.whyAgriMart": "AgriMart का",
       "footer.support": "मदत (उदाहरण): help@agrimart.example",
       "footer.hours": "सोम–शनि · 9:00–17:00",
       "footer.copyright": "AgriMart मार्केटप्लेस डेमो",
-      "footer.disclaimer": "उत्पादने स्वतंत्र कृषी कंपन्यांद्वारे सूचीबद्ध आहेत. खाते, पेमेंट, अलर्ट, शिपिंग आणि दिनदर्शिका फक्त डेमो आहेत."
+      "footer.disclaimer": "उत्पादने स्वतंत्र कंपन्यांकडून पुरवली जातात. पेमेंट फक्त सॅण्डबॉक्स आहे; शिपिंग, अलर्ट आणि दिनदर्शिका बाह्य सेवांशी जोडलेली नाहीत."
     }
   };
 

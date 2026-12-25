@@ -1,6 +1,6 @@
 # AgriMart
 
-AgriMart is a plain HTML, CSS, and vanilla JavaScript agriculture marketplace demo. Independent agricultural companies supply the listed products, and AgriMart acts as the marketplace connecting those companies with growers. Supabase stores the public catalog, schemes, user accounts, and signed-in account state; a small Node.js server serves the site and proxies general chatbot questions to Google Gemini. Checkout remains a demo: no payment processing, shipment tracking, or external alert delivery is connected.
+AgriMart is a plain HTML, CSS, and vanilla JavaScript agriculture marketplace prototype. Independent agricultural companies supply the listed products, and AgriMart acts as the marketplace connecting those companies with growers. Supabase stores the public catalog, schemes, account state, supplier workflows, marketplace orders, and fulfillment events; a small Node.js server serves the site and proxies general chatbot questions to Google Gemini. Checkout uses sandbox-only payment simulation: no payment processor, carrier, or external refund service is connected.
 
 ## Open it locally
 
@@ -11,7 +11,7 @@ AgriMart is a plain HTML, CSS, and vanilla JavaScript agriculture marketplace de
    node server.js
    ```
 
-   The Supabase publishable key is used in the browser with read-only row-level security policies. Do not add a Supabase service-role key to frontend code. For AI answers, create a Gemini API key in [Google AI Studio](https://aistudio.google.com/api-keys) and set `GEMINI_API_KEY` in the server environment. Keep it private; do not put it in JavaScript or HTML. The default model is `gemini-3.8-flash`, which currently has a free tier with usage limits. Free-tier prompts and responses may be used by Google to improve its products; do not send sensitive information.
+   The Supabase publishable key is used in the browser. RLS policies and authenticated database functions control marketplace operations; never add a Supabase service-role key to frontend code. For AI answers, create a Gemini API key in [Google AI Studio](https://aistudio.google.com/api-keys) and set `GEMINI_API_KEY` in the server environment. Keep it private; do not put it in JavaScript or HTML. The default model is `gemini-3.8-flash`, which currently has a free tier with usage limits. Free-tier prompts and responses may be used by Google to improve its products; do not send sensitive information.
 
 3. Visit <http://localhost:8000> in your browser. Stop the server with `Ctrl+C` when finished. Node.js 18 or newer is required.
 4. For local email confirmation, add `http://localhost:8000/**` to the Supabase Auth redirect URL allowlist.
@@ -26,7 +26,17 @@ The database schema is in `supabase/migrations/`; `supabase/seed.sql` contains r
 
 - The Account page supports email/password sign-up, sign-in, and sign-out using the Supabase JavaScript client. Configure the Supabase Auth email provider and set the Auth **Site URL** to `https://agrimart-wu8r.onrender.com`. Add `https://agrimart-wu8r.onrender.com/**` and `http://localhost:8000/**` to the Auth redirect URL allowlist for production and local testing.
 - Apply `supabase/migrations/20261225163500_user_app_state.sql` to create the account-state table and owner-only row-level security policies. Do not disable RLS or add a service-role key to the browser.
-- Signed-in farm profiles, wishlists, carts, and sample order history sync to the user's row in Supabase. Checkout delivery details are not saved. Guest data remains in the current browser.
+- Apply `supabase/migrations/20261225180000_marketplace_workflows.sql` and `supabase/migrations/20261225182000_product_moderation.sql` to enable supplier onboarding, protected listings, sandbox checkout, order history, fulfillment, and admin review. These migrations create the product-image storage bucket and policies as well.
+- To authorize a platform administrator, first create/sign in to the intended account, then add only that account to `public.platform_admins` using the Supabase SQL editor:
+
+  ```sql
+  insert into public.platform_admins (user_id)
+  select id from auth.users where email = 'admin@example.test'
+  on conflict (user_id) do nothing;
+  ```
+
+  Replace the example email with the intended administrator account. Do not expose administrator credentials or assign this role to public users. The `pages/admin.html` queues are hidden behind this database role check.
+- Signed-in farm profiles, wishlists, carts, and local demo orders sync to the user's account-state row. Persistent marketplace orders and delivery details are stored separately and visible to the buyer, approved suppliers fulfilling an order, and platform administrators. Guest data remains in the current browser.
 - When a user signs in for the first time and has no cloud row, the current browser data is imported. If a cloud row already exists, that account's data replaces the browser's account-data keys. Signing out clears those keys from the browser; signing back in reloads the account's cloud data.
 - Email confirmation behavior depends on the Supabase Auth email settings. If confirmation is enabled, users must confirm their address before signing in.
 
@@ -43,13 +53,16 @@ The Supabase publishable key is intentionally client-visible and is limited to r
 
 ### Core marketplace
 - **Multi-language switcher (`English`, `हिन्दी`, `मराठी`)** — Switch languages from the top utility bar (`js/i18n.js`). Preference persists in `localStorage["agrimart-lang"]` and updates UI labels, navigation, categories, crops, product card actions, and page headings without reloading.
+- **Homepage animated bird background (`js/hero-background.js`)** — Loads pinned Vanta.js and Three.js CDN scripts only when the homepage hero is visible and reduced motion is not requested. The transparent effect uses AgriMart green and amber colors; an existing static hero remains if the libraries cannot load. Internet access is required for the effect.
 - **Supabase catalog and accounts (`js/supabase.js`, `js/auth.js`, `supabase/migrations/`)** — Reads active catalog data publicly and uses Supabase Auth for email/password accounts. RLS restricts each account-state row to its owner.
 - **AgriMart assistant (`js/chatbot.js`, `server.js`)** — Floating assistant available on every page in English, Hindi, and Marathi. Catalog, cart, and other known AgriMart questions are answered locally; general questions are sent through the Node backend to Google Gemini. Only questions sent for AI answers and their prior AI-chat context are forwarded; marketplace-only lookups stay in the browser.
 - **Search & filters (`pages/products.html`)** — Search across products, companies, categories, subcategories, and crops; filter by category, subcategory, supplier company, price range, and special offers; sort by featured, popularity, newest, rating, price, or name.
 - **Categories & mega menu** — Browse all categories including the full **Fertilizers & Nutrition** taxonomy and **Exotic & Specialty Farming Products** (marked as awaiting listings).
-- **Cart & demo checkout (`pages/cart.html`, `pages/checkout.html`)** — Add/update/remove cart items and place sample orders (`AGR-...`). Signed-in carts and demo orders sync to the account; checkout never takes payment.
+- **Cart & sandbox checkout (`pages/cart.html`, `pages/checkout.html`)** — Signed-in buyers create database-backed orders using server-side prices and stock checks, then simulate successful or declined payment. Stock is decremented only by a successful sandbox result. Guest checkout remains a browser-only sample flow.
 - **Wishlist (`pages/wishlist.html`)** — Save favorite products locally as a guest or sync them to your signed-in account.
-- **Order history & lookup (`pages/orders.html`)** — View demo orders from the signed-in account or the current guest browser and search by demo Order ID.
+- **Order history, fulfillment & resolution (`pages/orders.html`)** — Signed-in buyers view order events and supplier-entered tracking references, search by order number, and submit cancellation/refund requests for admin review. Guest sample orders remain local.
+- **Supplier workspace (`pages/seller.html`)** — Apply to join as a company, manage products after approval, upload product images, and advance paid line items through processing, shipped, and delivered states.
+- **Marketplace administration (`pages/admin.html`)** — Authorized admins approve/reject supplier applications and product listings and review cancellation/refund requests. Role checks and write operations are enforced by Supabase RPCs and RLS.
 
 ### Grower-focused features
 1. **Product comparison (`pages/compare.html`)**
@@ -76,8 +89,11 @@ The Supabase publishable key is intentionally client-visible and is limited to r
 ## Demo limitations
 
 - Email/password authentication is provided by Supabase Auth. Passwords are handled by Supabase and are never stored in AgriMart's app-state table.
-- Checkout does not process payments or arrange shipping; delivery form details are not saved.
-- Order history contains sample order data only; it is stored in the signed-in user's account row or in guest browser storage.
+- The checkout payment choice is sandbox simulation only; no real payment provider or money movement is connected. Do not use real orders or payment details.
+- Suppliers manually enter fulfillment status and a tracking reference; no carrier integration or delivery verification is connected.
+- Cancellation/refund approvals change sandbox order state only. No external refund is issued.
+- Guest orders are sample data stored in browser storage. Signed-in marketplace orders and delivery details are stored in Supabase under RLS.
+- Supplier applications and product listings remain unpublished until approved by an administrator. New supplier image uploads are limited to JPG, PNG, or WebP up to 5 MB.
 - Stock alerts are strictly **in-app browser notifications** powered by local demo state.
 - Crop calendar tasks, supplier bios/regions, and initial product reviews/Q&A are sample demo data.
 - Newsletter sign-up displays a confirmation message without sending or storing email addresses.

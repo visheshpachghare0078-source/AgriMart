@@ -749,7 +749,7 @@ window.AgriMart = (() => {
             <div class="container utility-bar-inner">
               <p><span class="utility-pill">${t("utility.demo", "Demo")}</span> ${t("utility.marketplaceNote", "Products are listed by independent agricultural companies.")}</p>
               <div class="lang-switcher-wrap">
-                <p class="utility-bar-secondary" style="margin-right:10px">${t("utility.noBackend", "No real payments, accounts, alerts, or shipping connected")}</p>
+                <p class="utility-bar-secondary" style="margin-right:10px">${t("utility.noBackend", "Accounts & orders connected · sandbox payment only")}</p>
                 <label for="lang-switcher">${t("utility.languageLabel", "Language")}</label>
                 <select id="lang-switcher" class="lang-switcher" data-lang-switcher aria-label="${t("utility.languageLabel", "Language")}">
                   <option value="en" ${currentLang === "en" ? "selected" : ""}>English</option>
@@ -825,12 +825,13 @@ window.AgriMart = (() => {
             <div class="footer-about">
               <a class="brand footer-brand" href="${root}index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Agri<span class="brand-accent">Mart</span></span></a>
               <p>${t("footer.about", "A front-end agriculture marketplace connecting growers with independent agricultural companies.")}</p>
-              <span class="footer-support">${t("footer.demoPill", "Demo only · No backend, payment, or shipping")}</span>
+              <span class="footer-support">${t("footer.demoPill", "Prototype · sandbox payment · manual fulfillment")}</span>
             </div>
             <div>
               <h2>${t("footer.shop", "Shop")}</h2>
               <a href="${productsUrl}">${t("nav.allProducts", "All products")}</a>
               <a href="${root}pages/supplier.html">${t("footer.suppliers", "Suppliers directory")}</a>
+              <a href="${root}pages/seller.html">${t("footer.sellerWorkspace", "Company workspace")}</a>
               <a href="${root}pages/compare.html">${t("footer.compare", "Compare products")}</a>
               <a href="${productsUrl}?category=exotic-specialty-farming">${t("nav.exotic", "Exotic & Specialty")}</a>
               <a href="${productsUrl}?offers=1">${t("nav.specialOffers", "Special offers")}</a>
@@ -846,6 +847,7 @@ window.AgriMart = (() => {
             <div>
               <h2>${t("footer.info", "Marketplace info")}</h2>
               <a href="${root}pages/account.html#demo-notice">${t("footer.howDemoWorks", "How this demo works")}</a>
+              <a href="${root}pages/admin.html">${t("footer.adminWorkspace", "Marketplace administration")}</a>
               <a href="${root}index.html#why-agrimart">${t("footer.whyAgriMart", "Why AgriMart")}</a>
               <span>${t("footer.support", "Support (placeholder): help@agrimart.example")}</span>
               <span>${t("footer.hours", "Mon–Sat · 9:00–17:00")}</span>
@@ -853,7 +855,7 @@ window.AgriMart = (() => {
           </div>
           <div class="container footer-bottom">
             <span>© <span data-current-year></span> ${t("footer.copyright", "AgriMart Marketplace Demo")}</span>
-            <span>${t("footer.disclaimer", "Products are listed by independent agricultural companies. Accounts, payments, alerts, shipping, and calendar data are demo-only.")}</span>
+            <span>${t("footer.disclaimer", "Products are supplied by independent companies. Payments are sandbox-only; shipping, alerts, and calendar data are not externally connected.")}</span>
           </div>
         </footer>
       `;
