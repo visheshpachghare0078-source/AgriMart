@@ -5,7 +5,7 @@ const path = require("node:path");
 const root = __dirname;
 const host = process.env.HOST || "127.0.0.1";
 const port = Number(process.env.PORT || 8000);
-const model = process.env.OPENAI_MODEL || "gpt-4.1-mini";
+const geminiModel = process.env.GEMINI_MODEL || "gemini-3.8-flash";
 const maxBodyBytes = 16 * 1024;
 const maxMessageLength = 2000;
 const requestsPerMinute = 20;
@@ -111,7 +111,7 @@ async function handleChat(request, response) {
     sendJson(response, 429, { error: "rate_limited" });
     return;
   }
-  if (!process.env.OPENAI_API_KEY) {
+  if (!process.env.GEMINI_API_KEY) {
     sendJson(response, 503, { error: "chat_not_configured" });
     return;
   }
@@ -131,37 +131,50 @@ async function handleChat(request, response) {
   }
 
   try {
-    const apiResponse = await fetch("https://api.openai.com/v1/responses", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        model,
-        instructions: [
-          `You are AgriMart's agriculture information assistant. Reply in ${chat.language}.`,
-          "Give practical, general agriculture information and be concise.",
-          "Do not invent AgriMart prices, stock, sellers, government scheme rules, deadlines, or official URLs.",
-          "For pesticide, fertilizer, veterinary, and other regulated or safety-sensitive advice, recommend following the product label and consulting a qualified local agricultural or veterinary professional.",
-          "Make uncertainty clear. You are not a government authority, supplier, or substitute for local expert advice."
-        ].join(" "),
-        input: chat.messages,
-        max_output_tokens: 500
-      })
-    });
+    const instructions = [
+      `You are AgriMart's agriculture information assistant. Reply in ${chat.language}.`,
+      "Give practical, general agriculture information and be concise.",
+      "Do not invent AgriMart prices, stock, sellers, government scheme rules, deadlines, or official URLs.",
+      "For pesticide, fertilizer, veterinary, and other regulated or safety-sensitive advice, recommend following the product label and consulting a qualified local agricultural or veterinary professional.",
+      "Make uncertainty clear. You are not a government authority, supplier, or substitute for local expert advice."
+    ].join(" ");
+    const contents = chat.messages.reduce((result, message) => {
+      const role = message.role === "assistant" ? "model" : "user";
+      const previous = result[result.length - 1];
+      if (previous?.role === role) {
+        previous.parts[0].text += `\n${message.content}`;
+      } else {
+        result.push({ role, parts: [{ text: message.content }] });
+      }
+      return result;
+    }, []);
+
+    const apiResponse = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(geminiModel)}:generateContent`,
+      {
+        method: "POST",
+        headers: {
+          "x-goog-api-key": process.env.GEMINI_API_KEY,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: instructions }] },
+          contents,
+          generationConfig: { maxOutputTokens: 500 }
+        })
+      }
+    );
 
     if (!apiResponse.ok) {
-      console.error(`OpenAI API request failed with status ${apiResponse.status}`);
+      console.error(`Gemini API request failed with status ${apiResponse.status}`);
       sendJson(response, 502, { error: "chat_provider_error" });
       return;
     }
 
     const result = await apiResponse.json();
-    const answer = (result.output || [])
-      .flatMap((item) => item.content || [])
-      .filter((item) => item.type === "output_text")
-      .map((item) => item.text)
+    const answer = (result.candidates?.[0]?.content?.parts || [])
+      .filter((part) => typeof part.text === "string" && !part.thought)
+      .map((part) => part.text)
       .join("")
       .trim();
 
@@ -171,7 +184,7 @@ async function handleChat(request, response) {
     }
     sendJson(response, 200, { answer });
   } catch (error) {
-    console.error("OpenAI API request could not be completed:", error.message);
+    console.error("Gemini API request could not be completed:", error.message);
     sendJson(response, 502, { error: "chat_provider_unavailable" });
   }
 }

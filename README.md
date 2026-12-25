@@ -1,6 +1,6 @@
 # AgriMart
 
-AgriMart is a plain HTML, CSS, and vanilla JavaScript agriculture marketplace demo. Independent agricultural companies supply the listed products, and AgriMart acts as the marketplace connecting those companies with growers. Supabase stores the public catalog and schemes; a small Node.js server serves the site and proxies general chatbot questions to OpenAI. There is no authentication, payment processing, shipment tracking, or external alert delivery. Cart and other browser-only demo state remain in `localStorage`.
+AgriMart is a plain HTML, CSS, and vanilla JavaScript agriculture marketplace demo. Independent agricultural companies supply the listed products, and AgriMart acts as the marketplace connecting those companies with growers. Supabase stores the public catalog and schemes; a small Node.js server serves the site and proxies general chatbot questions to Google Gemini. There is no authentication, payment processing, shipment tracking, or external alert delivery. Cart and other browser-only demo state remain in `localStorage`.
 
 ## Open it locally
 
@@ -11,11 +11,11 @@ AgriMart is a plain HTML, CSS, and vanilla JavaScript agriculture marketplace de
    node server.js
    ```
 
-   The Supabase publishable key is used in the browser with read-only row-level security policies. Do not add a Supabase service-role key to frontend code. For AI answers, set `OPENAI_API_KEY` in the server environment before starting the server; keep it private. An OpenAI API key with API billing is required; a ChatGPT subscription alone does not provide API access. API usage may incur charges.
+   The Supabase publishable key is used in the browser with read-only row-level security policies. Do not add a Supabase service-role key to frontend code. For AI answers, create a Gemini API key in [Google AI Studio](https://aistudio.google.com/api-keys) and set `GEMINI_API_KEY` in the server environment. Keep it private; do not put it in JavaScript or HTML. The default model is `gemini-3.8-flash`, which currently has a free tier with usage limits. Free-tier prompts and responses may be used by Google to improve its products; do not send sensitive information.
 
 3. Visit <http://localhost:8000> in your browser. Stop the server with `Ctrl+C` when finished. Node.js 18 or newer is required.
 
-Without `OPENAI_API_KEY`, the catalog still loads from Supabase and local chatbot features work, but general AI answers are unavailable. If Supabase cannot be reached, the browser keeps the bundled sample catalog and logs the connection error to the console.
+Without `GEMINI_API_KEY`, the catalog still loads from Supabase and local chatbot features work, but general AI answers are unavailable. If Supabase cannot be reached, the browser keeps the bundled sample catalog and logs the connection error to the console.
 
 The backend binds to `127.0.0.1` by default and is intended for local development. Do not expose it publicly without adding appropriate user authentication, abuse prevention, and production monitoring.
 
@@ -25,8 +25,8 @@ The database schema is in `supabase/migrations/`; `supabase/seed.sql` contains r
 
 1. Create a dedicated Git repository containing only the contents of the `agrimart` folder. Do not publish the parent Projects repository, which contains unrelated projects.
 2. In Render, create a **Blueprint** from that repository; Render will read `render.yaml`.
-3. Enter your OpenAI API key when Render prompts for `OPENAI_API_KEY`, then deploy. Render supplies `PORT`; the Blueprint sets `HOST=0.0.0.0`.
-4. Open the Render-provided URL and verify the catalog loads. The public chatbot can incur OpenAI API charges; configure usage limits and monitor API usage.
+3. Enter your Google AI Studio key when Render prompts for `GEMINI_API_KEY`, then deploy. Render supplies `PORT`; the Blueprint sets `HOST=0.0.0.0`.
+4. Open the Render-provided URL and verify the catalog loads. Gemini's free tier has usage limits and may use prompts to improve Google's products; check the current terms and quotas before use.
 
 The Supabase publishable key is intentionally client-visible and is limited to read-only catalog access by RLS. Never add a Supabase service-role key to the repository or Render's public build output.
 
@@ -35,7 +35,7 @@ The Supabase publishable key is intentionally client-visible and is limited to r
 ### Core marketplace
 - **Multi-language switcher (`English`, `हिन्दी`, `मराठी`)** — Switch languages from the top utility bar (`js/i18n.js`). Preference persists in `localStorage["agrimart-lang"]` and updates UI labels, navigation, categories, crops, product card actions, and page headings without reloading.
 - **Supabase catalog (`js/supabase.js`, `supabase/migrations/`)** — Reads active categories, companies, products, and schemes from Supabase. Public access is read-only and protected by RLS; carts, profiles, and demo orders are not stored there.
-- **AgriMart assistant (`js/chatbot.js`, `server.js`)** — Floating assistant available on every page in English, Hindi, and Marathi. Catalog, cart, and other known AgriMart questions are answered locally; general questions are sent through the Node backend to OpenAI. Only questions sent for AI answers and their prior AI-chat context are forwarded; marketplace-only lookups stay in the browser.
+- **AgriMart assistant (`js/chatbot.js`, `server.js`)** — Floating assistant available on every page in English, Hindi, and Marathi. Catalog, cart, and other known AgriMart questions are answered locally; general questions are sent through the Node backend to Google Gemini. Only questions sent for AI answers and their prior AI-chat context are forwarded; marketplace-only lookups stay in the browser.
 - **Search & filters (`pages/products.html`)** — Search across products, companies, categories, subcategories, and crops; filter by category, subcategory, supplier company, price range, and special offers; sort by featured, popularity, newest, rating, price, or name.
 - **Categories & mega menu** — Browse all categories including the full **Fertilizers & Nutrition** taxonomy and **Exotic & Specialty Farming Products** (marked as awaiting listings).
 - **Cart & demo checkout (`pages/cart.html`, `pages/checkout.html`)** — Add/update/remove cart items and place local sample orders (`AGR-...`).
@@ -72,7 +72,7 @@ The Supabase publishable key is intentionally client-visible and is limited to r
 - Stock alerts are strictly **in-app browser notifications** powered by local demo state.
 - Crop calendar tasks, supplier bios/regions, and initial product reviews/Q&A are sample demo data.
 - Newsletter sign-up displays a confirmation message without sending or storing email addresses.
-- The AI assistant requires a valid `OPENAI_API_KEY`; do not share the key or expose it in browser code.
+- The AI assistant requires a valid `GEMINI_API_KEY`; do not share the key or expose it in browser code.
 
 ## `localStorage` keys used
 

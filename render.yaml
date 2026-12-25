@@ -11,5 +11,5 @@ services:
         value: 0.0.0.0
       - key: NODE_ENV
         value: production
-      - key: OPENAI_API_KEY
+      - key: GEMINI_API_KEY
         sync: false
