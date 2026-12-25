@@ -9,7 +9,9 @@
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <script src="../js/data.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="../js/supabase.js" defer></script>
+  <script src="../js/auth.js" defer></script>
   <script src="../js/i18n.js" defer></script>
   <script src="../js/app.js" defer></script>
   <script src="../js/chatbot.js" defer></script>
@@ -22,7 +24,7 @@
     <section class="page-heading"><p class="eyebrow" data-i18n="orders.eyebrow">Your purchases</p><h1 data-i18n="orders.title">Order history &amp; tracking</h1></section>
     <div class="demo-banner" role="note">
       <span aria-hidden="true">ℹ️</span>
-      <div><strong>Local demo orders only:</strong> Orders shown here are stored in this browser. No real shipment, carrier tracking, or payment is connected.</div>
+      <div><strong>Demo orders only:</strong> Signed-in order history syncs to your account; guest orders stay in this browser. No real shipment, carrier tracking, or payment is connected.</div>
     </div>
     <section class="tracking-search" aria-labelledby="tracking-title">
       <h2 id="tracking-title">Look up a demo order</h2>

@@ -32,7 +32,7 @@ window.AgriMartChatbot = (() => {
       cartSummary: "You have {count} item(s) in your cart with a subtotal of {total}.",
       openCart: "Open cart",
       ordersCount: "You have {count} local demo order(s) saved in this browser.",
-      ordersEmpty: "You have no local demo orders yet. Add products to your cart and try demo checkout!",
+      ordersEmpty: "You have no sample orders yet. Add products to your cart and try demo checkout!",
       openOrders: "View orders",
       profileSaved: "Your saved farm profile: {details}.",
       profileEmpty: "You haven't saved a farm profile yet. Open Account to add your location, farm size, and crops for tailored suggestions.",

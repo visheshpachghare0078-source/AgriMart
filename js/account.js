@@ -1,4 +1,124 @@
+function initAccountAuth() {
+  const form = document.querySelector("#account-auth-form");
+  const signedInPanel = document.querySelector("#account-auth-signed-in");
+  const message = document.querySelector("#account-auth-message");
+  const userSummary = document.querySelector("#account-auth-user");
+  const syncStatus = document.querySelector("#account-auth-sync-status");
+  const submitButton = document.querySelector("#account-auth-submit");
+  const toggleButton = document.querySelector("#account-auth-toggle");
+  if (!form || !signedInPanel || !message || !userSummary || !syncStatus || !submitButton || !toggleButton) return;
+
+  const auth = window.AgriMartAuth;
+  const passwordInput = form.elements.password;
+  let creatingAccount = false;
+
+  function setMessage(text, isError = false) {
+    message.textContent = text;
+    message.classList.toggle("is-error", isError);
+  }
+
+  function renderSyncStatus() {
+    const status = auth?.getSyncState().status || "unavailable";
+    const messages = {
+      loading: "Loading your account data…",
+      pending: "Changes will sync shortly…",
+      saving: "Syncing account data…",
+      saved: "Your farm profile, wishlist, cart, and demo orders are synced.",
+      error: "Could not sync account data. Your latest changes remain in this browser; try Sync now.",
+      unavailable: "Authentication is unavailable. Check your connection and refresh the page.",
+      local: "Sign in to sync your account data across devices."
+    };
+    syncStatus.textContent = messages[status] || messages.error;
+    syncStatus.classList.toggle("is-error", status === "error" || status === "unavailable");
+  }
+
+  function renderAuthState() {
+    const user = auth?.getUser();
+    const status = auth?.getSyncState().status || "unavailable";
+    form.hidden = Boolean(user);
+    signedInPanel.hidden = !user;
+
+    if (user) {
+      userSummary.textContent = `Signed in as ${user.email || "AgriMart grower"}.`;
+      renderSyncStatus();
+      return;
+    }
+
+    if (status === "error" || status === "unavailable") {
+      setMessage("Could not connect to Supabase Auth. Check your connection and refresh.", true);
+    }
+    submitButton.textContent = creatingAccount ? "Create account" : "Sign in";
+    toggleButton.textContent = creatingAccount ? "I already have an account" : "Create an account";
+    passwordInput.autocomplete = creatingAccount ? "new-password" : "current-password";
+    renderSyncStatus();
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    submitButton.disabled = true;
+    setMessage("");
+    try {
+      const email = form.elements.email.value.trim();
+      const password = passwordInput.value;
+      const result = creatingAccount
+        ? await auth.signUp(email, password)
+        : await auth.signIn(email, password);
+      if (creatingAccount && !result.session) {
+        setMessage("Account created. Check your email to confirm it, then sign in.");
+      } else {
+        setMessage(creatingAccount ? "Account created and signed in." : "Signed in successfully.");
+      }
+    } catch (error) {
+      setMessage(error.message || "Authentication failed. Please try again.", true);
+    } finally {
+      submitButton.disabled = false;
+      renderAuthState();
+    }
+  });
+
+  toggleButton.addEventListener("click", () => {
+    creatingAccount = !creatingAccount;
+    setMessage("");
+    renderAuthState();
+  });
+
+  document.querySelector("#account-auth-signout")?.addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    setMessage("");
+    try {
+      await auth.signOut();
+      setMessage("Signed out. Account data has been cleared from this browser.");
+    } catch (error) {
+      setMessage(error.message || "Could not sign out. Please try again.", true);
+    } finally {
+      button.disabled = false;
+      renderAuthState();
+    }
+  });
+
+  document.querySelector("#account-auth-sync")?.addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    try {
+      await auth.syncNow();
+    } catch {
+      // Sync status is shown in the account panel.
+    } finally {
+      button.disabled = false;
+      renderSyncStatus();
+    }
+  });
+
+  document.addEventListener("agrimart:auth-state-changed", renderAuthState);
+  document.addEventListener("agrimart:cloud-sync-status", renderSyncStatus);
+  renderAuthState();
+}
+
 function initAccountPage() {
+  initAccountAuth();
   const form = document.querySelector("#farm-profile-form");
   const regionSelect = document.querySelector("#profile-region");
   const cropsContainer = document.querySelector("#profile-crops");
@@ -117,7 +237,7 @@ function initAccountPage() {
 
     const orders = window.AgriMart.getOrders().slice(0, 3);
     if (!orders.length) {
-      container.innerHTML = `<p class="demo-note" style="margin:0">No demo orders placed in this browser yet. <a class="seller-link" href="products.html"><strong>Browse products</strong></a> to try demo checkout.</p>`;
+      container.innerHTML = `      <p class="demo-note" style="margin:0">No sample orders found for this account or browser. <a class="seller-link" href="products.html"><strong>Browse products</strong></a> to try demo checkout.</p>`;
       return;
     }
 
@@ -149,7 +269,7 @@ function initAccountPage() {
     populateForm();
     renderRecommendations();
     messageEl.classList.remove("is-error");
-    messageEl.textContent = "Farm profile saved locally in this browser.";
+    messageEl.textContent = "Farm profile saved. Signed-in account data syncs automatically.";
   });
 
   clearBtn?.addEventListener("click", () => {
@@ -173,6 +293,11 @@ function initAccountPage() {
   document.addEventListener("agrimart:language-changed", () => {
     renderRecommendations();
     renderStockAlerts();
+    renderAccountOrders();
+  });
+  document.addEventListener("agrimart:account-data-loaded", () => {
+    populateForm();
+    renderRecommendations();
     renderAccountOrders();
   });
 }

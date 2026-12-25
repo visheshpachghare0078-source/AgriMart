@@ -1,8 +1,5 @@
-const ORDER_STORAGE_KEY = "agrimart-orders";
-
 function loadOrders() {
-  const savedOrders = localStorage.getItem(ORDER_STORAGE_KEY);
-  return savedOrders ? JSON.parse(savedOrders) : [];
+  return window.AgriMart.getOrders();
 }
 
 function orderCard(order) {

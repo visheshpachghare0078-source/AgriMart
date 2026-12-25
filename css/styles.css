@@ -3481,6 +3481,22 @@ body.has-compare-bar {
   margin-bottom: 18px;
 }
 
+.account-auth-card {
+  margin-bottom: 24px;
+}
+
+.account-auth-card[hidden],
+#account-auth-form[hidden],
+#account-auth-signed-in[hidden] {
+  display: none;
+}
+
+.auth-user-summary {
+  margin: 0 0 12px;
+  color: var(--green-900);
+  font-weight: 700;
+}
+
 .profile-form {
   display: grid;
   gap: 14px;

@@ -1,6 +1,6 @@
 # AgriMart
 
-AgriMart is a plain HTML, CSS, and vanilla JavaScript agriculture marketplace demo. Independent agricultural companies supply the listed products, and AgriMart acts as the marketplace connecting those companies with growers. Supabase stores the public catalog and schemes; a small Node.js server serves the site and proxies general chatbot questions to Google Gemini. There is no authentication, payment processing, shipment tracking, or external alert delivery. Cart and other browser-only demo state remain in `localStorage`.
+AgriMart is a plain HTML, CSS, and vanilla JavaScript agriculture marketplace demo. Independent agricultural companies supply the listed products, and AgriMart acts as the marketplace connecting those companies with growers. Supabase stores the public catalog, schemes, user accounts, and signed-in account state; a small Node.js server serves the site and proxies general chatbot questions to Google Gemini. Checkout remains a demo: no payment processing, shipment tracking, or external alert delivery is connected.
 
 ## Open it locally
 
@@ -14,12 +14,21 @@ AgriMart is a plain HTML, CSS, and vanilla JavaScript agriculture marketplace de
    The Supabase publishable key is used in the browser with read-only row-level security policies. Do not add a Supabase service-role key to frontend code. For AI answers, create a Gemini API key in [Google AI Studio](https://aistudio.google.com/api-keys) and set `GEMINI_API_KEY` in the server environment. Keep it private; do not put it in JavaScript or HTML. The default model is `gemini-3.8-flash`, which currently has a free tier with usage limits. Free-tier prompts and responses may be used by Google to improve its products; do not send sensitive information.
 
 3. Visit <http://localhost:8000> in your browser. Stop the server with `Ctrl+C` when finished. Node.js 18 or newer is required.
+4. For local email confirmation, add `http://localhost:8000/**` to the Supabase Auth redirect URL allowlist.
 
 Without `GEMINI_API_KEY`, the catalog still loads from Supabase and local chatbot features work, but general AI answers are unavailable. If Supabase cannot be reached, the browser keeps the bundled sample catalog and logs the connection error to the console.
 
 The backend binds to `127.0.0.1` by default and is intended for local development. Do not expose it publicly without adding appropriate user authentication, abuse prevention, and production monitoring.
 
 The database schema is in `supabase/migrations/`; `supabase/seed.sql` contains repeatable sample catalog data. Detailed nested category taxonomy and the demo products' image/description content stay bundled in `js/data.js` for now; core product, supplier, category, and scheme records are read from Supabase.
+
+## Supabase accounts
+
+- The Account page supports email/password sign-up, sign-in, and sign-out using the Supabase JavaScript client. Configure the Supabase Auth email provider and set the Auth **Site URL** to `https://agrimart-wu8r.onrender.com`. Add `https://agrimart-wu8r.onrender.com/**` and `http://localhost:8000/**` to the Auth redirect URL allowlist for production and local testing.
+- Apply `supabase/migrations/20261225163500_user_app_state.sql` to create the account-state table and owner-only row-level security policies. Do not disable RLS or add a service-role key to the browser.
+- Signed-in farm profiles, wishlists, carts, and sample order history sync to the user's row in Supabase. Checkout delivery details are not saved. Guest data remains in the current browser.
+- When a user signs in for the first time and has no cloud row, the current browser data is imported. If a cloud row already exists, that account's data replaces the browser's account-data keys. Signing out clears those keys from the browser; signing back in reloads the account's cloud data.
+- Email confirmation behavior depends on the Supabase Auth email settings. If confirmation is enabled, users must confirm their address before signing in.
 
 ## Deploy on Render
 
@@ -34,13 +43,13 @@ The Supabase publishable key is intentionally client-visible and is limited to r
 
 ### Core marketplace
 - **Multi-language switcher (`English`, `हिन्दी`, `मराठी`)** — Switch languages from the top utility bar (`js/i18n.js`). Preference persists in `localStorage["agrimart-lang"]` and updates UI labels, navigation, categories, crops, product card actions, and page headings without reloading.
-- **Supabase catalog (`js/supabase.js`, `supabase/migrations/`)** — Reads active categories, companies, products, and schemes from Supabase. Public access is read-only and protected by RLS; carts, profiles, and demo orders are not stored there.
+- **Supabase catalog and accounts (`js/supabase.js`, `js/auth.js`, `supabase/migrations/`)** — Reads active catalog data publicly and uses Supabase Auth for email/password accounts. RLS restricts each account-state row to its owner.
 - **AgriMart assistant (`js/chatbot.js`, `server.js`)** — Floating assistant available on every page in English, Hindi, and Marathi. Catalog, cart, and other known AgriMart questions are answered locally; general questions are sent through the Node backend to Google Gemini. Only questions sent for AI answers and their prior AI-chat context are forwarded; marketplace-only lookups stay in the browser.
 - **Search & filters (`pages/products.html`)** — Search across products, companies, categories, subcategories, and crops; filter by category, subcategory, supplier company, price range, and special offers; sort by featured, popularity, newest, rating, price, or name.
 - **Categories & mega menu** — Browse all categories including the full **Fertilizers & Nutrition** taxonomy and **Exotic & Specialty Farming Products** (marked as awaiting listings).
-- **Cart & demo checkout (`pages/cart.html`, `pages/checkout.html`)** — Add/update/remove cart items and place local sample orders (`AGR-...`).
-- **Wishlist (`pages/wishlist.html`)** — Save favorite products locally in your browser.
-- **Order history & lookup (`pages/orders.html`)** — View recent local demo orders and search by demo Order ID.
+- **Cart & demo checkout (`pages/cart.html`, `pages/checkout.html`)** — Add/update/remove cart items and place sample orders (`AGR-...`). Signed-in carts and demo orders sync to the account; checkout never takes payment.
+- **Wishlist (`pages/wishlist.html`)** — Save favorite products locally as a guest or sync them to your signed-in account.
+- **Order history & lookup (`pages/orders.html`)** — View demo orders from the signed-in account or the current guest browser and search by demo Order ID.
 
 ### Grower-focused features
 1. **Product comparison (`pages/compare.html`)**
@@ -62,13 +71,13 @@ The Supabase publishable key is intentionally client-visible and is limited to r
    - Tabbed **Reviews** and **Questions & Answers** section displaying clearly marked sample entries alongside front-end demo submission forms.
    - Submitted reviews and questions are stored locally in this browser only and are not sent to any supplier or server.
 7. **Enhanced account & orders dashboard (`pages/account.html`)**
-   - Combines the demo-only account notice with your saved farm profile, tailored product suggestions, saved stock alerts, recent local demo orders, and quick links to wishlist, compare, and crop calendar.
+   - Combines Supabase email/password sign-in with your farm profile, tailored product suggestions, saved stock alerts, synced demo orders, and quick links to wishlist, compare, and crop calendar.
 
 ## Demo limitations
 
-- Accounts/login are not connected; no passwords or personal credentials are collected.
+- Email/password authentication is provided by Supabase Auth. Passwords are handled by Supabase and are never stored in AgriMart's app-state table.
 - Checkout does not process payments or arrange shipping; delivery form details are not saved.
-- Order lookup checks local browser demo orders only (`localStorage["agrimart-orders"]`).
+- Order history contains sample order data only; it is stored in the signed-in user's account row or in guest browser storage.
 - Stock alerts are strictly **in-app browser notifications** powered by local demo state.
 - Crop calendar tasks, supplier bios/regions, and initial product reviews/Q&A are sample demo data.
 - Newsletter sign-up displays a confirmation message without sending or storing email addresses.
@@ -84,6 +93,6 @@ The Supabase publishable key is intentionally client-visible and is limited to r
 - `agrimart-stock-overrides` (demo stock simulator)
 - `agrimart-product-reviews` (user-submitted demo reviews)
 - `agrimart-product-questions` (user-submitted demo questions)
-- `agrimart-orders` (local demo orders)
+- `agrimart-orders` (guest demo orders or the current signed-in account's cached orders)
 - `agrimart-lang` (selected language: `en`, `hi`, or `mr`)
 - `agrimart-chatbot-history` (local chat messages)

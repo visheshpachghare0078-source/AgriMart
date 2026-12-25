@@ -1,10 +1,3 @@
-const ORDER_STORAGE_KEY = "agrimart-orders";
-
-function getOrders() {
-  const savedOrders = localStorage.getItem(ORDER_STORAGE_KEY);
-  return savedOrders ? JSON.parse(savedOrders) : [];
-}
-
 function renderCheckout() {
   const container = document.querySelector("#checkout-content");
   if (!container) return;
@@ -32,7 +25,7 @@ function renderCheckout() {
           <label>City<input name="city" autocomplete="address-level2" required maxlength="80"></label>
           <label>State<input name="state" autocomplete="address-level1" required maxlength="80"></label>
         </div>
-        <p class="demo-note">Submitting creates a sample order in local browser storage. Form details are not saved.</p>
+        <p class="demo-note">Submitting creates a sample order. Signed-in order history syncs to your account; delivery details are not saved.</p>
         <button class="button button-primary" type="submit">Place sample order</button>
         <p class="inline-message" id="checkout-message" role="status"></p>
       </form>
@@ -61,9 +54,9 @@ function renderCheckout() {
         quantity
       }))
     };
-    const orders = getOrders();
+    const orders = window.AgriMart.getOrders();
     orders.unshift(order);
-    localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(orders));
+    window.AgriMart.saveOrders(orders);
     window.AgriMart.saveCart([]);
     container.innerHTML = `
       <div class="empty-state order-success"><span aria-hidden="true">✓</span><h2>Sample order created</h2>

@@ -55,6 +55,10 @@ window.AgriMart = (() => {
     return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
   }
 
+  function scheduleUserDataSync() {
+    window.AgriMartAuth?.scheduleDataSync();
+  }
+
   function getCart() {
     return readList(cartStorageKey);
   }
@@ -85,11 +89,13 @@ window.AgriMart = (() => {
 
   function saveFarmProfile(profile) {
     localStorage.setItem(farmProfileStorageKey, JSON.stringify(profile));
+    scheduleUserDataSync();
     document.dispatchEvent(new CustomEvent("agrimart:profile-updated"));
   }
 
   function clearFarmProfile() {
     localStorage.removeItem(farmProfileStorageKey);
+    scheduleUserDataSync();
     document.dispatchEvent(new CustomEvent("agrimart:profile-updated"));
   }
 
@@ -185,12 +191,20 @@ window.AgriMart = (() => {
 
   function saveCart(cart) {
     localStorage.setItem(cartStorageKey, JSON.stringify(cart));
+    scheduleUserDataSync();
     updateHeaderCounts();
   }
 
   function saveWishlist(wishlist) {
     localStorage.setItem(wishlistStorageKey, JSON.stringify(wishlist));
+    scheduleUserDataSync();
     updateHeaderCounts();
+  }
+
+  function saveOrders(orders) {
+    localStorage.setItem(ordersStorageKey, JSON.stringify(orders));
+    scheduleUserDataSync();
+    document.dispatchEvent(new CustomEvent("agrimart:orders-updated"));
   }
 
   function saveCompare(compareList) {
@@ -1001,6 +1015,7 @@ window.AgriMart = (() => {
     saveCart,
     saveCompare,
     saveFarmProfile,
+    saveOrders,
     saveStockAlerts,
     saveWishlist,
     setDemoStock,

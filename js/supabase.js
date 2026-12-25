@@ -1,6 +1,9 @@
 (() => {
   const projectUrl = "https://nwsqelxvssltrbiaxmqp.supabase.co";
   const publishableKey = "sb_publishable_0ymvQKzs3e5nryliqx8XWA_ovxxQ_I7";
+  const client = window.supabase?.createClient
+    ? window.supabase.createClient(projectUrl, publishableKey)
+    : null;
 
   async function fetchTable(table, order) {
     const url = new URL(`/rest/v1/${table}`, projectUrl);
@@ -110,6 +113,7 @@
   }
 
   window.AgriMartBackend = {
+    client,
     ready: loadCatalog()
   };
 })();
