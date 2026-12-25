@@ -486,7 +486,7 @@ function renderProductDetails() {
   detailContainer.innerHTML = `
     <article class="product-detail">
       <div class="detail-image-wrap">
-        <img class="detail-image" src="${product.image}" alt="${window.AgriMart.escapeHtml(product.name)}">
+        <img class="detail-image" src="${window.AgriMart.escapeHtml(window.AgriMart.getProductImage(product))}" data-product-image="${window.AgriMart.escapeHtml(product.id)}" alt="${window.AgriMart.escapeHtml(product.name)}">
         ${(product.isNew || discount) ? `
           <div class="product-badges">
             ${product.isNew ? '<span class="product-badge badge-new">New arrival</span>' : ""}

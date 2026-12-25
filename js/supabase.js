@@ -48,6 +48,7 @@
     window.AGRIMART_PRODUCTS = products
       .map((row) => {
         const sample = localProductsById.get(row.id) || {};
+        const category = window.AGRIMART_CATEGORIES.find((item) => item.id === row.category_id);
         return {
           ...sample,
           id: row.id,
@@ -58,7 +59,7 @@
           price: Number(row.price),
           originalPrice: Number(row.original_price),
           cropIds: row.crop_ids || sample.cropIds || [],
-          image: row.image || sample.image || "",
+          image: row.image || sample.image || category?.image || "",
           description: row.description || sample.description || "",
           rating: Number(row.rating),
           reviewCount: row.review_count,

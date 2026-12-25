@@ -50,7 +50,7 @@ function renderComparePage() {
                 <th scope="col">
                   <div class="compare-product-head">
                     <a href="product-details.html?id=${encodeURIComponent(product.id)}">
-                      <img src="${product.image}" alt="${window.AgriMart.escapeHtml(product.name)}" loading="lazy">
+                      <img src="${window.AgriMart.escapeHtml(window.AgriMart.getProductImage(product))}" data-product-image="${window.AgriMart.escapeHtml(product.id)}" alt="${window.AgriMart.escapeHtml(product.name)}" loading="lazy">
                     </a>
                     <a href="product-details.html?id=${encodeURIComponent(product.id)}">${window.AgriMart.escapeHtml(product.name)}</a>
                   </div>

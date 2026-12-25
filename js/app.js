@@ -264,6 +264,20 @@ window.AgriMart = (() => {
     return window.AGRIMART_CATEGORIES.find((category) => category.id === categoryId);
   }
 
+  function getProductImage(product) {
+    const image = typeof product?.image === "string" ? product.image.trim() : "";
+    return image || getCategory(product?.category)?.image || getProductFallbackImage(product);
+  }
+
+  function getProductFallbackImage(product) {
+    const category = getCategory(product?.category);
+    const name = escapeHtml(product?.name || "Farm product");
+    const categoryName = escapeHtml(category?.name || "Farm supplies");
+    const icon = escapeHtml(category?.icon || "🌱");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#edf5ee"/><text x="400" y="255" text-anchor="middle" font-size="112">${icon}</text><text x="400" y="365" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#204b37">${name}</text><text x="400" y="420" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#52665a">${categoryName}</text></svg>`;
+    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+  }
+
   function getCompany(companyId) {
     return window.AGRIMART_COMPANIES.find((company) => company.id === companyId);
   }
@@ -375,7 +389,7 @@ window.AgriMart = (() => {
       <article class="product-card" data-product-id="${product.id}">
         <div class="product-card-media">
           <a class="product-image-link" href="${detailPage}?id=${encodeURIComponent(product.id)}" aria-label="View ${escapeHtml(product.name)}">
-            <img class="product-image" src="${product.image}" alt="${escapeHtml(product.name)}" loading="lazy">
+            <img class="product-image" src="${escapeHtml(getProductImage(product))}" data-product-image="${escapeHtml(product.id)}" alt="${escapeHtml(product.name)}" loading="lazy">
           </a>
           ${(product.isNew || discount) ? `
             <div class="product-badges">
@@ -970,6 +984,16 @@ window.AgriMart = (() => {
     document.querySelector("[data-lang-switcher]")?.focus();
   });
 
+  document.addEventListener("error", (event) => {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement) || !image.dataset.productImage) return;
+    if (image.dataset.imageFallback === "true") return;
+    const product = getProduct(image.dataset.productImage);
+    if (!product) return;
+    image.dataset.imageFallback = "true";
+    image.src = getProductFallbackImage(product);
+  }, true);
+
   document.addEventListener("DOMContentLoaded", () => {
     window.AgriMartBackend.ready.then(() => {
       renderSharedLayout();
@@ -1003,6 +1027,8 @@ window.AgriMart = (() => {
     getFarmProfile,
     getOrders,
     getProduct,
+    getProductFallbackImage,
+    getProductImage,
     getStockAlerts,
     getTailoredProducts,
     getUserQuestions,

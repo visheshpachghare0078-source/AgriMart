@@ -29,7 +29,7 @@ function renderCart() {
       <div class="cart-items">
         ${cartProducts.map(({ product, company, quantity }) => `
           <article class="cart-item">
-            <a class="cart-item-image" href="product-details.html?id=${encodeURIComponent(product.id)}"><img src="${product.image}" alt=""></a>
+            <a class="cart-item-image" href="product-details.html?id=${encodeURIComponent(product.id)}"><img src="${window.AgriMart.escapeHtml(window.AgriMart.getProductImage(product))}" data-product-image="${window.AgriMart.escapeHtml(product.id)}" alt=""></a>
             <div class="cart-item-info">
               <span class="product-category">By ${company ? company.name : "Independent supplier"}</span>
               <h2><a href="product-details.html?id=${encodeURIComponent(product.id)}">${product.name}</a></h2>
