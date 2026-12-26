@@ -124,6 +124,23 @@ function renderProductCatalog() {
   if (!productList) return;
 
   const params = new URLSearchParams(window.location.search);
+  let visualSearch = null;
+  let visualSearchError = false;
+  if (params.get("imageSearch") === "1") {
+    try {
+      const savedSearch = JSON.parse(sessionStorage.getItem("agrimart-image-search") || "null");
+      if (savedSearch && /^[01]{64}$/.test(savedSearch.hash) && typeof savedSearch.name === "string") {
+        visualSearch = { hash: savedSearch.hash, name: savedSearch.name };
+        sessionStorage.removeItem("agrimart-image-search");
+      } else {
+        visualSearchError = true;
+      }
+    } catch {
+      visualSearchError = true;
+    }
+  }
+  let visualSearchPending = Boolean(visualSearch);
+  let visualSearchDistances = null;
   const initialCategory = params.get("category") === "animal-care"
     ? "animal-husbandry"
     : params.get("category");
@@ -263,6 +280,19 @@ function renderProductCatalog() {
     const minimumPrice = minRaw === "" ? 0 : Math.max(0, Number(minRaw) || 0);
     const maximumPrice = maxRaw === "" ? Number.POSITIVE_INFINITY : Math.max(0, Number(maxRaw) || 0);
 
+    if (visualSearchPending) {
+      resultSummary.textContent = "Comparing your image with catalog photos…";
+      productList.innerHTML = '<div class="empty-state"><p role="status">Finding visually similar products…</p></div>';
+      productList.setAttribute("aria-busy", "true");
+      return;
+    }
+    if (visualSearchError) {
+      resultSummary.textContent = "Image search could not be loaded.";
+      productList.innerHTML = '<div class="empty-state"><p>Could not read the selected image search. Choose an image and try again.</p></div>';
+      productList.setAttribute("aria-busy", "false");
+      return;
+    }
+
     renderActiveChips(searchRaw, minRaw, maxRaw);
 
     let filteredProducts = window.AGRIMART_PRODUCTS.filter((product) => {
@@ -290,6 +320,15 @@ function renderProductCatalog() {
       return matchesCategory && matchesSubcategory && matchesCompany && matchesPrice && matchesSearch && matchesOffers && matchesCrop;
     });
 
+    if (visualSearchDistances) {
+      filteredProducts = filteredProducts
+        .map((product) => ({ product, distance: visualSearchDistances.get(product.id) }))
+        .filter((match) => Number.isFinite(match.distance) && match.distance <= 28)
+        .sort((first, second) => first.distance - second.distance)
+        .slice(0, 12)
+        .map((match) => match.product);
+    }
+
     if (sortBy === "popular") filteredProducts.sort((a, b) => Number(b.isBestSeller) - Number(a.isBestSeller) || b.reviewCount - a.reviewCount);
     if (sortBy === "newest") filteredProducts.sort((a, b) => Number(b.isNew) - Number(a.isNew));
     if (sortBy === "rating") filteredProducts.sort((a, b) => b.rating - a.rating);
@@ -297,7 +336,9 @@ function renderProductCatalog() {
     if (sortBy === "price-high") filteredProducts.sort((a, b) => b.price - a.price);
     if (sortBy === "name") filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
 
-    resultSummary.textContent = `${filteredProducts.length} ${filteredProducts.length === 1 ? "product" : "products"} found${offersOnly ? " on offer" : ""}`;
+    resultSummary.textContent = visualSearch
+      ? `${filteredProducts.length} visual matches for ${visualSearch.name} (site photos only)`
+      : `${filteredProducts.length} ${filteredProducts.length === 1 ? "product" : "products"} found${offersOnly ? " on offer" : ""}`;
 
     const singleSelectedCategory = selectedCategories.size === 1
       ? window.AgriMart.getCategory([...selectedCategories][0])
@@ -324,8 +365,8 @@ function renderProductCatalog() {
       productList.innerHTML = `
         <div class="empty-state">
           <span aria-hidden="true">🌱</span>
-          <h2>No products found</h2>
-          <p>Try a different search or remove one of your active filters.</p>
+          <h2>${visualSearch ? "No close matches in site photos" : "No products found"}</h2>
+          <p>${visualSearch ? "Try another photo or use the search box to describe what you need." : "Try a different search or remove one of your active filters."}</p>
           <button class="button button-outline" type="button" data-reset-all-filters>Clear filters</button>
         </div>
       `;
@@ -434,6 +475,28 @@ function renderProductCatalog() {
 
   updateSubcategoryOptions();
   render();
+  if (visualSearch) {
+    const localProducts = window.AGRIMART_PRODUCTS.filter((product) => {
+      try {
+        return new URL(window.AgriMart.getProductImage(product), window.location.href).origin === window.location.origin;
+      } catch {
+        return false;
+      }
+    });
+    Promise.all(localProducts.map(async (product) => {
+      try {
+        const productHash = await window.AgriMartVisualSearch.hashUrl(window.AgriMart.getProductImage(product));
+        return [product.id, window.AgriMartVisualSearch.distance(visualSearch.hash, productHash)];
+      } catch {
+        return null;
+      }
+    })).then((matches) => {
+      visualSearchDistances = new Map(matches.filter(Boolean));
+      visualSearchPending = false;
+      if (visualSearchDistances.size === 0) visualSearchError = true;
+      render();
+    });
+  }
 }
 
 function renderProductDetails() {

@@ -197,10 +197,14 @@
     gap: 4px;
   }
 
-  .search-form {
+  .search-container {
     order: 3;
     flex-basis: 100%;
     max-width: none;
+    margin-inline: 0;
+  }
+
+  .search-form {
     height: 42px;
   }
 

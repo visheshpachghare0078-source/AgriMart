@@ -1,3 +1,70 @@
+window.AgriMartVisualSearch = (() => {
+  async function hashImage(source, isFile = false) {
+    const objectUrl = isFile ? URL.createObjectURL(source) : null;
+    const image = new Image();
+    if (!isFile) image.crossOrigin = "anonymous";
+
+    try {
+      const loaded = new Promise((resolve, reject) => {
+        image.onload = resolve;
+        image.onerror = () => reject(new Error("Image could not be loaded."));
+      });
+      let timeoutId;
+      const timedOut = new Promise((resolve, reject) => {
+        timeoutId = window.setTimeout(() => reject(new Error("Image loading timed out.")), 6000);
+      });
+      image.src = objectUrl || source;
+      try {
+        await Promise.race([loaded, timedOut]);
+      } finally {
+        window.clearTimeout(timeoutId);
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 9;
+      canvas.height = 8;
+      const context = canvas.getContext("2d", { willReadFrequently: true });
+      if (!context) throw new Error("Image comparison is unavailable.");
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+      const brightness = [];
+
+      for (let index = 0; index < pixels.length; index += 4) {
+        brightness.push((pixels[index] * 299 + pixels[index + 1] * 587 + pixels[index + 2] * 114) / 1000);
+      }
+
+      let hash = "";
+      for (let row = 0; row < 8; row += 1) {
+        for (let column = 0; column < 8; column += 1) {
+          const pixel = row * 9 + column;
+          hash += brightness[pixel] > brightness[pixel + 1] ? "1" : "0";
+        }
+      }
+      return hash;
+    } finally {
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    }
+  }
+
+  function hashFile(file) {
+    return hashImage(file, true);
+  }
+
+  function hashUrl(url) {
+    return hashImage(url);
+  }
+
+  function distance(first, second) {
+    let differences = 0;
+    for (let index = 0; index < first.length; index += 1) {
+      if (first[index] !== second[index]) differences += 1;
+    }
+    return differences;
+  }
+
+  return { distance, hashFile, hashUrl };
+})();
+
 window.AgriMart = (() => {
   const cartStorageKey = "agrimart-cart";
   const wishlistStorageKey = "agrimart-wishlist";
@@ -730,6 +797,99 @@ window.AgriMart = (() => {
     });
   }
 
+  function initSearchTools(productsUrl) {
+    const searchForm = document.querySelector(".search-form");
+    const searchInput = searchForm?.querySelector('input[name="q"]');
+    const voiceButton = searchForm?.querySelector("[data-search-voice]");
+    const imageButton = searchForm?.querySelector("[data-search-image]");
+    const imageInput = document.querySelector("[data-search-image-input]");
+    const status = document.querySelector("[data-search-status]");
+    if (!searchForm || !searchInput || !voiceButton || !imageButton || !imageInput || !status) return;
+
+    const setStatus = (message) => {
+      status.textContent = message;
+      status.hidden = !message;
+    };
+
+    voiceButton.addEventListener("click", () => {
+      const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!Recognition) {
+        setStatus(t("search.voiceUnsupported", "Voice search isn't supported in this browser. Type your search instead."));
+        return;
+      }
+
+      const recognition = new Recognition();
+      const language = window.AgriMartI18n?.getLang() || "en";
+      recognition.lang = { en: "en-IN", hi: "hi-IN", mr: "mr-IN" }[language] || "en-IN";
+      recognition.onstart = () => {
+        voiceButton.setAttribute("aria-pressed", "true");
+        setStatus(t("search.listening", "Listening…"));
+      };
+      recognition.onresult = (event) => {
+        const transcript = event.results?.[0]?.[0]?.transcript?.trim();
+        if (!transcript) {
+          setStatus(t("search.voiceEmpty", "No words were recognized. Try again or type your search."));
+          return;
+        }
+        searchInput.value = transcript;
+        setStatus("");
+        if (window.location.pathname.endsWith("/pages/products.html")) {
+          searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+        } else {
+          searchForm.requestSubmit();
+        }
+      };
+      recognition.onerror = (event) => {
+        voiceButton.setAttribute("aria-pressed", "false");
+        setStatus(event.error === "not-allowed"
+          ? t("search.microphoneDenied", "Microphone access was denied. Allow it in your browser settings or type your search.")
+          : t("search.voiceError", "Voice search couldn't start. Try again or type your search."));
+      };
+      recognition.onend = () => {
+        voiceButton.setAttribute("aria-pressed", "false");
+        if (status.textContent === t("search.listening", "Listening…")) {
+          setStatus(t("search.voiceEmpty", "No words were recognized. Try again or type your search."));
+        }
+      };
+      try {
+        recognition.start();
+      } catch {
+        setStatus(t("search.voiceError", "Voice search couldn't start. Try again or type your search."));
+      }
+    });
+
+    imageButton.addEventListener("click", () => imageInput.click());
+    imageInput.addEventListener("change", async () => {
+      const [file] = imageInput.files || [];
+      imageInput.value = "";
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        setStatus(t("search.imageUnsupported", "Choose a JPG, PNG, or WebP image."));
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        setStatus(t("search.imageTooLarge", "Choose an image smaller than 10 MB."));
+        return;
+      }
+
+      setStatus(t("search.imageAnalyzing", "Comparing this image with site-hosted product photos in your browser…"));
+      let hash;
+      try {
+        hash = await window.AgriMartVisualSearch.hashFile(file);
+      } catch {
+        setStatus(t("search.imageError", "Couldn't read that image. Try a JPG, PNG, or WebP file."));
+        return;
+      }
+      try {
+        sessionStorage.setItem("agrimart-image-search", JSON.stringify({ hash, name: file.name }));
+      } catch {
+        setStatus(t("search.imageStorageError", "Your browser couldn't prepare image search. Check its storage settings and try again."));
+        return;
+      }
+      window.location.assign(`${productsUrl}?imageSearch=1`);
+    });
+  }
+
   function renderSharedLayout() {
     const isPage = window.location.pathname.includes("/pages/");
     const root = isPage ? "../" : "";
@@ -766,13 +926,23 @@ window.AgriMart = (() => {
               <span class="brand-mark" aria-hidden="true">A</span>
               <span>Agri<span class="brand-accent">Mart</span></span>
             </a>
-            <form class="search-form" action="${productsUrl}" role="search">
-              <label class="sr-only" for="site-search">${t("search.ariaLabel", "Search agricultural products")}</label>
-              <input id="site-search" type="search" name="q" placeholder="${t("search.placeholder", "Search seeds, fertilizers, companies, crops...")}" autocomplete="off">
-              <button class="search-button" type="submit" aria-label="${t("search.button", "Search")}">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
-              </button>
-            </form>
+            <div class="search-container">
+              <form class="search-form" action="${productsUrl}" role="search">
+                <label class="sr-only" for="site-search">${t("search.ariaLabel", "Search agricultural products")}</label>
+                <input id="site-search" type="search" name="q" placeholder="${t("search.placeholder", "Search seeds, fertilizers, companies, crops...")}" autocomplete="off">
+                <button class="search-tool-button" type="button" data-search-voice aria-label="${t("search.voice", "Search by voice")}" aria-pressed="false" title="${t("search.voice", "Search by voice")}">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"></path></svg>
+                </button>
+                <button class="search-tool-button" type="button" data-search-image aria-label="${t("search.image", "Search by image")}" title="${t("search.image", "Search by image")}">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+                </button>
+                <button class="search-button" type="submit" aria-label="${t("search.button", "Search")}">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+                </button>
+              </form>
+              <input type="file" accept="image/*" data-search-image-input hidden>
+              <p class="search-status" data-search-status role="status" aria-live="polite" hidden></p>
+            </div>
             <div class="header-actions">
               <a class="header-icon-link" data-header-page="compare.html" href="${root}pages/compare.html" aria-label="${t("header.compare", "Compare")}">
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5H5v14h4M19 5h-4v14h4M9 12h6"></path></svg>
@@ -877,6 +1047,7 @@ window.AgriMart = (() => {
     const searchInput = searchForm && searchForm.querySelector('input[name="q"]');
     const searchTerm = existingSearchVal ?? new URLSearchParams(window.location.search).get("q");
     if (searchInput && searchTerm) searchInput.value = searchTerm;
+    initSearchTools(productsUrl);
   }
 
   function mountAppLoader() {
