@@ -28,6 +28,7 @@ The database schema is in `supabase/migrations/`; `supabase/seed.sql` contains r
 - Apply `supabase/migrations/20261225163500_user_app_state.sql` to create the account-state table and owner-only row-level security policies. Do not disable RLS or add a service-role key to the browser.
 - Apply `supabase/migrations/20261225180000_marketplace_workflows.sql` and `supabase/migrations/20261225182000_product_moderation.sql` to enable supplier onboarding, protected listings, sandbox checkout, order history, fulfillment, and admin review. These migrations create the product-image storage bucket and policies as well.
 - Apply `supabase/migrations/20261226001500_uploaded_seed_catalog.sql` to add the uploaded crop photos and their sample seed/planting-material listings to the Supabase catalog. Keep the matching files in `assets/images/` when deploying so the image paths stored in Supabase resolve.
+- Apply `supabase/migrations/20261226120000_checkout_payment_methods.sql` to store the selected sandbox payment method on each account order. Checkout offers cash on delivery, UPI, credit/debit card, net banking, and a digital wallet as demo-only choices; no payment provider or cash collection is connected.
 - To authorize a platform administrator, first create/sign in to the intended account, then add only that account to `public.platform_admins` using the Supabase SQL editor:
 
   ```sql
@@ -91,6 +92,7 @@ The Supabase publishable key is intentionally client-visible and is limited to r
 
 - Email/password authentication is provided by Supabase Auth. Passwords are handled by Supabase and are never stored in AgriMart's app-state table.
 - The checkout payment choice is sandbox simulation only; no real payment provider or money movement is connected. Do not use real orders or payment details.
+- Buy now takes a product directly to checkout. Cash on delivery, UPI, cards, net banking, and digital wallets are selectable demo methods only; a simulated success updates sandbox order status, but never charges money or collects cash.
 - Suppliers manually enter fulfillment status and a tracking reference; no carrier integration or delivery verification is connected.
 - Cancellation/refund approvals change sandbox order state only. No external refund is issued.
 - The 31 crop listings backed by the uploaded images are sample catalog entries. Their prices, stock counts, ratings, and review counts are illustrative and must be replaced with supplier-confirmed details before real sales.

@@ -377,6 +377,7 @@ window.AgriMart = (() => {
     const isPage = window.location.pathname.includes("/pages/");
     const detailPage = isPage ? "product-details.html" : "pages/product-details.html";
     const supplierPage = isPage ? "supplier.html" : "pages/supplier.html";
+    const checkoutPage = isPage ? "checkout.html" : "pages/checkout.html";
     const productName = getProductName(product);
     const isWishlisted = getWishlist().includes(product.id);
     const isCompared = getCompare().includes(product.id);
@@ -429,7 +430,8 @@ window.AgriMart = (() => {
             <a class="button button-small button-outline" href="${detailPage}?id=${encodeURIComponent(product.id)}">${t("card.details", "Details")}</a>
             ${stock < 1
               ? `<button class="button button-small button-outline stock-alert-btn${isAlertSaved ? " is-saved" : ""}" type="button" data-toggle-stock-alert="${product.id}" aria-pressed="${isAlertSaved}">${isAlertSaved ? t("card.alertSaved", "Alert saved") : t("card.notifyMe", "Notify me")}</button>`
-              : `<button class="button button-small button-primary" type="button" data-add-to-cart="${product.id}">${t("card.addToCart", "Add to cart")}</button>`}
+              : `<button class="button button-small button-primary" type="button" data-add-to-cart="${product.id}">${t("card.addToCart", "Add to cart")}</button>
+                <button class="button button-small button-outline" type="button" data-buy-now="${product.id}" data-checkout-url="${checkoutPage}">${t("card.buyNow", "Buy now")}</button>`}
           </div>
           <p class="card-action-message" data-cart-message role="status" aria-live="polite"></p>
         </div>
@@ -964,6 +966,20 @@ window.AgriMart = (() => {
           if (addButton.isConnected) addButton.textContent = "Add to cart";
         }, 1400);
       } catch (error) {
+        if (status) {
+          status.classList.add("is-error");
+          status.textContent = error.message;
+        }
+      }
+    }
+
+    const buyButton = event.target.closest("[data-buy-now]");
+    if (buyButton) {
+      try {
+        addToCart(buyButton.dataset.buyNow);
+        window.location.href = buyButton.dataset.checkoutUrl;
+      } catch (error) {
+        const status = buyButton.closest(".product-card")?.querySelector("[data-cart-message]");
         if (status) {
           status.classList.add("is-error");
           status.textContent = error.message;

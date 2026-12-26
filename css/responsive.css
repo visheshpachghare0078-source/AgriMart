@@ -366,6 +366,10 @@
     padding: 18px;
   }
 
+  .checkout-payment-options {
+    grid-template-columns: 1fr;
+  }
+
   .tracking-search form > div {
     flex-direction: column;
     align-items: stretch;

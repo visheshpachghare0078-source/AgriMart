@@ -1,3 +1,30 @@
+const checkoutPaymentMethods = {
+  cash_on_delivery: "Cash on delivery (demo)",
+  upi: "UPI",
+  credit_debit_card: "Credit / debit card",
+  net_banking: "Net banking",
+  wallet: "Digital wallet"
+};
+
+function checkoutPaymentOptions() {
+  return `
+    <fieldset class="checkout-payment-options">
+      <legend>Payment method</legend>
+      ${Object.entries(checkoutPaymentMethods).map(([value, label]) => `
+        <label class="checkout-payment-option">
+          <input type="radio" name="paymentMethod" value="${value}" ${value === "credit_debit_card" ? "checked" : ""} required>
+          <span>${label}</span>
+        </label>
+      `).join("")}
+      <p class="demo-note">Demo only: every option is simulated. No card, UPI, bank, wallet, or cash payment is processed or collected.</p>
+    </fieldset>
+  `;
+}
+
+function isCheckoutPaymentMethod(value) {
+  return Object.hasOwn(checkoutPaymentMethods, value);
+}
+
 function renderLocalDemoCheckout(container, items) {
   const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
   container.innerHTML = `
@@ -7,14 +34,15 @@ function renderLocalDemoCheckout(container, items) {
         <div class="form-grid">
           <label>Full name<input name="name" autocomplete="name" required maxlength="100"></label>
           <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
-          <label>Phone number<input name="phone" type="tel" autocomplete="tel" pattern="[0-9+() -]{8,20}" required></label>
-          <label>Postal code<input name="postalCode" autocomplete="postal-code" pattern="[0-9A-Za-z -]{4,10}" required></label>
+          <label>Phone number<input name="phone" type="tel" autocomplete="tel" pattern="[0-9+\\(\\)\\- ]{8,20}" required></label>
+          <label>Postal code<input name="postalCode" autocomplete="postal-code" pattern="[0-9A-Za-z\\- ]{4,10}" required></label>
           <label class="form-wide">Street address<input name="address" autocomplete="street-address" required maxlength="200"></label>
           <label>City<input name="city" autocomplete="address-level2" required maxlength="80"></label>
           <label>State<input name="state" autocomplete="address-level1" required maxlength="80"></label>
         </div>
+        ${checkoutPaymentOptions()}
         <p class="demo-note">This guest checkout creates a browser-only sample order. Delivery details are not saved or sent anywhere.</p>
-        <button class="button button-primary" type="submit">Place local demo order</button>
+        <button class="button button-primary" type="submit">Place demo order</button>
         <p class="inline-message" id="checkout-message" role="status"></p>
       </form>
       <aside class="cart-summary checkout-summary"><h2>Order summary</h2>
@@ -30,10 +58,19 @@ function renderLocalDemoCheckout(container, items) {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
+    const formData = new FormData(form);
+    const paymentMethod = formData.get("paymentMethod");
+    if (!isCheckoutPaymentMethod(paymentMethod)) {
+      const message = form.querySelector("#checkout-message");
+      message.textContent = "Choose a supported payment method.";
+      message.classList.add("is-error");
+      return;
+    }
     const order = {
       id: `AGR-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`,
       createdAt: new Date().toISOString(),
       total: subtotal,
+      paymentMethod,
       status: "Local demo order received",
       items: items.map(({ product, quantity }) => ({
         productId: product.id,
@@ -48,7 +85,7 @@ function renderLocalDemoCheckout(container, items) {
     window.AgriMart.saveCart([]);
     container.innerHTML = `
       <div class="empty-state order-success"><span aria-hidden="true">✓</span><h2>Local demo order created</h2>
-        <p>Order ID: <strong>${window.AgriMart.escapeHtml(order.id)}</strong>. No payment was collected and no delivery was arranged.</p>
+        <p>Order ID: <strong>${window.AgriMart.escapeHtml(order.id)}</strong>. Method: ${window.AgriMart.escapeHtml(checkoutPaymentMethods[order.paymentMethod])}. This is a local demo; no payment was collected and no delivery was arranged.</p>
         <a class="button button-primary" href="orders.html">View order history</a>
         <a class="continue-shopping" href="products.html">Continue shopping</a>
       </div>`;
@@ -66,14 +103,16 @@ function checkoutSummary(items) {
 
 function renderSandboxPayment(container, order) {
   const safeNumber = window.AgriMart.escapeHtml(order.orderNumber);
+  const paymentMethod = checkoutPaymentMethods[order.paymentMethod] || checkoutPaymentMethods.credit_debit_card;
+  const isCod = order.paymentMethod === "cash_on_delivery";
   container.innerHTML = `
     <div class="empty-state sandbox-payment-step">
       <span aria-hidden="true">🧪</span>
-      <h2>Order ${safeNumber} is ready for sandbox payment</h2>
-      <p>Total: <strong>${window.AgriMart.formatPrice(Number(order.total))}</strong>. This is a local simulation; no payment details are requested and no money is collected.</p>
+      <h2>Order ${safeNumber} is ready for ${window.AgriMart.escapeHtml(paymentMethod)} simulation</h2>
+      <p>Total: <strong>${window.AgriMart.formatPrice(Number(order.total))}</strong>. ${isCod ? "COD selection is only a demo; a successful simulation records the order as sandbox-paid so the sample fulfillment flow can continue." : "This is a local simulation."} No payment details or cash are collected.</p>
       <div class="sandbox-payment-actions">
-        <button class="button button-primary" type="button" data-sandbox-payment="true">Simulate successful payment</button>
-        <button class="button button-outline" type="button" data-sandbox-payment="false">Simulate declined payment</button>
+        <button class="button button-primary" type="button" data-sandbox-payment="true">Simulate ${isCod ? "COD confirmation" : "successful payment"}</button>
+        <button class="button button-outline" type="button" data-sandbox-payment="false">Simulate ${isCod ? "COD cancellation" : "declined payment"}</button>
       </div>
       <p class="inline-message" data-payment-message role="status"></p>
     </div>
@@ -93,13 +132,15 @@ function renderSandboxPayment(container, order) {
           window.AgriMart.saveCart([]);
           container.innerHTML = `
             <div class="empty-state order-success">
-              <span aria-hidden="true">✓</span><h2>Sandbox payment successful</h2>
-              <p>Order ${window.AgriMart.escapeHtml(result.orderNumber)} is now recorded as paid. No money was collected.</p>
+              <span aria-hidden="true">✓</span><h2>${isCod ? "Demo COD order confirmed" : "Sandbox payment successful"}</h2>
+              <p>Order ${window.AgriMart.escapeHtml(result.orderNumber)} is recorded as sandbox-paid. No money or cash was collected.</p>
               <a class="button button-primary" href="orders.html">View order and fulfillment</a>
               <a class="continue-shopping" href="products.html">Continue shopping</a>
             </div>`;
         } else {
-          message.textContent = "Sandbox payment declined. Your order is saved as unpaid; your cart is unchanged. You can try the sandbox success option again.";
+          message.textContent = isCod
+            ? "Demo COD cancelled. No payment was collected and your cart is unchanged."
+            : "Sandbox payment declined. Your order is saved as unpaid; your cart is unchanged. You can retry the sandbox payment.";
           container.querySelectorAll("[data-sandbox-payment]").forEach((other) => { other.disabled = false; });
         }
       } catch (error) {
@@ -125,20 +166,21 @@ function renderPersistentCheckout(container, items, user) {
         <div class="form-grid">
           <label>Full name<input name="name" autocomplete="name" required maxlength="100"></label>
           <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" value="${window.AgriMart.escapeHtml(user.email || "")}"></label>
-          <label>Phone number<input name="phone" type="tel" autocomplete="tel" pattern="[0-9+() -]{8,20}" required></label>
-          <label>Postal code<input name="postalCode" autocomplete="postal-code" pattern="[0-9A-Za-z -]{4,10}" required></label>
+          <label>Phone number<input name="phone" type="tel" autocomplete="tel" pattern="[0-9+\\(\\)\\- ]{8,20}" required></label>
+          <label>Postal code<input name="postalCode" autocomplete="postal-code" pattern="[0-9A-Za-z\\- ]{4,10}" required></label>
           <label class="form-wide">Street address<input name="address" autocomplete="street-address" required maxlength="200"></label>
           <label>City<input name="city" autocomplete="address-level2" required maxlength="80"></label>
           <label>State<input name="state" autocomplete="address-level1" required maxlength="80"></label>
         </div>
+        ${checkoutPaymentOptions()}
         <p class="demo-note">Delivery details are sent to AgriMart's Supabase database to create this order. They are visible to you, authorized suppliers fulfilling it, and platform administrators.</p>
-        <button class="button button-primary" type="submit">Create order and continue to sandbox</button>
+        <button class="button button-primary" type="submit">Place order</button>
         <p class="inline-message" id="checkout-message" role="status"></p>
       </form>
       <aside class="cart-summary checkout-summary"><h2>Order summary</h2>
         ${checkoutSummary(items)}
         <div class="summary-row summary-row-total"><span>Subtotal</span><strong>${window.AgriMart.formatPrice(subtotal)}</strong></div>
-        <p class="summary-note">Payment is simulation only. No card or payment details are collected.</p>
+        <p class="summary-note">All listed methods are simulated; no money or payment details are collected.</p>
       </aside>
     </div>
   `;
@@ -153,6 +195,10 @@ function renderPersistentCheckout(container, items, user) {
     message.textContent = "Creating your order…";
     try {
       const formData = new FormData(form);
+      const paymentMethod = formData.get("paymentMethod");
+      if (!isCheckoutPaymentMethod(paymentMethod)) {
+        throw new Error("Choose a supported payment method.");
+      }
       const order = await window.AgriMartBackend.createMarketplaceOrder(
         items.map(({ product, quantity }) => ({ productId: product.id, quantity })),
         {
@@ -163,7 +209,8 @@ function renderPersistentCheckout(container, items, user) {
           address: formData.get("address").trim(),
           city: formData.get("city").trim(),
           state: formData.get("state").trim()
-        }
+        },
+        paymentMethod
       );
       renderSandboxPayment(container, order);
     } catch (error) {

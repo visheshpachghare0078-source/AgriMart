@@ -40,9 +40,16 @@
 
   function orderCard(order) {
     if (!isPersistent) {
+      const paymentMethods = {
+        cash_on_delivery: "Cash on delivery (demo)",
+        upi: "UPI (sandbox)",
+        credit_debit_card: "Credit / debit card (sandbox)",
+        net_banking: "Net banking (sandbox)",
+        wallet: "Digital wallet (sandbox)"
+      };
       return `<article class="order-card" id="order-${encodeURIComponent(order.id)}">
         <div class="order-card-heading"><div><span class="product-category">Order ${escape(order.id)}</span><p>Placed ${displayDate(order.createdAt)}</p></div><strong>${window.AgriMart.formatPrice(Number(order.total))}</strong></div>
-        <p class="order-status"><span aria-hidden="true">●</span> ${escape(order.status)}</p>
+        <p class="order-status"><span aria-hidden="true">●</span> ${escape(order.status)} · Method: ${escape(paymentMethods[order.paymentMethod] || "Not specified")}</p>
         <ul>${guestItems(order)}</ul>
       </article>`;
     }
@@ -57,12 +64,19 @@
       .sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
     const items = persistentItems(order);
     const canRequest = order.payment_status === "paid" && !pendingRequest;
+    const paymentMethods = {
+      cash_on_delivery: "Cash on delivery (demo)",
+      upi: "UPI (sandbox)",
+      credit_debit_card: "Credit / debit card (sandbox)",
+      net_banking: "Net banking (sandbox)",
+      wallet: "Digital wallet (sandbox)"
+    };
     return `<article class="order-card" id="order-${encodeURIComponent(order.id)}">
       <div class="order-card-heading">
         <div><span class="product-category">Order ${escape(order.order_number)}</span><p>Placed ${displayDate(order.created_at)}</p></div>
         <strong>${window.AgriMart.formatPrice(Number(order.total))}</strong>
       </div>
-      <p class="order-status"><span aria-hidden="true">●</span> ${escape(statusLabel(order.status))} · Payment: ${escape(statusLabel(order.payment_status))}</p>
+      <p class="order-status"><span aria-hidden="true">●</span> ${escape(statusLabel(order.status))} · Payment: ${escape(statusLabel(order.payment_status))} · Method: ${escape(paymentMethods[order.payment_method] || "Sandbox")}</p>
       <ul>${items}</ul>
       <details class="order-events">
         <summary>Order activity</summary>

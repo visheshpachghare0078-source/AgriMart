@@ -104,6 +104,7 @@ window.AgriMartI18n = (() => {
       // Product Card & Actions
       "card.by": "By",
       "card.details": "Details",
+      "card.buyNow": "Buy now",
       "card.addToCart": "Add to cart",
       "card.added": "Added ✓",
       "card.inStock": "In stock",
@@ -281,6 +282,7 @@ window.AgriMartI18n = (() => {
 
       "card.by": "द्वारा",
       "card.details": "विवरण",
+      "card.buyNow": "अभी खरीदें",
       "card.addToCart": "कार्ट में जोड़ें",
       "card.added": "जोड़ा गया ✓",
       "card.inStock": "उपलब्ध",
@@ -455,6 +457,7 @@ window.AgriMartI18n = (() => {
 
       "card.by": "द्वारे",
       "card.details": "तपशील",
+      "card.buyNow": "आता खरेदी करा",
       "card.addToCart": "कार्टमध्ये टाका",
       "card.added": "जोडले ✓",
       "card.inStock": "उपलब्ध",

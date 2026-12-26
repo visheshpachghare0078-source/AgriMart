@@ -258,14 +258,15 @@
     return data;
   }
 
-  async function createMarketplaceOrder(items, shipping) {
+  async function createMarketplaceOrder(items, shipping, paymentMethod) {
     requireUser();
-    const { data, error } = await requireClient().rpc("create_marketplace_order", {
+    const { data, error } = await requireClient().rpc("create_marketplace_order_with_payment", {
       p_items: items.map((item) => ({
         productId: item.productId,
         quantity: item.quantity
       })),
-      p_shipping: shipping
+      p_shipping: shipping,
+      p_payment_method: paymentMethod
     });
     if (error) throw error;
     return data;

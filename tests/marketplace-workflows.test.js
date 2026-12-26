@@ -138,11 +138,12 @@ test("marketplace order creation requires sign-in and sends item and delivery da
   assert.equal(harness.calls.filter((call) => call.name === "create_marketplace_order").length, 0);
 
   harness.setUser({ id: "buyer-1" });
-  await harness.backend.createMarketplaceOrder(items, shipping);
-  const call = harness.calls.find((entry) => entry.name === "create_marketplace_order");
+  await harness.backend.createMarketplaceOrder(items, shipping, "upi");
+  const call = harness.calls.find((entry) => entry.name === "create_marketplace_order_with_payment");
   assert.deepEqual(JSON.parse(JSON.stringify(call.args)), {
     p_items: [{ productId: "seed-1", quantity: 2 }],
-    p_shipping: shipping
+    p_shipping: shipping,
+    p_payment_method: "upi"
   });
 });
 

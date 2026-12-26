@@ -1457,7 +1457,7 @@ h1, h2, h3, h4, p {
 
 .product-card-actions {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin-top: 12px;
 }
@@ -1465,6 +1465,10 @@ h1, h2, h3, h4, p {
 .product-card-actions .button {
   padding-inline: 11px;
   font-size: 12.5px;
+}
+
+.product-card-actions > a:first-child {
+  grid-column: 1 / -1;
 }
 
 .card-action-message {
@@ -2634,6 +2638,44 @@ h1, h2, h3, h4, p {
 
 .checkout-form > .demo-note {
   margin-block: 18px;
+}
+
+.checkout-payment-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.checkout-payment-options legend {
+  padding-inline: 6px;
+  font-weight: 800;
+}
+
+.checkout-payment-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--white);
+  cursor: pointer;
+}
+
+.checkout-payment-option input {
+  width: 18px;
+  min-height: 18px;
+  accent-color: var(--green-700);
+}
+
+.checkout-payment-options > .demo-note {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
 }
 
 .checkout-summary .summary-row {
