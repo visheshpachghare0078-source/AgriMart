@@ -1928,7 +1928,7 @@ window.AGRIMART_PRODUCTS = [
   {
     id: "heritage-tomato-seeds", name: "Heritage Tomato Seeds", category: "seeds", subcategory: "tomato",
     price: 249, originalPrice: 299, companyId: "green-sprout", cropIds: ["tomato", "vegetables"],
-    image: "https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&w=900&q=80",
+    image: "/assets/images/tomatoes-tomato-plant-Fruit-vegetable.webp",
     description: "A flavorful, reliable tomato variety selected for a healthy home or market garden. Each packet contains carefully packed seeds for your next growing season.",
     rating: 4.7, reviewCount: 128, stock: 42, isNew: false, isBestSeller: true
   },
