@@ -49,6 +49,32 @@ test("every bundled product name is translated in Hindi and Marathi", () => {
   }
 });
 
+test("uploaded crop photos are each matched to a catalog product and database listing", () => {
+  const window = createHarness();
+  const imagesDirectory = path.join(__dirname, "../assets/images");
+  const imageFiles = fs.readdirSync(imagesDirectory)
+    .filter((filename) => /\.(?:jpe?g|png|webp)$/i.test(filename))
+    .sort();
+  const products = window.AGRIMART_PRODUCTS.filter((product) => product.image.startsWith("/assets/images/"));
+  const imagePaths = products.map((product) => product.image.replace("/assets/images/", ""));
+  const migration = fs.readFileSync(
+    path.join(__dirname, "../supabase/migrations/20261226001500_uploaded_seed_catalog.sql"),
+    "utf8"
+  );
+
+  assert.equal(new Set(imagePaths).size, products.length, "each uploaded image should have one matching product");
+  assert.deepEqual([...imagePaths].sort(), imageFiles, "every uploaded image should be used by the catalog");
+  for (const product of products) {
+    const imagePath = product.image.replaceAll("'", "''");
+    assert.ok(
+      migration.split("\n").some((line) => (
+        line.startsWith(`  ('${product.id}',`) && line.includes(`'${imagePath}'`)
+      )),
+      `${product.id} and its image should be included in the Supabase migration`
+    );
+  }
+});
+
 test("product names fall back when no translation exists", () => {
   const i18n = createHarness().AgriMartI18n;
   i18n.setLang("hi");

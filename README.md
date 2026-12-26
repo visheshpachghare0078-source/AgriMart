@@ -27,6 +27,7 @@ The database schema is in `supabase/migrations/`; `supabase/seed.sql` contains r
 - The Account page supports email/password sign-up, sign-in, and sign-out using the Supabase JavaScript client. Configure the Supabase Auth email provider and set the Auth **Site URL** to `https://agrimart-wu8r.onrender.com`. Add `https://agrimart-wu8r.onrender.com/**` and `http://localhost:8000/**` to the Auth redirect URL allowlist for production and local testing.
 - Apply `supabase/migrations/20261225163500_user_app_state.sql` to create the account-state table and owner-only row-level security policies. Do not disable RLS or add a service-role key to the browser.
 - Apply `supabase/migrations/20261225180000_marketplace_workflows.sql` and `supabase/migrations/20261225182000_product_moderation.sql` to enable supplier onboarding, protected listings, sandbox checkout, order history, fulfillment, and admin review. These migrations create the product-image storage bucket and policies as well.
+- Apply `supabase/migrations/20261226001500_uploaded_seed_catalog.sql` to add the uploaded crop photos and their sample seed/planting-material listings to the Supabase catalog. Keep the matching files in `assets/images/` when deploying so the image paths stored in Supabase resolve.
 - To authorize a platform administrator, first create/sign in to the intended account, then add only that account to `public.platform_admins` using the Supabase SQL editor:
 
   ```sql
@@ -92,6 +93,7 @@ The Supabase publishable key is intentionally client-visible and is limited to r
 - The checkout payment choice is sandbox simulation only; no real payment provider or money movement is connected. Do not use real orders or payment details.
 - Suppliers manually enter fulfillment status and a tracking reference; no carrier integration or delivery verification is connected.
 - Cancellation/refund approvals change sandbox order state only. No external refund is issued.
+- The 31 crop listings backed by the uploaded images are sample catalog entries. Their prices, stock counts, ratings, and review counts are illustrative and must be replaced with supplier-confirmed details before real sales.
 - Guest orders are sample data stored in browser storage. Signed-in marketplace orders and delivery details are stored in Supabase under RLS.
 - Supplier applications and product listings remain unpublished until approved by an administrator. New supplier image uploads are limited to JPG, PNG, or WebP up to 5 MB.
 - Stock alerts are strictly **in-app browser notifications** powered by local demo state.

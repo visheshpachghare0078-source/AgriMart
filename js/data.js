@@ -6,7 +6,23 @@ window.AGRIMART_CATEGORIES = [
     icon: "🌾",
     image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=900&q=80",
     subcategories: [
-      { id: "cereal-seeds", name: "Cereal Seeds" },
+      {
+        id: "cereal-seeds",
+        name: "Cereal Seeds",
+        items: [
+          { id: "wheat-seeds", name: "Wheat" },
+          { id: "rice-seeds", name: "Rice" },
+          { id: "maize-seeds", name: "Maize" },
+          { id: "barley-seeds", name: "Barley" },
+          { id: "sorghum-seeds", name: "Sorghum" },
+          { id: "millet-seeds", name: "Millet" },
+          { id: "pearl-millet-seeds", name: "Pearl Millet (Bajra)" },
+          { id: "finger-millet-seeds", name: "Finger Millet (Ragi)" },
+          { id: "foxtail-millet-seeds", name: "Foxtail Millet" },
+          { id: "proso-millet-seeds", name: "Proso Millet" },
+          { id: "oats-seeds", name: "Oats" }
+        ]
+      },
       {
         id: "vegetable-seeds",
         name: "Vegetable Crop Seeds",
@@ -1692,6 +1708,223 @@ window.AGRIMART_CROPS = [
 ];
 
 window.AGRIMART_PRODUCTS = [
+  {
+    id: "ridge-gourd-seeds", name: "Ridge Gourd Seeds", category: "seeds", subcategory: "ridge-gourd",
+    price: 89, originalPrice: 109, companyId: "green-sprout", cropIds: ["vegetables"],
+    image: "/assets/images/71rC5sQKyxL._AC_UF1000,1000_QL80_.jpg",
+    description: "Hybrid ridge gourd seed for productive climbing vines and a reliable kitchen-garden harvest.",
+    rating: 4.6, reviewCount: 64, stock: 40, isNew: true, isBestSeller: true
+  },
+  {
+    id: "sponge-gourd-seeds", name: "Sponge Gourd Seeds", category: "seeds", subcategory: "sponge-gourd",
+    price: 95, originalPrice: 120, companyId: "green-sprout", cropIds: ["vegetables"],
+    image: "/assets/images/48.jpg",
+    description: "Sponge gourd seed for productive climbing vines and a fresh seasonal vegetable crop.",
+    rating: 4.7, reviewCount: 78, stock: 36, isNew: true, isBestSeller: true
+  },
+  {
+    id: "pointed-gourd-seeds", name: "Pointed Gourd Seeds", category: "seeds", subcategory: "pointed-gourd",
+    price: 99, originalPrice: 125, companyId: "meadowland-seeds", cropIds: ["vegetables"],
+    image: "/assets/images/720x1280_226429-amp-background-image-16.webp",
+    description: "Pointed gourd seed for warm-season cultivation and fresh vegetable harvests.",
+    rating: 4.5, reviewCount: 41, stock: 32, isNew: true, isBestSeller: false
+  },
+  {
+    id: "capsicum-seeds", name: "Capsicum Seeds", category: "seeds", subcategory: "capsicum",
+    price: 149, originalPrice: 179, companyId: "green-sprout", cropIds: ["vegetables"],
+    image: "/assets/images/images (1).jpeg",
+    description: "Capsicum seed mix for green and colorful bell-pepper plants under open-field or protected cultivation.",
+    rating: 4.8, reviewCount: 92, stock: 28, isNew: true, isBestSeller: true
+  },
+  {
+    id: "mango-planting-material", name: "Mango Planting Material", category: "seeds", subcategory: "fruit-mango",
+    price: 399, originalPrice: 449, companyId: "meadowland-seeds", cropIds: [],
+    image: "/assets/images/images (10).jpeg",
+    description: "Planting material for establishing a mango orchard, subject to variety and local nursery guidance.",
+    rating: 4.6, reviewCount: 56, stock: 18, isNew: true, isBestSeller: false
+  },
+  {
+    id: "citrus-seeds", name: "Citrus Seeds", category: "seeds", subcategory: "fruit-citrus",
+    price: 179, originalPrice: 210, companyId: "green-sprout", cropIds: [],
+    image: "/assets/images/images (11).jpeg",
+    description: "Citrus seed selection for growing lemon and related citrus varieties.",
+    rating: 4.5, reviewCount: 47, stock: 34, isNew: true, isBestSeller: false
+  },
+  {
+    id: "custard-apple-seeds", name: "Custard Apple Seeds", category: "seeds", subcategory: "fruit-custard-apple",
+    price: 129, originalPrice: 159, companyId: "meadowland-seeds", cropIds: [],
+    image: "/assets/images/images (12).jpeg",
+    description: "Custard apple seed for growers planning a subtropical fruit orchard or nursery.",
+    rating: 4.4, reviewCount: 38, stock: 44, isNew: true, isBestSeller: false
+  },
+  {
+    id: "fig-planting-material", name: "Fig Planting Material", category: "seeds", subcategory: "fruit-fig",
+    price: 349, originalPrice: 399, companyId: "meadowland-seeds", cropIds: [],
+    image: "/assets/images/images (13).jpeg",
+    description: "Fig planting material for orchard or backyard fruit cultivation.",
+    rating: 4.6, reviewCount: 52, stock: 24, isNew: true, isBestSeller: false
+  },
+  {
+    id: "jackfruit-planting-material", name: "Jackfruit Planting Material", category: "seeds", subcategory: "fruit-jackfruit",
+    price: 299, originalPrice: 349, companyId: "meadowland-seeds", cropIds: [],
+    image: "/assets/images/images (14).jpeg",
+    description: "Jackfruit planting material for a hardy tropical fruit tree.",
+    rating: 4.5, reviewCount: 45, stock: 22, isNew: true, isBestSeller: false
+  },
+  {
+    id: "pumpkin-seeds", name: "Pumpkin Seeds", category: "seeds", subcategory: "pumpkin",
+    price: 109, originalPrice: 139, companyId: "green-sprout", cropIds: ["vegetables"],
+    image: "/assets/images/images (3).jpeg",
+    description: "Pumpkin seed for trailing vines and a productive seasonal harvest.",
+    rating: 4.6, reviewCount: 71, stock: 38, isNew: true, isBestSeller: true
+  },
+  {
+    id: "watermelon-seeds", name: "Watermelon Seeds", category: "seeds", subcategory: "watermelon",
+    price: 119, originalPrice: 149, companyId: "green-sprout", cropIds: ["vegetables"],
+    image: "/assets/images/images (4).jpeg",
+    description: "High-quality watermelon seed selected for summer cultivation.",
+    rating: 4.7, reviewCount: 83, stock: 42, isNew: true, isBestSeller: true
+  },
+  {
+    id: "muskmelon-seeds", name: "Muskmelon Seeds", category: "seeds", subcategory: "muskmelon",
+    price: 115, originalPrice: 145, companyId: "green-sprout", cropIds: ["vegetables"],
+    image: "/assets/images/images (5).jpeg",
+    description: "Muskmelon seed for sweet, aromatic fruit in warm-season plots.",
+    rating: 4.5, reviewCount: 49, stock: 39, isNew: true, isBestSeller: false
+  },
+  {
+    id: "cabbage-seeds", name: "Cabbage Seeds", category: "seeds", subcategory: "cabbage",
+    price: 99, originalPrice: 129, companyId: "meadowland-seeds", cropIds: ["vegetables"],
+    image: "/assets/images/images (6).jpeg",
+    description: "Cabbage seed for compact heads and reliable cool-season production.",
+    rating: 4.6, reviewCount: 68, stock: 46, isNew: true, isBestSeller: true
+  },
+  {
+    id: "dragon-fruit-planting-material", name: "Dragon Fruit Planting Material", category: "seeds", subcategory: "fruit-dragon-fruit",
+    price: 449, originalPrice: 499, companyId: "meadowland-seeds", cropIds: [],
+    image: "/assets/images/images (7).jpeg",
+    description: "Dragon fruit cuttings or planting material for a climbing tropical fruit crop.",
+    rating: 4.7, reviewCount: 74, stock: 20, isNew: true, isBestSeller: true
+  },
+  {
+    id: "kiwi-planting-material", name: "Kiwi Planting Material", category: "seeds", subcategory: "fruit-kiwi",
+    price: 379, originalPrice: 429, companyId: "meadowland-seeds", cropIds: [],
+    image: "/assets/images/images (8).jpeg",
+    description: "Kiwi planting material for growers with suitable cool-climate conditions.",
+    rating: 4.4, reviewCount: 33, stock: 16, isNew: true, isBestSeller: false
+  },
+  {
+    id: "avocado-planting-material", name: "Avocado Planting Material", category: "seeds", subcategory: "fruit-avocado",
+    price: 499, originalPrice: 549, companyId: "meadowland-seeds", cropIds: [],
+    image: "/assets/images/images (9).jpeg",
+    description: "Avocado planting material for subtropical orchards and suitable protected gardens.",
+    rating: 4.5, reviewCount: 40, stock: 15, isNew: true, isBestSeller: false
+  },
+  {
+    id: "brinjal-seeds", name: "Brinjal Seeds", category: "seeds", subcategory: "brinjal",
+    price: 89, originalPrice: 119, companyId: "green-sprout", cropIds: ["vegetables"],
+    image: "/assets/images/images.jpeg",
+    description: "Brinjal seed for productive purple eggplant varieties.",
+    rating: 4.6, reviewCount: 77, stock: 48, isNew: true, isBestSeller: true
+  },
+  {
+    id: "chilli-seeds", name: "Chilli Seeds", category: "seeds", subcategory: "chilli",
+    price: 79, originalPrice: 99, companyId: "green-sprout", cropIds: ["vegetables"],
+    image: "/assets/images/istockphoto-2216481504-612x612.jpg",
+    description: "Chilli seed for red and green pepper varieties grown in open or protected conditions.",
+    rating: 4.7, reviewCount: 105, stock: 52, isNew: true, isBestSeller: true
+  },
+  {
+    id: "potato-seed-tubers", name: "Potato Seed Tubers", category: "seeds", subcategory: "potato-planting-tubers",
+    price: 650, originalPrice: 720, companyId: "meadowland-seeds", cropIds: ["vegetables"],
+    image: "/assets/images/shutterstock_145832660-copy.webp",
+    description: "Potato seed tubers for field establishment, with local disease-free planting guidance.",
+    rating: 4.8, reviewCount: 88, stock: 30, isNew: true, isBestSeller: true
+  },
+  {
+    id: "bottle-gourd-seeds", name: "Bottle Gourd Seeds", category: "seeds", subcategory: "bottle-gourd",
+    price: 92, originalPrice: 115, companyId: "green-sprout", cropIds: ["vegetables"],
+    image: "/assets/images/images (2).jpeg",
+    description: "Bottle gourd seed for vigorous climbing vines and summer kitchen-garden crops.",
+    rating: 4.5, reviewCount: 63, stock: 43, isNew: true, isBestSeller: false
+  },
+  {
+    id: "guava-seeds", name: "Guava Seeds", category: "seeds", subcategory: "fruit-guava",
+    price: 139, originalPrice: 169, companyId: "meadowland-seeds", cropIds: [],
+    image: "/assets/images/714XzTzoR-L.jpg",
+    description: "Guava seed for home gardens and fruit nurseries.",
+    rating: 4.6, reviewCount: 58, stock: 33, isNew: true, isBestSeller: false
+  },
+  {
+    id: "grape-planting-material", name: "Grape Planting Material", category: "seeds", subcategory: "fruit-grapes",
+    price: 449, originalPrice: 499, companyId: "meadowland-seeds", cropIds: [],
+    image: "/assets/images/71MbK2pKqDL._AC_UF1000,1000_QL80_.jpg",
+    description: "Grape planting material for trellis-based vineyard establishment.",
+    rating: 4.7, reviewCount: 66, stock: 19, isNew: true, isBestSeller: true
+  },
+  {
+    id: "pomegranate-planting-material", name: "Pomegranate Planting Material", category: "seeds", subcategory: "fruit-pomegranate",
+    price: 399, originalPrice: 459, companyId: "meadowland-seeds", cropIds: [],
+    image: "/assets/images/bhagwapomegranate_anar_liveplant_organicbazar.jpg",
+    description: "Pomegranate planting material for orchards and well-drained grow plots.",
+    rating: 4.8, reviewCount: 91, stock: 21, isNew: true, isBestSeller: true
+  },
+  {
+    id: "papaya-seeds", name: "Papaya Seeds", category: "seeds", subcategory: "fruit-papaya",
+    price: 149, originalPrice: 179, companyId: "green-sprout", cropIds: [],
+    image: "/assets/images/rn-image_picker_lib_temp_68579d65-b3ea-49c0-bab8-d5c6383f8362_2048x.webp",
+    description: "Papaya seed for warm-climate orchards and productive home cultivation.",
+    rating: 4.7, reviewCount: 80, stock: 45, isNew: true, isBestSeller: true
+  },
+  {
+    id: "snake-gourd-seeds", name: "Snake Gourd Seeds", category: "seeds", subcategory: "snake-gourd",
+    price: 88, originalPrice: 110, companyId: "green-sprout", cropIds: ["vegetables"],
+    image: "/assets/images/snake-gourds.webp",
+    description: "Snake gourd seed for vigorous climbing vines and tender seasonal fruit.",
+    rating: 4.5, reviewCount: 42, stock: 41, isNew: true, isBestSeller: false
+  },
+  {
+    id: "tomato-seeds-local", name: "Tomato Seeds", category: "seeds", subcategory: "tomato",
+    price: 99, originalPrice: 129, companyId: "green-sprout", cropIds: ["tomato", "vegetables"],
+    image: "/assets/images/tomatoes-tomato-plant-Fruit-vegetable.webp",
+    description: "Tomato seed for red and green harvest stages across open-field and protected cultivation.",
+    rating: 4.8, reviewCount: 119, stock: 50, isNew: true, isBestSeller: true
+  },
+  {
+    id: "bitter-gourd-seeds", name: "Bitter Gourd Seeds", category: "seeds", subcategory: "bitter-gourd",
+    price: 89, originalPrice: 109, companyId: "green-sprout", cropIds: ["vegetables"],
+    image: "/assets/images/Bitter_Gourd_Karela_Seeds_Hybrid_Long.webp",
+    description: "Hybrid bitter gourd seed for climbing vines and a reliable vegetable harvest.",
+    rating: 4.6, reviewCount: 69, stock: 47, isNew: true, isBestSeller: true
+  },
+  {
+    id: "ash-gourd-seeds", name: "Ash Gourd Seeds", category: "seeds", subcategory: "ash-gourd",
+    price: 95, originalPrice: 119, companyId: "green-sprout", cropIds: ["vegetables"],
+    image: "/assets/images/ash-gourd-2-1-1787563155816-compressed.jpg",
+    description: "Ash gourd seed for large trailing vines and long-season cultivation.",
+    rating: 4.5, reviewCount: 51, stock: 39, isNew: true, isBestSeller: false
+  },
+  {
+    id: "passion-fruit-seeds", name: "Passion Fruit Seeds", category: "seeds", subcategory: "fruit-passion-fruit",
+    price: 189, originalPrice: 229, companyId: "meadowland-seeds", cropIds: [],
+    image: "/assets/images/71-aRyNpOlL._AC_UF1000,1000_QL80_.jpg",
+    description: "Passion fruit seed for supported vines and subtropical fruit cultivation.",
+    rating: 4.6, reviewCount: 44, stock: 26, isNew: true, isBestSeller: false
+  },
+  {
+    id: "sapota-seeds", name: "Sapota Seeds", category: "seeds", subcategory: "fruit-sapota",
+    price: 169, originalPrice: 199, companyId: "meadowland-seeds", cropIds: [],
+    image: "/assets/images/71cDwaIpNJL._AC_UF1000,1000_QL80_.jpg",
+    description: "Sapota seed for tropical fruit orchard and nursery planning.",
+    rating: 4.5, reviewCount: 37, stock: 29, isNew: true, isBestSeller: false
+  },
+  {
+    id: "strawberry-planting-material", name: "Strawberry Planting Material", category: "seeds", subcategory: "fruit-strawberry",
+    price: 349, originalPrice: 399, companyId: "green-sprout", cropIds: ["vegetables"],
+    image: "/assets/images/71-5edewxeL._AC_UF1000,1000_QL80_.jpg",
+    description: "Strawberry planting material for beds, containers, and protected cultivation.",
+    rating: 4.8, reviewCount: 97, stock: 25, isNew: true, isBestSeller: true
+  },
   {
     id: "heritage-tomato-seeds", name: "Heritage Tomato Seeds", category: "seeds", subcategory: "tomato",
     price: 249, originalPrice: 299, companyId: "green-sprout", cropIds: ["tomato", "vegetables"],
