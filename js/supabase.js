@@ -32,7 +32,16 @@
     const categoryRows = new Map(categories.map((category) => [category.id, category]));
     window.AGRIMART_CATEGORIES = localCategories.map((category) => {
       const row = categoryRows.get(category.id);
-      return row ? { ...category, name: row.name, icon: row.icon, image: row.image } : category;
+      if (!row) return category;
+      const useLocalImage = typeof category.image === "string"
+        && category.image.startsWith("/assets/images/")
+        && (!row.image || row.image.includes("unsplash.com"));
+      return {
+        ...category,
+        name: row.name,
+        icon: row.icon,
+        image: useLocalImage ? category.image : (row.image || category.image)
+      };
     });
 
     const companyOrder = new Map(localCompanies.map((company, index) => [company.id, index]));
@@ -59,7 +68,9 @@
           price: Number(row.price),
           originalPrice: Number(row.original_price),
           cropIds: row.crop_ids || sample.cropIds || [],
-          image: row.image || sample.image || category?.image || "",
+          image: (typeof sample.image === "string" && sample.image.startsWith("/assets/images/") && (!row.image || row.image.includes("unsplash.com")))
+            ? sample.image
+            : (row.image || sample.image || category?.image || ""),
           description: row.description || sample.description || "",
           rating: Number(row.rating),
           reviewCount: row.review_count,
