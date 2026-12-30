@@ -927,7 +927,7 @@ window.AgriMart = (() => {
           </div>
           <div class="header-main container">
             <a class="brand" href="${root}index.html" aria-label="AgriMart home">
-              <span class="brand-mark" aria-hidden="true">A</span>
+              <img class="brand-mark" src="/assets/images/agrimart-logo.jpg" alt="">
               <span>Agri<span class="brand-accent">Mart</span></span>
             </a>
             <div class="search-container">
@@ -999,7 +999,7 @@ window.AgriMart = (() => {
         <footer class="site-footer">
           <div class="container footer-grid">
             <div class="footer-about">
-              <a class="brand footer-brand" href="${root}index.html"><span class="brand-mark" aria-hidden="true">A</span><span>Agri<span class="brand-accent">Mart</span></span></a>
+              <a class="brand footer-brand" href="${root}index.html"><img class="brand-mark" src="/assets/images/agrimart-logo.jpg" alt=""><span>Agri<span class="brand-accent">Mart</span></span></a>
               <p>${t("footer.about", "A front-end agriculture marketplace connecting growers with independent agricultural companies.")}</p>
               <span class="footer-support">${t("footer.demoPill", "Prototype · sandbox payment · manual fulfillment")}</span>
             </div>

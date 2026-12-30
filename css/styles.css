@@ -313,16 +313,15 @@ h1, h2, h3, h4, p {
 }
 
 .brand-mark {
-  display: grid;
-  width: 36px;
-  height: 36px;
-  place-items: center;
-  border-radius: 12px 12px 12px 4px;
-  color: var(--white);
-  background: linear-gradient(145deg, var(--green-600), var(--green-800));
-  font-size: 19px;
-  font-weight: 800;
-  box-shadow: 0 3px 10px rgb(21 57 42 / 22%);
+  display: block;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  padding: 2px;
+  border-radius: 10px;
+  background: #f8f7f2;
+  object-fit: contain;
+  box-shadow: 0 2px 8px rgb(21 57 42 / 14%);
 }
 
 .brand-accent {
@@ -1889,10 +1888,9 @@ h1, h2, h3, h4, p {
 }
 
 .footer-brand .brand-mark {
-  width: 32px;
-  height: 32px;
-  background: var(--green-600);
-  font-size: 17px;
+  width: 40px;
+  height: 40px;
+  background: #f8f7f2;
 }
 
 .footer-brand .brand-accent {
