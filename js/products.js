@@ -589,7 +589,9 @@ function renderProductDetails() {
           </label>
           ${effectiveStock < 1
             ? `<button class="button button-primary stock-alert-btn${isAlertSaved ? " is-saved" : ""}" type="button" data-toggle-stock-alert="${product.id}" aria-pressed="${isAlertSaved}">${isAlertSaved ? "Alert saved (in-app)" : "Notify me when in stock"}</button>`
-            : `<button class="button button-primary" type="button" data-detail-add="${product.id}">Add to cart</button>
+            : `${window.AgriMart.getCart().some((item) => item.productId === product.id)
+                ? `<a class="button button-primary" href="cart.html" data-view-in-cart="${product.id}">${window.AgriMartI18n ? window.AgriMartI18n.t("card.viewInCart", "View in cart") : "View in cart"}</a>`
+                : `<button class="button button-primary" type="button" data-detail-add="${product.id}">${window.AgriMartI18n ? window.AgriMartI18n.t("card.addToCart", "Add to cart") : "Add to cart"}</button>`}
               <button class="button button-outline" type="button" data-detail-buy="${product.id}">Buy now</button>`}
           <button class="button button-outline${isCompared ? " is-selected" : ""}" type="button" data-toggle-compare="${product.id}" aria-pressed="${isCompared}">${isCompared ? "✓ In compare" : "Compare"}</button>
           <button class="wishlist-button detail-wishlist${isWishlisted ? " is-saved" : ""}" type="button" data-toggle-wishlist="${product.id}" aria-label="${isWishlisted ? "Remove from" : "Add to"} wishlist" aria-pressed="${isWishlisted}">${isWishlisted ? "♥" : "♡"}</button>
@@ -684,11 +686,19 @@ function renderProductDetails() {
     ${relatedProducts.length ? `<section class="section related-section" aria-labelledby="related-title"><div class="section-heading"><div><p class="eyebrow">More for your farm</p><h2 id="related-title">Related products</h2></div></div><div class="product-grid">${relatedProducts.map((item) => window.AgriMart.productCard(item)).join("")}</div></section>` : ""}
   `;
 
-  detailContainer.querySelector("[data-detail-add]")?.addEventListener("click", () => {
+  detailContainer.querySelector("[data-detail-add]")?.addEventListener("click", (event) => {
+    const addButton = event.currentTarget;
     const quantity = Number.parseInt(detailContainer.querySelector("#detail-quantity").value, 10);
     const message = detailContainer.querySelector("[data-cart-message]");
     try {
       window.AgriMart.addToCart(product.id, quantity);
+      const viewLabel = window.AgriMartI18n ? window.AgriMartI18n.t("card.viewInCart", "View in cart") : "View in cart";
+      const link = document.createElement("a");
+      link.className = addButton.className;
+      link.href = "cart.html";
+      link.dataset.viewInCart = product.id;
+      link.textContent = viewLabel;
+      addButton.replaceWith(link);
       message.classList.remove("is-error");
       message.textContent = `${window.AgriMart.getProductName(product)} added to your cart.`;
     } catch (error) {

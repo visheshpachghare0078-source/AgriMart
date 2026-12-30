@@ -445,10 +445,12 @@ window.AgriMart = (() => {
     const detailPage = isPage ? "product-details.html" : "pages/product-details.html";
     const supplierPage = isPage ? "supplier.html" : "pages/supplier.html";
     const checkoutPage = isPage ? "checkout.html" : "pages/checkout.html";
+    const cartPage = isPage ? "cart.html" : "pages/cart.html";
     const productName = getProductName(product);
     const isWishlisted = getWishlist().includes(product.id);
     const isCompared = getCompare().includes(product.id);
     const isAlertSaved = getStockAlerts().includes(product.id);
+    const inCart = getCart().some((item) => item.productId === product.id);
     const discount = productDiscount(product);
     const stock = getEffectiveStock(product);
     const stockClass = stock < 1 ? " stock-out" : stock <= 10 ? " stock-low" : "";
@@ -497,7 +499,9 @@ window.AgriMart = (() => {
             <a class="button button-small button-outline" href="${detailPage}?id=${encodeURIComponent(product.id)}">${t("card.details", "Details")}</a>
             ${stock < 1
               ? `<button class="button button-small button-outline stock-alert-btn${isAlertSaved ? " is-saved" : ""}" type="button" data-toggle-stock-alert="${product.id}" aria-pressed="${isAlertSaved}">${isAlertSaved ? t("card.alertSaved", "Alert saved") : t("card.notifyMe", "Notify me")}</button>`
-              : `<button class="button button-small button-primary" type="button" data-add-to-cart="${product.id}">${t("card.addToCart", "Add to cart")}</button>
+              : `${inCart
+                  ? `<a class="button button-small button-primary" href="${cartPage}" data-view-in-cart="${product.id}">${t("card.viewInCart", "View in cart")}</a>`
+                  : `<button class="button button-small button-primary" type="button" data-add-to-cart="${product.id}">${t("card.addToCart", "Add to cart")}</button>`}
                 <button class="button button-small button-outline" type="button" data-buy-now="${product.id}" data-checkout-url="${checkoutPage}">${t("card.buyNow", "Buy now")}</button>`}
           </div>
           <p class="card-action-message" data-cart-message role="status" aria-live="polite"></p>
@@ -1124,18 +1128,26 @@ window.AgriMart = (() => {
   document.addEventListener("click", (event) => {
     const addButton = event.target.closest("[data-add-to-cart]");
     if (addButton) {
+      const productId = addButton.dataset.addToCart;
       const card = addButton.closest(".product-card");
       const status = card?.querySelector("[data-cart-message]");
+      const isPage = window.location.pathname.includes("/pages/");
+      const cartPage = isPage ? "cart.html" : "pages/cart.html";
       try {
-        addToCart(addButton.dataset.addToCart);
-        addButton.textContent = "Added ✓";
+        addToCart(productId);
+        const viewLabel = t("card.viewInCart", "View in cart");
+        document.querySelectorAll(`[data-add-to-cart="${productId}"]`).forEach((btn) => {
+          const link = document.createElement("a");
+          link.className = btn.className;
+          link.href = cartPage;
+          link.dataset.viewInCart = productId;
+          link.textContent = viewLabel;
+          btn.replaceWith(link);
+        });
         if (status) {
           status.classList.remove("is-error");
-          status.textContent = `${getProductName(getProduct(addButton.dataset.addToCart))} added to cart.`;
+          status.textContent = `${getProductName(getProduct(productId))} added to cart.`;
         }
-        window.setTimeout(() => {
-          if (addButton.isConnected) addButton.textContent = "Add to cart";
-        }, 1400);
       } catch (error) {
         if (status) {
           status.classList.add("is-error");

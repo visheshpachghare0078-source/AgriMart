@@ -126,7 +126,9 @@ function renderComparePage() {
                     <div class="compare-actions-cell">
                       ${stock < 1
                         ? `<button class="button button-small button-outline stock-alert-btn${isAlertSaved ? " is-saved" : ""}" type="button" data-toggle-stock-alert="${product.id}" aria-pressed="${isAlertSaved}">${isAlertSaved ? "Alert saved" : "Notify me"}</button>`
-                        : `<button class="button button-small button-primary" type="button" data-compare-add-cart="${product.id}">Add to cart</button>`}
+                        : window.AgriMart.getCart().some((item) => item.productId === product.id)
+                          ? `<a class="button button-small button-primary" href="cart.html" data-view-in-cart="${product.id}">${window.AgriMartI18n ? window.AgriMartI18n.t("card.viewInCart", "View in cart") : "View in cart"}</a>`
+                          : `<button class="button button-small button-primary" type="button" data-compare-add-cart="${product.id}">${window.AgriMartI18n ? window.AgriMartI18n.t("card.addToCart", "Add to cart") : "Add to cart"}</button>`}
                       <button class="button button-small button-outline" type="button" data-compare-remove="${product.id}">Remove</button>
                     </div>
                   </td>
@@ -165,9 +167,17 @@ function renderComparePage() {
   container.querySelectorAll("[data-compare-add-cart]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const status = container.querySelector("#compare-status");
+      const productId = btn.dataset.compareAddCart;
       try {
-        window.AgriMart.addToCart(btn.dataset.compareAddCart);
-        const product = window.AgriMart.getProduct(btn.dataset.compareAddCart);
+        window.AgriMart.addToCart(productId);
+        const product = window.AgriMart.getProduct(productId);
+        const viewLabel = window.AgriMartI18n ? window.AgriMartI18n.t("card.viewInCart", "View in cart") : "View in cart";
+        const link = document.createElement("a");
+        link.className = btn.className;
+        link.href = "cart.html";
+        link.dataset.viewInCart = productId;
+        link.textContent = viewLabel;
+        btn.replaceWith(link);
         status.classList.remove("is-error");
         status.textContent = `${window.AgriMart.getProductName(product)} added to cart.`;
       } catch (error) {
