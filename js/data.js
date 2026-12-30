@@ -1523,7 +1523,7 @@ window.AGRIMART_CATEGORIES = [
     id: "soil-testing",
     name: "Soil Testing & Agricultural Instruments",
     icon: "🧪",
-    image: "https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?auto=format&fit=crop&w=900&q=80",
+    image: "/assets/images/soil-ph-meter.jpg",
     subcategories: [
       {
         id: "soil-testing-instruments",

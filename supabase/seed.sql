@@ -8,7 +8,7 @@ insert into public.categories (id, name, icon, image, sort_order) values
   ('farm-supplies', 'Farm Supplies & Accessories', '🧺', 'https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=900&q=80', 6),
   ('exotic-specialty-farming', 'Exotic & Specialty Farming Products', '🪴', 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80', 7),
   ('animal-husbandry', 'Animal Husbandry & Dairy', '🐄', 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=900&q=80', 8),
-  ('soil-testing', 'Soil Testing & Agricultural Instruments', '🧪', 'https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?auto=format&fit=crop&w=900&q=80', 9),
+  ('soil-testing', 'Soil Testing & Agricultural Instruments', '🧪', '/assets/images/soil-ph-meter.jpg', 9),
   ('smart-farming', 'Smart Farming', '📡', 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80', 10)
 on conflict (id) do nothing;
 
