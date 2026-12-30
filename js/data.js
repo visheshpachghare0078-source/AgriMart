@@ -1928,165 +1928,165 @@ window.AGRIMART_PRODUCTS = [
   {
     id: "heritage-tomato-seeds", name: "Heritage Tomato Seeds", category: "seeds", subcategory: "tomato",
     price: 249, originalPrice: 299, companyId: "green-sprout", cropIds: ["tomato", "vegetables"],
-    image: "/assets/images/tomatoes-tomato-plant-Fruit-vegetable.webp",
-    description: "A flavorful, reliable tomato variety selected for a healthy home or market garden. Each packet contains carefully packed seeds for your next growing season.",
+    image: "/assets/images/heritage-tomato-seeds.jpg",
+    description: "Heirloom non-GMO tomato seeds (2 g kraft pouch) selected for rich flavor and reliable harvests in home or market gardens. Organically grown; store in a cool, dry place.",
     rating: 4.7, reviewCount: 128, stock: 42, isNew: false, isBestSeller: true
   },
   {
     id: "golden-harvest-wheat", name: "Golden Harvest Wheat Seeds", category: "seeds", subcategory: "cereal-seeds",
     price: 560, originalPrice: 620, companyId: "meadowland-seeds", cropIds: ["wheat"],
-    image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=900&q=80",
-    description: "Dependable wheat seeds selected for even germination and a strong crop. Store in a cool, dry place until sowing.",
+    image: "/assets/images/golden-harvest-wheat.jpg",
+    description: "Certified high-germination premium wheat seeds (5 lbs / 2.26 kg burlap sack) selected for uniform emergence and a strong crop. Store in a cool, dry place until sowing.",
     rating: 4.8, reviewCount: 96, stock: 85, isNew: false, isBestSeller: true
   },
   {
     id: "hybrid-maize-seeds", name: "Hybrid Maize Seeds", category: "seeds", subcategory: "hybrid-seeds",
     price: 720, originalPrice: 840, companyId: "meadowland-seeds", cropIds: ["maize"],
-    image: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=900&q=80",
-    description: "Hybrid maize seed for a uniform stand. Choose a sowing window suited to your region and season.",
+    image: "/assets/images/hybrid-maize-seeds.jpg",
+    description: "Certified high-yield, disease-resistant hybrid maize seed (10 kg bag) for a uniform stand. Treated seed—for sowing only, not for food, feed, or oil.",
     rating: 4.6, reviewCount: 73, stock: 54, isNew: true, isBestSeller: true
   },
   {
     id: "organic-compost-blend", name: "Organic Compost Blend", category: "fertilizers",
     price: 399, originalPrice: 450, companyId: "earthwise-organics", cropIds: ["vegetables", "tomato"],
     subcategory: "compost",
-    image: "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=900&q=80",
-    description: "A nutrient-rich organic compost blend that helps improve soil structure and supports healthy plant growth.",
+    image: "/assets/images/organic-compost-blend.jpg",
+    description: "100% natural, nutrient-rich organic compost blend (10 kg bag) enriched with humus and beneficial microbes to improve soil structure and support healthy vegetables, flowers, and crops.",
     rating: 4.9, reviewCount: 211, stock: 30, isNew: false, isBestSeller: true
   },
   {
     id: "balanced-crop-nutrients", name: "Balanced NPK Crop Nutrients", category: "fertilizers", subcategory: "npk-fertilizers",
     price: 675, originalPrice: 760, companyId: "harvest-helper", cropIds: ["wheat", "rice", "maize"],
-    image: "https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?auto=format&fit=crop&w=900&q=80",
-    description: "A balanced plant nutrient mix for everyday crop care. Follow the directions on the package for application.",
+    image: "/assets/images/balanced-crop-nutrients.jpg",
+    description: "All-purpose water-soluble NPK 19-19-19 crop nutrient formula (10 kg bag) designed for rapid absorption and balanced plant nutrition across field and garden crops. Follow package directions.",
     rating: 4.5, reviewCount: 64, stock: 26, isNew: false, isBestSeller: true
   },
   {
     id: "bio-growth-tonic", name: "Bio-Growth Soil Tonic", category: "fertilizers", subcategory: "biofertilizers",
     price: 345, originalPrice: 399, companyId: "earthwise-organics", cropIds: ["vegetables", "tomato"],
-    image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80",
-    description: "A bio-based soil tonic to complement a healthy soil management routine.",
+    image: "/assets/images/bio-growth-tonic.jpg",
+    description: "Natural bio-stimulant and soil energizer (1 Liter) enriched with seaweed extract and humic acids to promote root mass and improve nutrient uptake.",
     rating: 4.4, reviewCount: 38, stock: 19, isNew: true, isBestSeller: false
   },
   {
     id: "neem-crop-care", name: "Neem Crop Care Concentrate", category: "crop-protection", subcategory: "biopesticides",
     price: 285, originalPrice: 330, companyId: "cropguard", cropIds: ["cotton", "vegetables"],
-    image: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=80",
-    description: "A neem-based crop care concentrate. Read the label carefully and follow local guidance before use.",
+    image: "/assets/images/neem-crop-care.jpg",
+    description: "100% pure cold-pressed neem oil concentrate (500 ml) for natural broad-spectrum crop protection and insect repellent use. Read the label carefully and follow local guidance before application.",
     rating: 4.3, reviewCount: 51, stock: 33, isNew: false, isBestSeller: false
   },
   {
     id: "field-spray-pump", name: "FieldPro Manual Sprayer", category: "machinery", subcategory: "sprayers-manual",
     price: 1890, originalPrice: 2190, companyId: "terra-tools", cropIds: ["cotton", "vegetables"],
-    image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80",
-    description: "A comfortable, farm-ready manual sprayer with an adjustable nozzle for small and medium plots.",
+    image: "/assets/images/field-spray-pump.jpg",
+    description: "Heavy-duty 16L backpack manual sprayer with pressure chamber system, ergonomic padded straps, spray lance, and adjustable brass nozzle for small and medium plots.",
     rating: 4.6, reviewCount: 89, stock: 14, isNew: true, isBestSeller: true
   },
   {
     id: "drip-irrigation-kit", name: "Drip Irrigation Starter Kit", category: "irrigation", subcategory: "drip-irrigation-kits",
     price: 1299, originalPrice: 1499, companyId: "aquaroot-supply", cropIds: ["tomato", "vegetables"],
-    image: "https://images.unsplash.com/photo-1743706017581-5bc067dde7c3?auto=format&fit=crop&w=900&q=80",
-    description: "A practical starter kit to deliver water close to plant roots and simplify watering across your beds.",
+    image: "/assets/images/drip-irrigation-kit.jpg",
+    description: "Complete gravity and pressure drip irrigation starter kit covering up to 500 sq ft. Includes 1/2-inch main tubing, 1/4-inch distribution tubing, drippers, emitters, connectors, and timer.",
     rating: 4.7, reviewCount: 117, stock: 23, isNew: false, isBestSeller: true
   },
   {
     id: "farm-hose-nozzle", name: "Adjustable Farm Hose Nozzle", category: "irrigation", subcategory: "micro-pipe-fittings",
     price: 325, originalPrice: 390, companyId: "aquaroot-supply", cropIds: ["vegetables"],
-    image: "https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=900&q=80",
-    description: "A sturdy adjustable nozzle for everyday watering and cleaning tasks around the farm.",
+    image: "/assets/images/farm-hose-nozzle.jpg",
+    description: "Heavy-duty adjustable brass and metal hose nozzle with ergonomic green grip and multiple spray settings (jet, shower, flat, cone, mist) for everyday watering and cleaning.",
     rating: 4.2, reviewCount: 44, stock: 56, isNew: false, isBestSeller: false
   },
   {
     id: "field-hand-tool-set", name: "Field Hand Tool Set", category: "tools", subcategory: "digging-hand-cultivators",
     price: 890, originalPrice: 1050, companyId: "field-and-fork", cropIds: ["vegetables", "tomato"],
-    image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80",
-    description: "A handy set of durable tools for planting, loosening soil, and everyday garden maintenance.",
+    image: "/assets/images/field-hand-tool-set.jpg",
+    description: "5-piece farm and garden hand tool set in a roll-up green canvas bag, featuring a measured transplanter trowel, digging trowel, hand fork, hand hoe, weeder, and wooden plant labels.",
     rating: 4.8, reviewCount: 142, stock: 18, isNew: false, isBestSeller: true
   },
   {
     id: "stainless-pruning-shears", name: "Stainless Pruning Shears", category: "tools", subcategory: "pruning-bypass-pruners",
     price: 475, originalPrice: 540, companyId: "field-and-fork", cropIds: ["tomato", "vegetables"],
-    image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80",
-    description: "Comfortable pruning shears for shaping plants and trimming small branches. Clean and dry after use.",
+    image: "/assets/images/stainless-pruning-shears.jpg",
+    description: "Stainless steel bypass pruning shears with non-slip ergonomic green handles, coiled return spring, and durable carry holster for shaping plants and trimming small branches. Clean and dry after use.",
     rating: 4.5, reviewCount: 67, stock: 31, isNew: false, isBestSeller: false
   },
   {
     id: "mulch-sheet-roll", name: "UV-Resistant Mulch Sheet", category: "farm-supplies", subcategory: "mulch-white-black-film",
     price: 1150, originalPrice: 1320, companyId: "sunfield-supply", cropIds: ["tomato", "vegetables"],
-    image: "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=900&q=80",
-    description: "A durable mulch sheet for helping manage moisture and weeds around crop beds.",
+    image: "/assets/images/mulch-sheet-roll.jpg",
+    description: "Premium agricultural-grade 25-micron UV-stabilized black mulch sheet roll (1.2 m × 400 m / 4 ft × 1312 ft) for weed suppression, moisture retention, and soil warming.",
     rating: 4.4, reviewCount: 52, stock: 20, isNew: true, isBestSeller: false
   },
   {
     id: "nursery-tray-set",
     name: "Reusable Nursery Tray Set", category: "farm-supplies", subcategory: "nursery-seedling-trays",
     price: 240, originalPrice: 295, companyId: "sunfield-supply", cropIds: ["vegetables"],
-    image: "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=900&q=80",
-    description: "Reusable seedling trays for starting vegetables and flowers before transplanting.",
+    image: "/assets/images/nursery-tray-set.jpg",
+    description: "Heavy-duty UV-stabilized reusable black seedling trays with matching base tray for starting vegetables and flowers before transplanting.",
     rating: 4.3, reviewCount: 35, stock: 48, isNew: false, isBestSeller: false
   },
   {
     id: "livestock-mineral-mix", name: "Livestock Mineral Mix", category: "animal-husbandry", subcategory: "animal-cattle-mineral-mixtures",
     price: 740, originalPrice: 820, companyId: "happy-herd-goods", cropIds: [],
-    image: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=900&q=80",
-    description: "A convenient mineral supplement for livestock care. Follow the product label and consult your veterinarian.",
+    image: "/assets/images/livestock-mineral-mix.jpg",
+    description: "Balanced mineral supplement (25 kg bag) for cattle, sheep, and goats, fortified with calcium, phosphorus, zinc, and essential trace minerals to support milk yield, growth, and immunity. Follow the label and consult your veterinarian.",
     rating: 4.6, reviewCount: 81, stock: 25, isNew: false, isBestSeller: true
   },
   {
     id: "barn-care-brush", name: "Everyday Barn Care Brush", category: "animal-husbandry", subcategory: "handling-cattle-brushes",
     price: 290, originalPrice: 340, companyId: "happy-herd-goods", cropIds: [],
-    image: "https://images.unsplash.com/photo-1524024973431-2ad916746881?auto=format&fit=crop&w=900&q=80",
-    description: "A dependable brush for routine grooming and keeping animals comfortable as part of their regular care.",
+    image: "/assets/images/barn-care-brush.jpg",
+    description: "Heavy-duty wooden barn and livestock grooming brush with natural dense bristles and leather wrist strap for routine animal care and comfort.",
     rating: 4.4, reviewCount: 29, stock: 37, isNew: false, isBestSeller: false
   },
   {
     id: "soil-ph-meter", name: "Pocket Soil pH Meter", category: "soil-testing", subcategory: "soil-ph-meter",
     price: 980, originalPrice: 1190, companyId: "agriwise-tech", cropIds: ["wheat", "rice", "tomato"],
-    image: "https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?auto=format&fit=crop&w=900&q=80",
-    description: "A simple soil pH meter for quick spot checks. Calibrate and use according to the supplied guide.",
+    image: "/assets/images/soil-ph-meter.jpg",
+    description: "Digital pocket soil pH meter with ATC (automatic temperature compensation), LCD pH and °C display, hold/calibration controls, protective cap, carry pouch, and pH 4.01 & pH 7.00 calibration buffer packets.",
     rating: 4.5, reviewCount: 43, stock: 16, isNew: true, isBestSeller: false
   },
   {
     id: "smart-field-sensor", name: "Smart Field Moisture Sensor", category: "smart-farming", subcategory: "smart-sensors",
     price: 2490, originalPrice: 2890, companyId: "agriwise-tech", cropIds: ["cotton", "sugarcane"],
-    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
-    description: "A wireless soil moisture sensor that helps growers keep an eye on field conditions.",
+    image: "/assets/images/smart-field-sensor.jpg",
+    description: "Solar-powered IP67 waterproof wireless soil moisture and temperature probe with 10/20/30 cm depth markers, external LoRaWAN/Bluetooth antenna, and mounting bracket for remote field monitoring.",
     rating: 4.2, reviewCount: 22, stock: 8, isNew: true, isBestSeller: false
   },
   {
     id: "compact-seed-drill", name: "Compact Seed Drill", category: "machinery", subcategory: "sowing-seed-drills",
     price: 8650, originalPrice: 9400, companyId: "terra-tools", cropIds: ["wheat", "rice"],
-    image: "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=900&q=80",
-    description: "A compact seed drill for steady placement across small and medium plots. Check compatibility before purchase.",
+    image: "/assets/images/compact-seed-drill.jpg",
+    description: "6-row tractor-mounted precision compact seed drill with seed hopper, disc openers, and hitch frame for steady seed placement across small and medium plots. Check compatibility before purchase.",
     rating: 4.3, reviewCount: 19, stock: 5, isNew: true, isBestSeller: false
   },
   {
     id: "sprinkler-head-set", name: "Rotating Sprinkler Head Set", category: "irrigation", subcategory: "sprinkler-rotating",
     price: 640, originalPrice: 760, companyId: "aquaroot-supply", cropIds: ["wheat", "vegetables"],
-    image: "https://images.unsplash.com/photo-1743706017581-5bc067dde7c3?auto=format&fit=crop&w=900&q=80",
-    description: "A set of rotating sprinkler heads for flexible watering layouts across your farm.",
+    image: "/assets/images/sprinkler-head-set.jpg",
+    description: "Set of heavy-duty brass rotating impact sprinkler heads with metal ground spike, brass quick connectors, and thread seal tape for flexible watering layouts across your farm.",
     rating: 4.4, reviewCount: 47, stock: 28, isNew: false, isBestSeller: false
   },
   {
     id: "cotton-hybrid-seeds", name: "Cotton Hybrid Seeds", category: "seeds", subcategory: "hybrid-seeds",
     price: 880, originalPrice: 990, companyId: "green-sprout", cropIds: ["cotton"],
-    image: "https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&w=900&q=80",
-    description: "Hybrid cotton seed packed for the season. Always follow regional recommendations and packet instructions.",
+    image: "/assets/images/cotton-hybrid-seeds.jpg",
+    description: "High-yield hybrid cotton seeds (450 g resealable pouch). Follow regional recommendations and packet instructions for sowing.",
     rating: 4.6, reviewCount: 57, stock: 22, isNew: true, isBestSeller: false
   },
   {
     id: "vegetable-seed-collection", name: "Seasonal Vegetable Seed Collection", category: "seeds", subcategory: "vegetable-seeds",
     price: 520, originalPrice: 640, companyId: "green-sprout", cropIds: ["tomato", "vegetables"],
-    image: "https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?auto=format&fit=crop&w=900&q=80",
-    description: "A selection of popular vegetable seeds for a varied kitchen or market garden.",
+    image: "/assets/images/vegetable-seed-collection.jpg",
+    description: "Curated box of 12 essential heirloom & non-GMO vegetable seed packets including carrot, spinach, radish, cucumber, lettuce, bell pepper, tomato, and zucchini for kitchen or market gardens.",
     rating: 4.7, reviewCount: 103, stock: 61, isNew: false, isBestSeller: true
   },
   {
     id: "liquid-micronutrient-mix", name: "Liquid Micronutrient Mix", category: "fertilizers",
     price: 430, originalPrice: 510, companyId: "harvest-helper", cropIds: ["rice", "wheat"],
     subcategory: "multi-micronutrient-mixtures",
-    image: "https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?auto=format&fit=crop&w=900&q=80",
-    description: "A micronutrient blend for crop nutrition plans. Read the label and apply only as directed.",
+    image: "/assets/images/liquid-micronutrient-mix.jpg",
+    description: "High-absorption liquid trace element complex (1 Liter) containing Fe, Zn, Mn, B, Cu, Mo, and Mg for foliar and soil application to prevent nutrient deficiencies and enhance crop vigor. Apply as directed.",
     rating: 4.1, reviewCount: 31, stock: 17, isNew: false, isBestSeller: false
   }
 ];
