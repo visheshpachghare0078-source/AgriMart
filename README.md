@@ -1,6 +1,6 @@
-# AgriMart
+# KSAMPADA
 
-AgriMart is a plain HTML, CSS, and vanilla JavaScript agriculture marketplace prototype. Independent agricultural companies supply the listed products, and AgriMart acts as the marketplace connecting those companies with growers. Supabase stores the public catalog, schemes, account state, supplier workflows, marketplace orders, and fulfillment events; a small Node.js server serves the site and proxies general chatbot questions to Google Gemini. Checkout uses sandbox-only payment simulation: no payment processor, carrier, or external refund service is connected.
+KSAMPADA is a plain HTML, CSS, and vanilla JavaScript agriculture marketplace prototype. Independent agricultural companies supply the listed products, and KSAMPADA acts as the marketplace connecting those companies with growers. Supabase stores the public catalog, schemes, account state, supplier workflows, marketplace orders, and fulfillment events; a small Node.js server serves the site and proxies general chatbot questions to Google Gemini. Checkout uses sandbox-only payment simulation: no payment processor, carrier, or external refund service is connected.
 
 ## Open it locally
 
@@ -55,9 +55,9 @@ The Supabase publishable key is intentionally client-visible and is limited to r
 
 ### Core marketplace
 - **Multi-language switcher (`English`, `हिन्दी`, `मराठी`)** — Switch languages from the top utility bar (`js/i18n.js`). Preference persists in `localStorage["agrimart-lang"]` and updates UI labels, navigation, categories, crops, product card actions, and page headings without reloading.
-- **Homepage animated bird background (`js/hero-background.js`)** — Loads pinned Vanta.js and Three.js CDN scripts only when the homepage hero is visible and reduced motion is not requested. The transparent effect uses AgriMart green and amber colors; an existing static hero remains if the libraries cannot load. Internet access is required for the effect.
+- **Homepage animated bird background (`js/hero-background.js`)** — Loads pinned Vanta.js and Three.js CDN scripts only when the homepage hero is visible and reduced motion is not requested. The transparent effect uses KSAMPADA green and amber colors; an existing static hero remains if the libraries cannot load. Internet access is required for the effect.
 - **Supabase catalog and accounts (`js/supabase.js`, `js/auth.js`, `supabase/migrations/`)** — Reads active catalog data publicly and uses Supabase Auth for email/password accounts. RLS restricts each account-state row to its owner.
-- **AgriMart assistant (`js/chatbot.js`, `server.js`)** — Floating assistant available on every page in English, Hindi, and Marathi. Catalog, cart, and other known AgriMart questions are answered locally; general questions are sent through the Node backend to Google Gemini. Only questions sent for AI answers and their prior AI-chat context are forwarded; marketplace-only lookups stay in the browser.
+- **KSAMPADA assistant (`js/chatbot.js`, `server.js`)** — Floating assistant available on every page in English, Hindi, and Marathi. Catalog, cart, and other known KSAMPADA questions are answered locally; general questions are sent through the Node backend to Google Gemini. Only questions sent for AI answers and their prior AI-chat context are forwarded; marketplace-only lookups stay in the browser.
 - **Search & filters (`pages/products.html`)** — Search across products, companies, categories, subcategories, and crops; use browser voice recognition or select a product photo for lightweight visual matching against site-hosted catalog photos. Image matching runs in the browser, does not upload the selected image, and is not AI object recognition. Filter by category, subcategory, supplier company, price range, and special offers; sort by featured, popularity, newest, rating, price, or name.
 - **Categories & mega menu** — Browse all categories including the full **Fertilizers & Nutrition** taxonomy and **Exotic & Specialty Farming Products** (marked as awaiting listings).
 - **Cart & sandbox checkout (`pages/cart.html`, `pages/checkout.html`)** — Signed-in buyers create database-backed orders using server-side prices and stock checks, then simulate successful or declined payment. Stock is decremented only by a successful sandbox result. Guest checkout remains a browser-only sample flow.
@@ -90,7 +90,7 @@ The Supabase publishable key is intentionally client-visible and is limited to r
 
 ## Demo limitations
 
-- Email/password authentication is provided by Supabase Auth. Passwords are handled by Supabase and are never stored in AgriMart's app-state table.
+- Email/password authentication is provided by Supabase Auth. Passwords are handled by Supabase and are never stored in KSAMPADA's app-state table.
 - The checkout payment choice is sandbox simulation only; no real payment provider or money movement is connected. Do not use real orders or payment details.
 - Buy now takes a product directly to checkout. Cash on delivery, UPI, cards, net banking, and digital wallets are selectable demo methods only; a simulated success updates sandbox order status, but never charges money or collects cash.
 - Suppliers manually enter fulfillment status and a tracking reference; no carrier integration or delivery verification is connected.

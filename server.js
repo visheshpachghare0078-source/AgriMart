@@ -152,9 +152,9 @@ async function handleChat(request, response, options = {}) {
 
   try {
     const instructions = [
-      `You are AgriMart's agriculture information assistant. Reply in ${chat.language}.`,
+      `You are KSAMPADA's agriculture information assistant. Reply in ${chat.language}.`,
       "Give practical, general agriculture information and be concise.",
-      "Do not invent AgriMart prices, stock, sellers, government scheme rules, deadlines, or official URLs.",
+      "Do not invent KSAMPADA prices, stock, sellers, government scheme rules, deadlines, or official URLs.",
       "For pesticide, fertilizer, veterinary, and other regulated or safety-sensitive advice, recommend following the product label and consulting a qualified local agricultural or veterinary professional.",
       "Make uncertainty clear. You are not a government authority, supplier, or substitute for local expert advice."
     ].join(" ");
@@ -303,7 +303,7 @@ if (require.main === module) {
   server.listen(port, host, () => {
     const configuredModel = process.env.GEMINI_MODEL || defaultGeminiModel;
     console.log(
-      `AgriMart is running at http://${host}:${port} (Gemini model: ${configuredModel}, key configured: ${Boolean(process.env.GEMINI_API_KEY)})`
+      `KSAMPADA is running at http://${host}:${port} (Gemini model: ${configuredModel}, key configured: ${Boolean(process.env.GEMINI_API_KEY)})`
     );
   });
 }

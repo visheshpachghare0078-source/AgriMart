@@ -56,7 +56,7 @@
     if (!container) return;
     container.innerHTML = schemes.length
       ? schemes.map(schemeCard).join("")
-      : `<div class="empty-state"><span aria-hidden="true">🏛️</span><h2>No matching schemes found</h2><p>Try another location or category. AgriMart has not guessed or invented a State-specific listing.</p></div>`;
+      : `<div class="empty-state"><span aria-hidden="true">🏛️</span><h2>No matching schemes found</h2><p>Try another location or category. KSAMPADA has not guessed or invented a State-specific listing.</p></div>`;
   }
 
   function renderHomeSchemes() {

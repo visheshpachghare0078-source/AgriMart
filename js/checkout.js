@@ -173,7 +173,7 @@ function renderPersistentCheckout(container, items, user) {
           <label>State<input name="state" autocomplete="address-level1" required maxlength="80"></label>
         </div>
         ${checkoutPaymentOptions()}
-        <p class="demo-note">Delivery details are sent to AgriMart's Supabase database to create this order. They are visible to you, authorized suppliers fulfilling it, and platform administrators.</p>
+        <p class="demo-note">Delivery details are sent to KSAMPADA's Supabase database to create this order. They are visible to you, authorized suppliers fulfilling it, and platform administrators.</p>
         <button class="button button-primary" type="submit">Place order</button>
         <p class="inline-message" id="checkout-message" role="status"></p>
       </form>

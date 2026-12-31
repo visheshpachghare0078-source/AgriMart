@@ -685,7 +685,7 @@ window.AgriMart = (() => {
       <div class="mobile-nav-backdrop" data-mobile-nav-backdrop></div>
       <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation" aria-hidden="true">
         <div class="mobile-drawer-header">
-          <strong>${t("header.browseTitle", "Browse AgriMart")}</strong>
+          <strong>${t("header.browseTitle", "Browse KSAMPADA")}</strong>
           <button class="mobile-drawer-close" type="button" data-mobile-menu-close aria-label="${t("header.closeMenu", "Close menu")}">×</button>
         </div>
         <div class="mobile-drawer-body">
@@ -926,9 +926,9 @@ window.AgriMart = (() => {
             </div>
           </div>
           <div class="header-main container">
-            <a class="brand" href="${root}index.html" aria-label="AgriMart home">
+            <a class="brand" href="${root}index.html" aria-label="KSAMPADA home">
               <img class="brand-mark" src="/assets/images/agrimart-logo.jpg" alt="">
-              <span>Agri<span class="brand-accent">Mart</span></span>
+              <span>KSAMPADA</span>
             </a>
             <div class="search-container">
               <form class="search-form" action="${productsUrl}" role="search">
@@ -999,7 +999,7 @@ window.AgriMart = (() => {
         <footer class="site-footer">
           <div class="container footer-grid">
             <div class="footer-about">
-              <a class="brand footer-brand" href="${root}index.html"><img class="brand-mark" src="/assets/images/agrimart-logo.jpg" alt=""><span>Agri<span class="brand-accent">Mart</span></span></a>
+              <a class="brand footer-brand" href="${root}index.html"><img class="brand-mark" src="/assets/images/agrimart-logo.jpg" alt=""><span>KSAMPADA</span></a>
               <p>${t("footer.about", "A front-end agriculture marketplace connecting growers with independent agricultural companies.")}</p>
               <span class="footer-support">${t("footer.demoPill", "Prototype · sandbox payment · manual fulfillment")}</span>
             </div>
@@ -1024,13 +1024,13 @@ window.AgriMart = (() => {
               <h2>${t("footer.info", "Marketplace info")}</h2>
               <a href="${root}pages/account.html#demo-notice">${t("footer.howDemoWorks", "How this demo works")}</a>
               <a href="${root}pages/admin.html">${t("footer.adminWorkspace", "Marketplace administration")}</a>
-              <a href="${root}index.html#why-agrimart">${t("footer.whyAgriMart", "Why AgriMart")}</a>
-              <span>${t("footer.support", "Support (placeholder): help@agrimart.example")}</span>
+              <a href="${root}index.html#why-agrimart">${t("footer.whyAgriMart", "Why KSAMPADA")}</a>
+              <span>${t("footer.support", "Support (placeholder): help@ksampada.example")}</span>
               <span>${t("footer.hours", "Mon–Sat · 9:00–17:00")}</span>
             </div>
           </div>
           <div class="container footer-bottom">
-            <span>© <span data-current-year></span> ${t("footer.copyright", "AgriMart Marketplace Demo")}</span>
+            <span>© <span data-current-year></span> ${t("footer.copyright", "KSAMPADA Marketplace Demo")}</span>
             <span>${t("footer.disclaimer", "Products are supplied by independent companies. Payments are sandbox-only; shipping, alerts, and calendar data are not externally connected.")}</span>
           </div>
         </footer>
@@ -1059,7 +1059,7 @@ window.AgriMart = (() => {
     loader.className = "app-loader";
     loader.setAttribute("role", "status");
     loader.setAttribute("aria-live", "polite");
-    loader.innerHTML = '<span class="app-loader-mark" aria-hidden="true">🌱</span><span class="app-loader-label">Preparing AgriMart…</span>';
+    loader.innerHTML = '<span class="app-loader-mark" aria-hidden="true">🌱</span><span class="app-loader-label">Preparing KSAMPADA…</span>';
     document.body.append(loader);
 
     let isVisible = false;

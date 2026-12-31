@@ -552,7 +552,7 @@ function renderProductDetails() {
   const userQa = window.AgriMart.getUserQuestions(product.id);
   const allQa = [...userQa, ...sampleQa];
 
-  document.title = `${productName} | AgriMart`;
+  document.title = `${productName} | KSAMPADA`;
   detailContainer.innerHTML = `
     <article class="product-detail">
       <div class="detail-image-wrap">

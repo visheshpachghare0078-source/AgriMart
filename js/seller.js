@@ -50,7 +50,7 @@
           ? "Your company is approved. You can manage product listings and fulfillment below."
           : rejected
             ? `Review note: ${escape(application.review_notes || "Please update your application and reapply.")}`
-            : "Your application is with the AgriMart marketplace team. You can return here to see its status."}</p>
+            : "Your application is with the KSAMPADA marketplace team. You can return here to see its status."}</p>
         ${rejected ? applicationForm() : ""}
         ${rejected ? "" : `<p class="product-category">Application reference: ${escape(application.id)}</p>`}
       </section>
@@ -158,7 +158,7 @@
       </section>
       <section class="dashboard-card">
         <h2>Your product listings</h2>
-        <p>Approved listings appear in the AgriMart catalog. Editing a listing sends it back for admin review.</p>
+        <p>Approved listings appear in the KSAMPADA catalog. Editing a listing sends it back for admin review.</p>
         ${productRows()}
       </section>
       ${productForm()}
@@ -245,7 +245,7 @@
         <div class="empty-state">
           <span aria-hidden="true">🏢</span>
           <h2>Sign in to manage a company</h2>
-          <p>Use your AgriMart grower account to apply as a supplier or access an approved company workspace.</p>
+          <p>Use your KSAMPADA grower account to apply as a supplier or access an approved company workspace.</p>
           <a class="button button-primary" href="account.html">Sign in or create an account</a>
         </div>
       `;

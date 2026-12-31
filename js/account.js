@@ -39,7 +39,7 @@ function initAccountAuth() {
     signedInPanel.hidden = !user;
 
     if (user) {
-      userSummary.textContent = `Signed in as ${user.email || "AgriMart grower"}.`;
+      userSummary.textContent = `Signed in as ${user.email || "KSAMPADA grower"}.`;
       renderSyncStatus();
       return;
     }

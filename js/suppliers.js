@@ -1,10 +1,10 @@
 function renderSupplierDirectory(container) {
-  document.title = "Suppliers | AgriMart";
+  document.title = "Suppliers | KSAMPADA";
   container.innerHTML = `
     <section class="page-heading">
       <p class="eyebrow">Marketplace directory</p>
       <h1>Supplier companies</h1>
-      <p class="page-intro">AgriMart connects growers with independent agricultural companies. Open any supplier page to view its details and product listings.</p>
+      <p class="page-intro">KSAMPADA connects growers with independent agricultural companies. Open any supplier page to view its details and product listings.</p>
     </section>
     <div class="demo-banner" role="note">
       <span aria-hidden="true">ℹ️</span>
@@ -25,7 +25,7 @@ function renderSupplierDirectory(container) {
                 <p>${window.AgriMart.escapeHtml(company.region || "Marketplace supplier")}</p>
               </div>
             </div>
-            <p class="supplier-card-desc">${window.AgriMart.escapeHtml(company.about || company.specialty || "Independent agricultural supplier listed on AgriMart.")}</p>
+            <p class="supplier-card-desc">${window.AgriMart.escapeHtml(company.about || company.specialty || "Independent agricultural supplier listed on KSAMPADA.")}</p>
             <div class="supplier-card-meta">
               <span>${products.length} ${products.length === 1 ? "listing" : "listings"}</span>
               <span>Avg rating: ${avgRating} ★</span>
@@ -43,7 +43,7 @@ function renderSupplierProfile(container, company) {
     breadcrumbs.innerHTML = `<a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="supplier.html">Suppliers</a><span aria-hidden="true">/</span><span>${window.AgriMart.escapeHtml(company.name)}</span>`;
   }
 
-  document.title = `${company.name} | AgriMart Supplier`;
+  document.title = `${company.name} | KSAMPADA Supplier`;
   const products = window.AGRIMART_PRODUCTS.filter((p) => p.companyId === company.id);
   const categories = [...new Set(products.map((p) => window.AgriMart.getCategory(p.category)?.name).filter(Boolean))];
   const avgRating = products.length
@@ -56,7 +56,7 @@ function renderSupplierProfile(container, company) {
       <div>
         <p class="eyebrow">Supplier profile · Sample demo details</p>
         <h1>${window.AgriMart.escapeHtml(company.name)}</h1>
-        <p>${window.AgriMart.escapeHtml(company.about || "Independent agricultural company listed on AgriMart.")}</p>
+        <p>${window.AgriMart.escapeHtml(company.about || "Independent agricultural company listed on KSAMPADA.")}</p>
       </div>
       <a class="button button-outline" href="products.html?company=${encodeURIComponent(company.id)}">Filter in catalog</a>
     </section>
