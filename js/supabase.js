@@ -45,17 +45,20 @@
     });
 
     const companyOrder = new Map(localCompanies.map((company, index) => [company.id, index]));
-    window.AGRIMART_COMPANIES = companies
-      .map((company) => ({ ...company }))
-      .sort((a, b) => (
-        (companyOrder.get(a.id) ?? Number.MAX_SAFE_INTEGER)
-        - (companyOrder.get(b.id) ?? Number.MAX_SAFE_INTEGER)
-      ));
+    const remoteCompanyIds = new Set(companies.map((company) => company.id));
+    window.AGRIMART_COMPANIES = [
+      ...companies.map((company) => ({ ...company })),
+      ...localCompanies.filter((company) => !remoteCompanyIds.has(company.id)).map((company) => ({ ...company }))
+    ].sort((a, b) => (
+      (companyOrder.get(a.id) ?? Number.MAX_SAFE_INTEGER)
+      - (companyOrder.get(b.id) ?? Number.MAX_SAFE_INTEGER)
+    ));
 
     const localProductsById = new Map(localProducts.map((product) => [product.id, product]));
     const productOrder = new Map(localProducts.map((product, index) => [product.id, index]));
-    window.AGRIMART_PRODUCTS = products
-      .map((row) => {
+    const remoteProductIds = new Set(products.map((row) => row.id));
+    window.AGRIMART_PRODUCTS = [
+      ...products.map((row) => {
         const sample = localProductsById.get(row.id) || {};
         const category = window.AGRIMART_CATEGORIES.find((item) => item.id === row.category_id);
         return {
@@ -78,11 +81,12 @@
           isNew: row.is_new,
           isBestSeller: row.is_best_seller
         };
-      })
-      .sort((a, b) => (
-        (productOrder.get(a.id) ?? Number.MAX_SAFE_INTEGER)
-        - (productOrder.get(b.id) ?? Number.MAX_SAFE_INTEGER)
-      ));
+      }),
+      ...localProducts.filter((product) => !remoteProductIds.has(product.id)).map((product) => ({ ...product }))
+    ].sort((a, b) => (
+      (productOrder.get(a.id) ?? Number.MAX_SAFE_INTEGER)
+      - (productOrder.get(b.id) ?? Number.MAX_SAFE_INTEGER)
+    ));
 
     const localSchemesById = new Map(localSchemes.map((scheme) => [scheme.id, scheme]));
     window.AGRIMART_SCHEMES = schemes.map((row) => ({

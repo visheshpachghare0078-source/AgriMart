@@ -38,6 +38,7 @@ window.AgriMartI18n = (() => {
       "nav.fertilizers": "Fertilizers",
       "nav.irrigation": "Irrigation",
       "nav.exotic": "Exotic & Specialty",
+      "nav.foodZone": "Food Zone",
       "nav.suppliers": "Suppliers",
       "nav.cropCalendar": "Crop Calendar",
       "nav.schemes": "Subsidies & Schemes",
@@ -231,6 +232,7 @@ window.AgriMartI18n = (() => {
       "nav.fertilizers": "उर्वरक",
       "nav.irrigation": "सिंचाई",
       "nav.exotic": "विदेशी व विशेष खेती",
+      "nav.foodZone": "फ़ूड ज़ोन",
       "nav.suppliers": "आपूर्तिकर्ता",
       "nav.cropCalendar": "फसल कैलेंडर",
       "nav.schemes": "सब्सिडी और योजनाएँ",
@@ -419,6 +421,7 @@ window.AgriMartI18n = (() => {
       "nav.fertilizers": "खते",
       "nav.irrigation": "सिंचन",
       "nav.exotic": "विदेशी व विशेष शेती",
+      "nav.foodZone": "फूड झोन",
       "nav.suppliers": "पुरवठादार",
       "nav.cropCalendar": "पीक दिनदर्शिका",
       "nav.schemes": "सबसिडी आणि योजना",
@@ -586,7 +589,8 @@ window.AgriMartI18n = (() => {
       "exotic-specialty-farming": "विदेशी व विशेष खेती उत्पाद",
       "animal-husbandry": "पशुपालन",
       "soil-testing": "मिट्टी परीक्षण व उपकरण",
-      "smart-farming": "स्मार्ट फ़ार्मिंग"
+      "smart-farming": "स्मार्ट फ़ार्मिंग",
+      "value-added-products": "मूल्यवर्धित व प्रसंस्कृत खाद्य उत्पाद"
     },
     mr: {
       seeds: "बियाणे",
@@ -599,7 +603,8 @@ window.AgriMartI18n = (() => {
       "exotic-specialty-farming": "विदेशी व विशेष शेती उत्पादने",
       "animal-husbandry": "पशुसंवर्धन",
       "soil-testing": "माती परीक्षण व उपकरणे",
-      "smart-farming": "स्मार्ट शेती"
+      "smart-farming": "स्मार्ट शेती",
+      "value-added-products": "मूल्यवर्धित व प्रक्रियायुक्त अन्नपदार्थ"
     }
   };
 
@@ -651,6 +656,14 @@ window.AgriMartI18n = (() => {
       "cotton-hybrid-seeds": "संकर कपास के बीज",
       "vegetable-seed-collection": "मौसमी सब्ज़ी बीज संग्रह",
       "liquid-micronutrient-mix": "तरल सूक्ष्म पोषक मिश्रण",
+      "mushroom-shengdana-chutney": "मशरूम - मूँगफली (शेंगदाणा) चटनी",
+      "mushroom-moringa-chutney": "मशरूम - मोरिंगा चटनी",
+      "mushroom-til-chutney": "मशरूम - तिल चटनी",
+      "mushroom-chocolate": "मशरूम चॉकलेट (10 का पैक)",
+      "amla-powder": "आँवला पाउडर (100 ग्राम)",
+      "ruby-rasa-roselle-sharbat": "रूबी रसा रोज़ेल शरबत (200 मि.ली.)",
+      "amla-mukhwas": "आँवला मुखवास (50 ग्राम) – तुलसी, पुदीना व चुकंदर",
+      "amla-candy": "आँवला कैंडी (250 ग्राम)",
       "ridge-gourd-seeds": "तुरई के बीज",
       "sponge-gourd-seeds": "घिया तोरी के बीज",
       "pointed-gourd-seeds": "परवल के बीज",
@@ -708,6 +721,14 @@ window.AgriMartI18n = (() => {
       "cotton-hybrid-seeds": "संकरित कापूस बियाणे",
       "vegetable-seed-collection": "हंगामी भाजीपाला बियाण्यांचा संच",
       "liquid-micronutrient-mix": "द्रव सूक्ष्मपोषक मिश्रण",
+      "mushroom-shengdana-chutney": "मशरूम - शेंगदाणा चटणी",
+      "mushroom-moringa-chutney": "मशरूम - मोरिंगा चटणी",
+      "mushroom-til-chutney": "मशरूम - तीळ चटणी",
+      "mushroom-chocolate": "मशरूम चॉकलेट (10 नगांचा पॅक)",
+      "amla-powder": "आवळा पावडर (100 ग्रॅम)",
+      "ruby-rasa-roselle-sharbat": "रुबी रसा रोझेल सरबत (200 मि.ली.)",
+      "amla-mukhwas": "आवळा मुखवास (50 ग्रॅम) – तुळस, पुदिना व बीट",
+      "amla-candy": "आवळा कँडी (250 ग्रॅम)",
       "ridge-gourd-seeds": "दोडका बियाणे",
       "sponge-gourd-seeds": "घोसाळे बियाणे",
       "pointed-gourd-seeds": "परवर बियाणे",

@@ -1671,6 +1671,20 @@ window.AGRIMART_CATEGORIES = [
       { id: "smart-sensors", name: "Smart Sensors" },
       { id: "automated-irrigation", name: "Automated Irrigation" }
     ]
+  },
+  {
+    id: "value-added-products",
+    name: "Value-Added & Post-Harvest Foods",
+    icon: "🍯",
+    image: "/assets/images/amla-candy.jpg",
+    subcategories: [
+      { id: "mushroom-chutneys", name: "Mushroom Chutneys" },
+      { id: "mushroom-confectionery", name: "Mushroom Chocolates & Snacks" },
+      { id: "amla-powder", name: "Amla Powder" },
+      { id: "amla-mukhwas", name: "Amla Mukhwas" },
+      { id: "amla-candy", name: "Amla Candy" },
+      { id: "roselle-sharbat", name: "Herbal & Fruit Sharbat" }
+    ]
   }
 ];
 
@@ -1685,7 +1699,8 @@ window.AGRIMART_COMPANIES = [
   { id: "terra-tools", name: "Terra Tools", mark: "TT", region: "Madhya Pradesh", specialty: "Sprayers & compact machinery", since: "2013", about: "Sample marketplace supplier listing manual sprayers and compact seed drills for small and medium farms." },
   { id: "agriwise-tech", name: "Agriwise Tech", mark: "AT", region: "Telangana", specialty: "Soil testing & smart sensors", since: "2020", about: "Sample marketplace supplier developing field monitoring tools such as pH meters and wireless moisture sensors." },
   { id: "cropguard", name: "CropGuard", mark: "CG", region: "Andhra Pradesh", specialty: "Neem & bio crop protection", since: "2016", about: "Sample marketplace supplier focused on botanical crop care concentrates for integrated pest routines." },
-  { id: "sunfield-supply", name: "Sunfield Supply", mark: "SS", region: "Uttar Pradesh", specialty: "Mulching & nursery supplies", since: "2018", about: "Sample marketplace supplier offering UV-resistant mulch sheets and reusable seedling trays." }
+  { id: "sunfield-supply", name: "Sunfield Supply", mark: "SS", region: "Uttar Pradesh", specialty: "Mulching & nursery supplies", since: "2018", about: "Sample marketplace supplier offering UV-resistant mulch sheets and reusable seedling trays." },
+  { id: "pr-pote-patil-agri", name: "P. R. Pote Patil College of Agriculture, Amravati", mark: "PP", region: "Maharashtra", specialty: "Mushroom production & post-harvest value-added foods", since: "2024", about: "Producer of chemical-free mushroom chutneys, mushroom chocolates, amla products, and flavoured roselle sharbat developed under its Mushroom Production Project and Section of Post-Harvest Technology." }
 ];
 
 window.AGRIMART_REGIONS = [
@@ -2088,6 +2103,70 @@ window.AGRIMART_PRODUCTS = [
     image: "/assets/images/liquid-micronutrient-mix.jpg",
     description: "High-absorption liquid trace element complex (1 Liter) containing Fe, Zn, Mn, B, Cu, Mo, and Mg for foliar and soil application to prevent nutrient deficiencies and enhance crop vigor. Apply as directed.",
     rating: 4.1, reviewCount: 31, stock: 17, isNew: false, isBestSeller: false
+  },
+  {
+    id: "mushroom-shengdana-chutney", name: "Mushroom - Shengdana (Peanut) Chutney", category: "value-added-products",
+    subcategory: "mushroom-chutneys",
+    price: 120, originalPrice: 120, companyId: "pr-pote-patil-agri", cropIds: [],
+    image: "/assets/images/mushroom-shengdana-chutney.jpg",
+    description: "Chemical-free mushroom and peanut (shengdana) chutney crafted under the Mushroom Production Project at P. R. Pote Patil College of Agriculture, Amravati. 100% natural, protein-rich, heart-friendly, and made for a nutritious homemade taste.",
+    rating: 4.7, reviewCount: 18, stock: 30, isNew: true, isBestSeller: false
+  },
+  {
+    id: "mushroom-moringa-chutney", name: "Mushroom - Moringa Chutney", category: "value-added-products",
+    subcategory: "mushroom-chutneys",
+    price: 140, originalPrice: 140, companyId: "pr-pote-patil-agri", cropIds: [],
+    image: "/assets/images/mushroom-moringa-chutney.jpg",
+    description: "Chemical-free mushroom and moringa leaf chutney crafted under the Mushroom Production Project at P. R. Pote Patil College of Agriculture, Amravati. 100% natural, light, nutritious, and helps support immunity with a homemade taste.",
+    rating: 4.8, reviewCount: 22, stock: 25, isNew: true, isBestSeller: false
+  },
+  {
+    id: "mushroom-til-chutney", name: "Mushroom - Til (Sesame) Chutney", category: "value-added-products",
+    subcategory: "mushroom-chutneys",
+    price: 130, originalPrice: 130, companyId: "pr-pote-patil-agri", cropIds: [],
+    image: "/assets/images/mushroom-til-chutney.jpg",
+    description: "Chemical-free mushroom and sesame (til) chutney crafted under the Mushroom Production Project at P. R. Pote Patil College of Agriculture, Amravati. 100% natural, heart-friendly, and supports immunity with a wholesome homemade taste.",
+    rating: 4.6, reviewCount: 16, stock: 28, isNew: true, isBestSeller: false
+  },
+  {
+    id: "mushroom-chocolate", name: "Mushroom Chocolate (Pack of 10)", category: "value-added-products",
+    subcategory: "mushroom-confectionery",
+    price: 100, originalPrice: 100, companyId: "pr-pote-patil-agri", cropIds: [],
+    image: "/assets/images/mushroom-chocolate.jpg",
+    description: "Pack of 10 mushroom chocolates (₹100 per pack) developed by P. R. Pote Patil College of Agriculture, Amravati.",
+    rating: 4.8, reviewCount: 29, stock: 40, isNew: true, isBestSeller: true
+  },
+  {
+    id: "amla-powder", name: "Amla Powder (100 g)", category: "value-added-products",
+    subcategory: "amla-powder",
+    price: 50, originalPrice: 50, companyId: "pr-pote-patil-agri", cropIds: [],
+    image: "/assets/images/amla-powder.jpg",
+    description: "100 g pouch of Amla Powder manufactured by the Section of Post-Harvest Technology, P. R. Pote Patil College of Agriculture, Amravati (Mfd: Dec 2026). Rich in antioxidants, boosts immunity, supports digestion, and promotes healthy hair and skin.",
+    rating: 4.7, reviewCount: 24, stock: 50, isNew: true, isBestSeller: false
+  },
+  {
+    id: "ruby-rasa-roselle-sharbat", name: "Ruby Rasa Flavoured Roselle Sharbat (200 ml)", category: "value-added-products",
+    subcategory: "roselle-sharbat",
+    price: 40, originalPrice: 40, companyId: "pr-pote-patil-agri", cropIds: [],
+    image: "/assets/images/ruby-rasa-roselle-sharbat.jpg",
+    description: "200 ml bottle of Ruby Rasa flavoured roselle sharbat prepared by P. R. Pote Patil College of Agriculture, Amravati. Serve chilled for a refreshing traditional hibiscus drink.",
+    rating: 4.6, reviewCount: 19, stock: 45, isNew: true, isBestSeller: false
+  },
+  {
+    id: "amla-mukhwas", name: "Amla Mukhwas (50 g) – Tulsi, Pudina & Beetroot", category: "value-added-products",
+    subcategory: "amla-mukhwas",
+    price: 25, originalPrice: 25, companyId: "pr-pote-patil-agri", cropIds: [],
+    image: "/assets/images/amla-mukhwas.jpg",
+    description: "50 g pack of Amla Mukhwas (Tulsi, Pudina, and Beetroot flavours) manufactured by the Section of Post-Harvest Technology, P. R. Pote Patil College of Agriculture, Amravati. Rich in Vitamin C, boosts immunity, aids digestion, and is naturally refreshing.",
+    rating: 4.7, reviewCount: 31, stock: 60, isNew: true, isBestSeller: false
+  },
+  {
+    id: "amla-candy", name: "Amla Candy (250 g)", category: "value-added-products",
+    subcategory: "amla-candy",
+    price: 120, originalPrice: 120, companyId: "pr-pote-patil-agri", cropIds: [],
+    image: "/assets/images/amla-candy.jpg",
+    description: "250 g pack of sweetened Amla Candy manufactured by the Section of Post-Harvest Technology, P. R. Pote Patil College of Agriculture, Amravati (Mfd: Dec 2026). Rich in Vitamin C, boosts immunity, aids digestion, and naturally refreshing.",
+    rating: 4.9, reviewCount: 37, stock: 35, isNew: true, isBestSeller: true
   }
 ];
 

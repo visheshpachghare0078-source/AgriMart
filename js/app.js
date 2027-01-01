@@ -692,6 +692,7 @@ window.AgriMart = (() => {
           <div class="mobile-quick-links">
             <a href="${root}index.html">${t("nav.home", "Home")}</a>
             <a href="${productsUrl}">${t("nav.allProducts", "All products")}</a>
+            <a href="${productsUrl}?category=value-added-products">${t("nav.foodZone", "Food Zone")}</a>
             <a href="${root}pages/compare.html">${t("header.compare", "Compare")}</a>
             <a href="${root}pages/supplier.html">${t("nav.suppliers", "Suppliers")}</a>
             <a href="${root}pages/crop-calendar.html">${t("nav.cropCalendar", "Crop Calendar")}</a>
@@ -983,6 +984,7 @@ window.AgriMart = (() => {
               <a class="nav-link" data-nav-key="fertilizers" href="${productsUrl}?category=fertilizers">${t("nav.fertilizers", "Fertilizers")}</a>
               <a class="nav-link" data-nav-key="irrigation" href="${productsUrl}?category=irrigation">${t("nav.irrigation", "Irrigation")}</a>
               <a class="nav-link" data-nav-key="exotic-specialty-farming" href="${productsUrl}?category=exotic-specialty-farming">${t("nav.exotic", "Exotic & Specialty")}</a>
+              <a class="nav-link" data-nav-key="value-added-products" href="${productsUrl}?category=value-added-products">${t("nav.foodZone", "Food Zone")}</a>
               <a class="nav-link" data-nav-key="suppliers" href="${root}pages/supplier.html">${t("nav.suppliers", "Suppliers")}</a>
               <a class="nav-link" data-nav-key="crop-calendar" href="${root}pages/crop-calendar.html">${t("nav.cropCalendar", "Crop Calendar")}</a>
               <a class="nav-link" data-nav-key="schemes" href="${root}pages/schemes.html">${t("nav.schemes", "Subsidies & Schemes")}</a>
@@ -1010,6 +1012,7 @@ window.AgriMart = (() => {
               <a href="${root}pages/seller.html">${t("footer.sellerWorkspace", "Company workspace")}</a>
               <a href="${root}pages/compare.html">${t("footer.compare", "Compare products")}</a>
               <a href="${productsUrl}?category=exotic-specialty-farming">${t("nav.exotic", "Exotic & Specialty")}</a>
+              <a href="${productsUrl}?category=value-added-products">${t("nav.foodZone", "Food Zone")}</a>
               <a href="${productsUrl}?offers=1">${t("nav.specialOffers", "Special offers")}</a>
             </div>
             <div>
